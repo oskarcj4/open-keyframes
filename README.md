@@ -1,184 +1,212 @@
 # open-keyframes
 
-![versión](https://img.shields.io/badge/versión-1.0.0-0a84ff) ![licencia](https://img.shields.io/badge/licencia-MIT-30d158) ![Remotion](https://img.shields.io/badge/Remotion-4-ffffff)
+![version](https://img.shields.io/badge/version-1.0.0-0a84ff) ![status](https://img.shields.io/badge/status-research%3A%20animation%20quality-ffd60a) ![license](https://img.shields.io/badge/license-MIT-30d158) ![Remotion](https://img.shields.io/badge/Remotion-4-ffffff)
 
-**Skills open-source para que tu agente de código (Claude Code, Codex, Cursor, Gemini CLI…)
-produzca reels explicativos animados — TikTok, Instagram Reels, YouTube Shorts — de punta a punta.**
-Sin cámara, sin footage, sin editor de video. Tú das el tema; el agente investiga, escribe
-el guion, genera la voz, anima cada escena sincronizada palabra por palabra, revisa la
-retención y te deja la carpeta lista para subir desde el teléfono.
+**Open-source skills that let your coding agent (Claude Code, Codex, Cursor, Gemini CLI…)
+produce animated explainer reels — TikTok, Instagram Reels, YouTube Shorts — end to end.**
+No camera, no footage, no video editor. You give a topic; the agent researches it, writes the
+script, generates the voice-over, animates every scene synced word by word, checks retention
+and leaves a folder ready to upload from your phone.
 
 ```
-/reel cómo sabe tu pantalla dónde la tocas
+/reel how does your screen know where you touch it
 ```
 
-→ `out/pantalla-tactil/` con `video.mp4` · `cover.png` · `caption.txt` · `sources.txt`
+→ `out/<slug>/` with `video.mp4` · `cover.png` · `caption.txt` · `sources.txt`
+
+> 🔬 **Status: active research.** v1.0.0 works end to end, but the animation quality is not yet
+> at the level of the best explainers in this format. We are researching and experimenting with
+> different techniques (lighting and materials, multi-shot 3D cameras, depth of field, volumetric
+> waves and particles, kinetic typography, editing rhythm) to push it much further. See
+> [Roadmap](#roadmap).
 
 ## Demo (v1.0.0)
 
-*"Tus AirPods no bloquean el ruido. Lo borran con más ruido."* — 33.7 s, QA de retención 95/100,
-renderizado con el perfil `max` en una RTX 3050 en 85 s.
-[▶ Ver el video](docs/demo/airpods-ruido-v1.0.0.mp4) · código en [`src/reels/airpods-ruido/`](src/reels/airpods-ruido/)
+*"Your AirPods don't block noise. They erase it with more noise."* — 33.7 s, retention QA 95/100,
+rendered with the `max` power profile on an RTX 3050 in 85 s.
+[▶ Watch the video](docs/media/v1.0.0-airpods-demo.mp4) · source in [`src/reels/airpods-ruido/`](src/reels/airpods-ruido/)
 
-![hoja de contacto del reel de ejemplo](docs/demo/airpods-ruido-v1.0.0-frames.png)
+<p>
+  <img src="docs/media/ref-earbud-waves.png" alt="3D earbud with noise and anti-noise waves" height="260">
+  <img src="docs/media/ref-exploded-earbud.png" alt="Exploded 3D earbud with mono labels" height="260">
+</p>
 
-## Por qué existe
+<details>
+<summary>Contact sheets (v1.0.0 vs. early stills)</summary>
 
-Los "packs" de pago de este formato venden instrucciones para un agente más plantillas.
-Este repo hace lo mismo en abierto (MIT) y agrega lo que hace falta para repetir
-resultados en vez de prometerlos:
+**v1.0.0** — one frame per beat, as `tools/qa.py` checks it:
 
-| | packs de pago típicos | open-keyframes |
+<img src="docs/media/v1.0.0-contact-sheet.png" alt="v1.0.0 contact sheet" width="640">
+
+**Early stills** — before the 3D environment-map fix (note the earbud body disappearing in some frames):
+
+<img src="docs/media/ref-early-stills.jpg" alt="early stills" width="640">
+</details>
+
+The voice-over and captions of the bundled examples are in Spanish; the pipeline works in any
+language your TTS engine supports.
+
+## Why it exists
+
+Paid "packs" for this format sell instructions for an agent plus templates. This repo does the
+same in the open (MIT) and adds what you need to repeat results instead of promising them:
+
+| | typical paid packs | open-keyframes |
 |---|---|---|
-| precio | $39–$249 | gratis, MIT |
-| motor | no se documenta | Remotion (React → MP4), código visible |
-| sincronía voz ↔ animación | — | cada evento anclado a una **palabra** (`w("rejilla")`), sobrevive a cambiar la voz |
-| voz | por tu cuenta | Kokoro (local, gratis, sin GPU), Piper, Edge, ElevenLabs; alineación con whisper |
-| 3D | renders precocinados | despieces 3D reales con three.js, editables por código |
-| sonido | — | 13 efectos + cama musical sintetizados (cero copyright) |
-| control de calidad | — | `qa.py`: puntúa gancho, ritmo visual, palabras/min, loop y volumen **sobre el video real** |
-| métricas | capturas de otras cuentas | `metrics.py`: tus números vs tu mediana, y qué decisiones se repiten en tus mejores reels |
-| datos | — | el guion exige fuentes verificadas |
+| price | $39–$249 | free, MIT |
+| engine | undocumented | Remotion (React → MP4), code you can read |
+| voice ↔ animation sync | — | every event is anchored to a **word** (`w("grid")`), survives regenerating the voice |
+| voice | on your own | Kokoro (local, free, no GPU needed), Piper, Edge, ElevenLabs; aligned with whisper |
+| 3D | pre-baked renders | real 3D exploded views with three.js, editable in code |
+| sound | — | 13 effects + a music bed synthesized in code (zero copyright issues) |
+| quality control | — | `qa.py` scores hook, visual rhythm, words/min, loop and loudness **on the actual video** |
+| metrics | screenshots of other accounts | `metrics.py`: your numbers vs. your median, and which decisions repeat in your best reels |
+| facts | — | the script requires verified sources |
 
-> Las vistas de un reel dependen sobre todo del nicho, la constancia y la cuenta. Ningún
-> pack (este incluido) trae vistas. Lo que sí se puede controlar es la **retención**:
-> gancho, ritmo, sincronía y loop. Eso es lo que este repo mide y optimiza.
+> A reel's views depend mostly on niche, consistency and the account. No pack (this one
+> included) brings views. What you *can* control is **retention**: hook, rhythm, sync and loop.
+> That's what this repo measures and optimizes.
 
-## Inicio rápido
+## Quick start
 
-Requisitos: Node 18+, Python 3.10+, ffmpeg. Opcional: GPU (acelera el 3D y whisper; una RTX 3050 sobra).
+Requirements: Node 18+, Python 3.10+, ffmpeg. Optional: a GPU (speeds up 3D and whisper; an RTX 3050 is plenty).
 
 ```bash
 git clone https://github.com/oskarcj4/open-keyframes.git && cd open-keyframes
 bash tools/setup.sh                 # Windows: powershell -ExecutionPolicy Bypass -File tools\setup.ps1
-npm run studio                      # mira los reels de ejemplo en el editor de Remotion
-npm run render airpods-ruido        # render final (con GPU, el 3D va rápido)
+npm run studio                      # browse the example reels in the Remotion editor
+npm run render airpods-ruido        # final render (with a GPU, 3D is fast)
 ```
 
-La GPU para las escenas 3D se detecta sola en `remotion.config.ts`:
+GPU for 3D scenes is detected automatically in `remotion.config.ts`:
 
-| sistema | modo | qué necesitas |
+| system | mode | what you need |
 |---|---|---|
-| Linux + NVIDIA | Chrome for Testing + `angle-egl` | driver NVIDIA (`nvidia-smi` debe responder) y las libs de Chrome (`setup.sh` te dice cuáles faltan) |
-| Windows / macOS | `angle` | nada extra |
-| Linux sin GPU | `swangle` (software) | nada, pero es lento: evita renders 3D largos |
+| Linux + NVIDIA | Chrome for Testing + `angle-egl` | NVIDIA driver (`nvidia-smi` must respond) and Chrome's libs (`setup.sh` lists what's missing) |
+| Windows / macOS | `angle` | nothing extra |
+| Linux without GPU | `swangle` (software) | nothing, but it's slow: avoid long 3D renders |
 
-### Cuánta potencia usar (tú eliges)
+Check with `npx remotion gpu` (it should say *WebGL: Hardware accelerated*). If it fails, force
+another backend with `OK_GL=vulkan npm run render <slug>`. On Windows use `python` instead of `python3`.
+
+### How much of your PC to use (you choose)
 
 ```bash
-node tools/power.mjs                                         # tu hardware + qué hace cada nivel
+node tools/power.mjs                                         # your hardware + what each level does
 node tools/power.mjs --set power=max gpu=auto concurrency=auto
 ```
 
-| nivel | núcleos | 3D | codificación | whisper | para qué |
+| level | cores | 3D | encoding | whisper | for |
 |---|---|---|---|---|---|
-| `eco` | 25 % | x1, sombras 1K | x264 veryfast | base (CPU) | seguir usando la PC mientras renderiza |
-| `balanced` (defecto) | 50 % | x1.5, sombras 2K, reflejos | x264 medium, CRF 18 | small | el día a día |
-| `max` | 75 % | x2 supersampling, sombras 4K, motion blur | x264 slow, CRF 16 | medium (GPU) | exprimir la máquina para el render final |
+| `eco` | 25 % | x1, 1K shadows | x264 veryfast | base (CPU) | keep using your PC while it renders |
+| `balanced` (default) | 50 % | x1.5, 2K shadows, reflections | x264 medium, CRF 18 | small | everyday use |
+| `max` | 75 % | x2 supersampling, 4K shadows, motion blur | x264 slow, CRF 16 | medium (GPU) | squeezing the machine for the final render |
 
-`gpu=auto|on|off` (sin GPU el 3D baja de calidad solo) y `concurrency=auto|<n>|<n>%`.
-El paralelismo siempre se limita a lo que cabe en la RAM libre (el 3D a x2 con motion blur
-pesa ~1.3 GB por pestaña); pasarse no acelera, solo hace que el sistema mate procesos. Se guarda en
-`ok.config.json` (por máquina, fuera de git). Para un render puntual: `OK_POWER=eco npm run render <slug>`.
-El agente te lo pregunta la primera vez.
+`gpu=auto|on|off` (without a GPU the 3D quality lowers itself) and `concurrency=auto|<n>|<n>%`.
+Parallelism is always capped to what fits in the RAM that is free right now (x2 3D with motion
+blur needs ~1.3 GB per render tab): going over doesn't speed anything up, it just makes the OS
+start killing processes — including your agent. Saved in `ok.config.json` (per machine, not in
+git). One-off render: `OK_POWER=eco npm run render <slug>`. The agent asks you the first time.
 
-Verifica con `npx remotion gpu` (debe decir *WebGL: Hardware accelerated*). Si algo falla,
-fuerza otro backend con `OK_GL=vulkan npm run render <slug>`. En Windows usa `python` donde dice `python3`.
+## Use it with your agent
 
-## Usarlo con tu agente
+Open your agent **inside the cloned folder**. Each one finds its instructions on its own:
 
-Abre tu agente **dentro de la carpeta clonada**. Cada uno encuentra las instrucciones solo:
-
-| agente | lee | cómo pedirlo |
+| agent | reads | how to ask |
 |---|---|---|
-| Claude Code | `CLAUDE.md`, `.claude/skills/` | `/reel <tema>` |
-| Codex | `AGENTS.md`, `.agents/skills/` | "usa la skill reel: <tema>" |
-| Cursor | `.cursor/rules/`, `AGENTS.md` | "haz un reel sobre <tema>" |
-| Gemini CLI | `GEMINI.md` → `AGENTS.md` | "haz un reel sobre <tema>" |
-| GitHub Copilot | `.github/copilot-instructions.md` | "haz un reel sobre <tema>" |
-| otros (Windsurf, Aider…) | `AGENTS.md` | "lee AGENTS.md y haz un reel sobre <tema>" |
+| Claude Code | `CLAUDE.md`, `.claude/skills/` | `/reel <topic>` |
+| Codex | `AGENTS.md`, `.agents/skills/` | "use the reel skill: <topic>" |
+| Cursor | `.cursor/rules/`, `AGENTS.md` | "make a reel about <topic>" |
+| Gemini CLI | `GEMINI.md` → `AGENTS.md` | "make a reel about <topic>" |
+| GitHub Copilot | `.github/copilot-instructions.md` | "make a reel about <topic>" |
+| others (Windsurf, Aider…) | `AGENTS.md` | "read AGENTS.md and make a reel about <topic>" |
 
-Guía completa (primer uso, perfil de potencia, adaptar o crear skills): [docs/AGENTES.md](docs/AGENTES.md).
+Full guide (first run, power profile, adapting or creating skills): [docs/INTEGRATION.md](docs/INTEGRATION.md).
 
-Por ejemplo:
-
-```
-/reel por qué un i7 puede ser más lento que un i5
-```
-
-O a mano, etapa por etapa:
+Or run it by hand, stage by stage:
 
 ```bash
-node tools/power.mjs                                        # perfil de potencia de tu PC
-python3 tools/voice.py reels/pantalla-tactil/reel.json     # voz + tiempos por palabra
+node tools/power.mjs                                        # your PC's power profile
+python3 tools/voice.py reels/pantalla-tactil/reel.json     # voice + per-word timings
 npm run render pantalla-tactil                              # → out/pantalla-tactil/video.mp4
-python3 tools/qa.py pantalla-tactil                         # puntaje de retención + hoja de contacto
-python3 tools/publish.py pantalla-tactil                    # portada, caption, registro de métricas
+python3 tools/qa.py pantalla-tactil                         # retention score + contact sheet
+python3 tools/publish.py pantalla-tactil                    # cover, caption, metrics log
 ```
 
-## Cómo funciona
+## How it works
 
 ```
-tema ──► reel-script ──► reels/<slug>/reel.json   (gancho, beats, palabras ancla, loop, fuentes)
-              │
-              ▼
-         reel-voice  ──► voice.wav + timeline.json (inicio/fin de cada palabra)
-              │
-              ▼
-        reel-visuals ──► src/reels/<slug>/*.tsx    (escenas con el kit, ancladas a palabras)
-              │
-              ▼
-          reel-qa    ──► video.mp4 + qa.json + frames.png  (itera hasta ≥85/100)
-              │
-              ▼
-        reel-publish ──► cover.png, caption.txt, metrics.csv
-              │
-              ▼  (48-72 h después)
-        reel-metrics ──► learnings.md  ──► (lo lee reel-script en el próximo guion)
+topic ──► reel-script ──► reels/<slug>/reel.json   (hook, beats, anchor words, loop, sources)
+               │
+               ▼
+          reel-voice  ──► voice.wav + timeline.json (start/end of every word)
+               │
+               ▼
+         reel-visuals ──► src/reels/<slug>/*.tsx    (scenes built with the kit, anchored to words)
+               │
+               ▼
+           reel-qa    ──► video.mp4 + qa.json + frames.png  (iterates until ≥85/100)
+               │
+               ▼
+         reel-publish ──► cover.png, caption.txt, metrics.csv
+               │
+               ▼  (48-72 h later)
+         reel-metrics ──► learnings.md  ──► (read by reel-script for the next script)
 ```
 
-Dos estilos incluidos, con el mismo guion y voz para comparar:
-- **studio** (por defecto): minimalista casi negro, despieces **3D reales** (three.js), ventanas
-  tipo macOS, terminales, medidores, etiquetas monoespaciadas y subtítulos arriba con recuadro
-  de selección en la palabra clave. Objetos realistas opcionales con `tools/image.py`.
-- **neón**: infografía isométrica con brillo, subtítulos grandes abajo.
+Two bundled styles, with the same script and voice so you can compare:
+- **studio** (default): minimal near-black look, **real 3D** exploded views (three.js), macOS-style
+  windows, terminals, gauges, monospace labels and captions on top with a selection box on the
+  key word. Optional realistic objects with `tools/image.py`.
+- **neon**: glowing isometric infographics, big captions at the bottom.
 
-El **kit** (`src/kit/`) trae: cámara virtual con zoom dirigido, escenario 3D de estudio
-(`Stage3D`: reflejos reales, sombras suaves, supersampling según tu perfil), despieces 3D
-en caja o disco, un auricular 3D genérico (`Earbud3D`), ondas de sonido y espectros
-(`Wave`, `Spectrum`), despieces isométricos por capas, flujos de partículas, contadores,
-comparaciones A vs B, callouts, chispas, ✓/✗, objetos tecnológicos en SVG (teléfono, chip,
-batería, tecla mecánica, servidor, dedo), mascota original que habla con la voz, subtítulos
-palabra por palabra, motion blur por escena y paletas de color.
+The **kit** (`src/kit/`) includes: a virtual camera with directed zoom, a shared 3D studio stage
+(`Stage3D`: real reflections, soft shadows, supersampling based on your profile), 3D exploded
+views in box or disc shapes, a generic 3D earbud (`Earbud3D`), sound waves and spectrums
+(`Wave`, `Spectrum`), isometric layer stacks, particle flows, counters, A-vs-B comparisons,
+callouts, sparks, ✓/✗, tech objects drawn in SVG (phone, chip, battery, mechanical key, server,
+finger), an original mascot that lip-syncs to the voice, word-by-word captions, per-scene motion
+blur and color palettes.
 
-## Estructura
+## Structure
 
 ```
 .claude/skills/      reel · reel-script · reel-voice · reel-visuals · reel-qa · reel-publish · reel-metrics (+ remotion-*)
-.agents/skills/      las mismas skills para Codex y agentes compatibles (symlinks)
-AGENTS.md            instrucciones para cualquier agente (CLAUDE.md, GEMINI.md, Cursor y Copilot apuntan aquí)
-docs/                guía de integración con agentes y demo de la v1.0.0
-src/kit/             componentes reutilizables
-src/reels/<slug>/    escenas de cada reel (registro automático)
-reels/<slug>/        guiones (reel.json)
+.agents/skills/      the same skills for Codex and compatible agents (symlinks)
+AGENTS.md            instructions for any agent (CLAUDE.md, GEMINI.md, Cursor and Copilot point here)
+docs/                agent integration guide, demo and reference images
+src/kit/             reusable components
+src/reels/<slug>/    each reel's scenes (registered automatically)
+reels/<slug>/        scripts (reel.json)
 tools/               voice.py · image.py · qa.py · publish.py · metrics.py · sfx.py · render.mjs · power.mjs · setup.sh
-ok.config.json       perfil de potencia de tu máquina (eco / balanced / max), fuera de git
-learnings.md         lo que funciona en TU cuenta (se llena con métricas reales)
+ok.config.json       your machine's power profile (eco / balanced / max), not in git
+learnings.md         what works on YOUR account (filled from real metrics)
 ```
 
-## Estado y límites conocidos (v1.0.0)
+The skills themselves are written in Spanish; agents follow them fine in any language and reply
+in the user's language.
 
-Funciona de punta a punta, pero la calidad visual todavía no está al nivel de los mejores
-explicadores del formato: las cámaras 3D no cortan entre planos, los objetos 3D son geometría
-simple sin texturas, las ondas son 2D sobre el 3D y algunos beats tienen pocos eventos
-visuales. Es el foco de la siguiente versión. Ver [CHANGELOG.md](CHANGELOG.md).
+## Roadmap
 
-## Contribuir
+**Now — research on animation quality (v1.1).** Known gaps in v1.0.0, visible in the reference
+images above:
 
-Lo más útil: nuevos objetos para el kit (`src/kit/Devices.tsx`), nuevos formatos de guion
-(`reel-script`), nuevos checks de QA con evidencia, y reels de ejemplo en otros idiomas.
+- 3D cameras don't cut between shots; only the object spins.
+- 3D objects are simple geometry, without textures or fine detail.
+- Sound waves are flat 2D overlays on top of the 3D instead of living in the scene.
+- Some beats have too few visual events (e.g. the counter scene waits on an almost empty frame).
+- Out-of-focus parts in exploded views turn flat gray instead of staying readable.
 
-## Licencia
+We are building short experimental variants of the same reel, one technique at a time, and
+comparing them side by side before folding the winners into the kit and the `reel-visuals` skill.
 
-MIT. Las fuentes incluidas (Inter, Space Grotesk, JetBrains Mono) son OFL.
-Los sonidos se generan por código y son parte del repo (MIT).
+## Contributing
+
+Most useful: new objects for the kit (`src/kit/Devices.tsx`), new script formats (`reel-script`),
+new QA checks backed by evidence, example reels in other languages, and — right now — experiments
+that raise animation quality.
+
+## License
+
+MIT. Bundled fonts (Inter, Space Grotesk, JetBrains Mono) are OFL.
+Sounds are generated in code and are part of the repo (MIT).

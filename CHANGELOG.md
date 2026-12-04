@@ -1,31 +1,37 @@
 # Changelog
 
+## Unreleased — research
+
+Researching and experimenting with techniques to raise animation quality (multi-shot 3D cameras,
+lighting and materials, depth of field, waves and particles inside the 3D scene, kinetic
+typography, editing rhythm). See the Roadmap in the README.
+
 ## 1.0.0 — 2026-12-03
 
-Primera versión pública.
+First public release.
 
 ### Pipeline
 - Skills `reel`, `reel-script`, `reel-voice`, `reel-visuals`, `reel-qa`, `reel-publish`, `reel-metrics`
-  para ir de un tema a un video listo para subir, con QA de retención sobre el video real.
-- Integración con Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot y cualquier agente que lea
-  `AGENTS.md` (ver `docs/AGENTES.md`).
+  to go from a topic to a ready-to-upload video, with retention QA on the actual video.
+- Works with Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot and any agent that reads
+  `AGENTS.md` (see `docs/INTEGRATION.md`).
 
-### Perfil de potencia
-- `tools/power.mjs` y `ok.config.json`: niveles `eco` / `balanced` / `max`, GPU `auto|on|off` y
-  paralelismo `auto|<n>|<n>%`. Lo usan el render (pestañas, preset x264, CRF, calidad 3D) y la voz
-  (modelo y dispositivo de whisper). El agente lo pregunta antes del primer render.
-- Límite de pestañas según la RAM libre en ese momento, contando supersampling y motion blur.
+### Power profile
+- `tools/power.mjs` and `ok.config.json`: `eco` / `balanced` / `max` levels, GPU `auto|on|off` and
+  parallelism `auto|<n>|<n>%`. Used by the render (tabs, x264 preset, CRF, 3D quality) and the voice
+  step (whisper model and device). The agent asks for it before the first render.
+- Render tabs capped by the RAM free at that moment, accounting for supersampling and motion blur.
 
-### Gráficos
-- `Stage3D`: escenario 3D compartido con reflejos de estudio (PMREM), sombras suaves y supersampling.
-- `Earbud3D` (auricular genérico), piezas `shape: "disc"` y `pattern: "rings"` en despieces 3D.
-- `Wave`, `Spectrum`, `noiseSignal` para mostrar sonido, interferencia y cancelación.
-- Fondo studio animado con grano y viñeta; motion blur opcional por escena (`motionBlur: true`).
+### Graphics
+- `Stage3D`: shared 3D stage with studio reflections (PMREM), soft shadows and supersampling.
+- `Earbud3D` (generic earbud), `shape: "disc"` and `pattern: "rings"` parts in 3D exploded views.
+- `Wave`, `Spectrum`, `noiseSignal` to show sound, interference and cancellation.
+- Animated studio backdrop with grain and vignette; optional per-scene motion blur (`motionBlur: true`).
 
-### Correcciones
-- Objetos 3D que desaparecían en algunos frames al generar el mapa de entorno durante el render.
-- Whisper: lectura de audio con ffmpeg (evita una incompatibilidad de PyAV) y carga de las libs CUDA
-  instaladas por pip; si la GPU falla, sigue en CPU.
+### Fixes
+- 3D objects disappearing in some frames when the environment map was built during React render.
+- Whisper: audio decoded with ffmpeg (avoids a PyAV incompatibility) and CUDA libs installed via pip
+  are preloaded; if the GPU fails it falls back to CPU.
 
-### Ejemplos
-- `airpods-ruido` (estudio, 3D + ondas, QA 95/100) y `pantalla-tactil` en dos estilos.
+### Examples
+- `airpods-ruido` (studio, 3D + waves, QA 95/100) and `pantalla-tactil` in two styles.

@@ -1,7 +1,7 @@
 {
   "name": "open-keyframes",
   "version": "1.0.0",
-  "description": "Skills open-source para que tu agente (Claude Code, Codex, Cursor) produzca reels explicativos animados listos para publicar.",
+  "description": "Open-source skills that let your coding agent (Claude Code, Codex, Cursor, Gemini CLI) produce animated explainer reels ready to publish.",
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "render": "node tools/render.mjs",
