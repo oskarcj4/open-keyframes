@@ -1,0 +1,9 @@
+---
+description: open-keyframes — producir reels/TikToks/Shorts explicativos animados con el pipeline del repo
+alwaysApply: true
+---
+
+Este repo es un pipeline para que un agente produzca reels explicativos animados.
+Sigue `AGENTS.md` (reglas duras y tabla de etapas) y, para cada etapa, la skill que indica en
+`.claude/skills/<skill>/SKILL.md`. El punto de entrada es `.claude/skills/reel/SKILL.md`.
+Cuando el usuario pida "un reel / TikTok / Short sobre X", empieza por ahí.

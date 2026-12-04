@@ -1,0 +1,63 @@
+{
+  "slug": "airpods-ruido",
+  "title": "Cómo tus AirPods borran el ruido",
+  "lang": "es",
+  "format": "como-funciona",
+  "hook_type": "contradiccion",
+  "voice": { "engine": "kokoro-onnx", "voice": "em_alex", "speed": 1.08, "pause": 0.1 },
+  "beats": [
+    {
+      "id": "hook",
+      "text": "Tus AirPods no bloquean el ruido. Lo *borran* con más ruido.",
+      "tts": "Tus Air Pods no bloquean el ruido. Lo borran con más ruido.",
+      "visual": "Auricular 3D girando; onda roja de ruido llega; en 'borran' una onda azul invertida la choca y queda una línea plana con destello.",
+      "pause": 0.15
+    },
+    {
+      "id": "sello",
+      "text": "Primero, la punta de silicona *sella* tu oído y frena casi todos los sonidos agudos.",
+      "visual": "Espectro graves→agudos: en 'sella' la punta se ilumina; en 'agudos' las barras agudas caen, los graves siguen altos."
+    },
+    {
+      "id": "graves",
+      "text": "Pero los graves se cuelan. Por eso un micrófono *afuera* escucha el ruido antes de que entre.",
+      "visual": "Las barras graves pulsan en rojo; el auricular 3D vuelve, el mic externo se ilumina en 'afuera' y la onda roja entra al micrófono."
+    },
+    {
+      "id": "opuesta",
+      "text": "Con eso, el chip crea la onda *opuesta*: los mismos picos, pero al revés.",
+      "visual": "Ventana de osciloscopio: onda roja arriba; en 'opuesta' aparece la azul y se voltea (gain 1→-1). Picos alineados con guías."
+    },
+    {
+      "id": "anulan",
+      "text": "Las dos se suman y se *anulan*. Eso que no escuchas es silencio fabricado.",
+      "visual": "Las dos ondas se acercan al mismo eje, se suman y queda línea plana; medidor de ruido cae; 'silencio' con destello suave."
+    },
+    {
+      "id": "interno",
+      "text": "Y un segundo micrófono, por *dentro*, escucha lo que se escapó y lo corrige.",
+      "visual": "Despiece 3D en discos (punta, mic interno, bocina, chip, mic externo, carcasa); foco en el mic interno."
+    },
+    {
+      "id": "velocidad",
+      "text": "En los modelos nuevos, ese ajuste ocurre hasta *48 000* veces por segundo.",
+      "tts": "En los modelos nuevos, ese ajuste ocurre hasta cuarenta y ocho mil veces por segundo.",
+      "visual": "Contador que sube a 48 000 con ondas finas que se actualizan muy rápido detrás."
+    },
+    {
+      "id": "loop",
+      "text": "Así que la próxima vez que no escuches nada, recuerda:",
+      "visual": "Vuelve al encuadre exacto del gancho: el auricular 3D girando, sin ondas.",
+      "pause": 0
+    }
+  ],
+  "cover": { "text": "Tus AirPods *BORRAN* el ruido", "at": 2.6 },
+  "caption": "No es silencio: es una onda al revés que se come al ruido 🎧 ¿Sabías que por eso funciona mejor con los graves que con las voces?",
+  "hashtags": ["#tecnologia", "#comofunciona", "#airpods", "#cancelacionderuido"],
+  "sources": [
+    "https://www.apple.com/newsroom/2019/10/apple-reveals-new-airpods-pro-available-october-30/",
+    "https://www.apple.com/airpods-pro/",
+    "https://en.wikipedia.org/wiki/Active_noise_control",
+    "https://en.wikipedia.org/wiki/Noise-cancelling_headphones"
+  ]
+}

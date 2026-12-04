@@ -1,0 +1,23 @@
+// Kit de open-keyframes: todo lo que una escena necesita, en un import.
+export * from "./theme";
+export * from "./anim";
+export * from "./quality";
+export * from "./timeline";
+export * from "./Background";
+export * from "./Camera";
+export * from "./Captions";
+export * from "./Text";
+export * from "./Callout";
+export * from "./Iso";
+export * from "./Flow";
+export * from "./Data";
+export * from "./Fx";
+export * from "./Devices";
+export * from "./Mascot";
+export * from "./Sfx";
+export * from "./Studio";
+export * from "./Three3D";
+export * from "./Wave";
+export { defineReel } from "./Reel";
+export type { ReelDef, SceneDef, Transition } from "./Reel";
+export { AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";

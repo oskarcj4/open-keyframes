@@ -1,0 +1,37 @@
+{
+  "name": "open-keyframes",
+  "version": "1.0.0",
+  "description": "Skills open-source para que tu agente (Claude Code, Codex, Cursor) produzca reels explicativos animados listos para publicar.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "node tools/render.mjs",
+    "still": "remotion still src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "sfx": "python3 tools/sfx.py",
+    "gpu": "remotion gpu --chrome-mode=chrome-for-testing --gl=angle-egl"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@react-three/fiber": "^8.18.0",
+    "@remotion/cli": "^4.0.548",
+    "@remotion/fonts": "^4.0.548",
+    "@remotion/media-utils": "^4.0.548",
+    "@remotion/motion-blur": "^4.0.548",
+    "@remotion/noise": "^4.0.548",
+    "@remotion/paths": "^4.0.548",
+    "@remotion/shapes": "^4.0.548",
+    "@remotion/three": "^4.0.548",
+    "@remotion/transitions": "^4.0.548",
+    "@types/three": "^0.170.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.548",
+    "three": "^0.170.0",
+    "typescript": "^7.0.2"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7"
+  },
+  "private": true
+}

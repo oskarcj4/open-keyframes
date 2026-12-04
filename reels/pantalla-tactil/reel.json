@@ -1,0 +1,68 @@
+{
+  "slug": "pantalla-tactil",
+  "title": "Cómo sabe tu pantalla dónde la tocas",
+  "lang": "es",
+  "format": "como-funciona",
+  "voice": {
+    "engine": "kokoro-onnx",
+    "voice": "em_alex",
+    "speed": 1.04,
+    "pause": 0.1
+  },
+  "hook_type": "contradiccion",
+  "beats": [
+    {
+      "id": "hook",
+      "text": "Tu pantalla *no* siente tu dedo. Siente tu *electricidad.*",
+      "visual": "Teléfono enorme, un dedo baja y al tocar salta una chispa. Texto cinético gigante. Zoom al punto de contacto en 'electricidad'.",
+      "pause": 0.15
+    },
+    {
+      "id": "capas",
+      "text": "Debajo del vidrio hay una capa casi invisible: una *rejilla* de electrodos transparentes.",
+      "visual": "El teléfono se despieza en capas isométricas (vidrio, sensor, pantalla). La capa del sensor brilla cuando se dice 'rejilla'."
+    },
+    {
+      "id": "rejilla",
+      "text": "Sus líneas se cruzan cientos de veces, y cada cruce es un diminuto *condensador* que guarda carga.",
+      "visual": "Vista cenital de la rejilla: filas y columnas se dibujan, aparecen nodos en cada cruce y se cargan (brillan) en oleada."
+    },
+    {
+      "id": "toque",
+      "text": "Tu cuerpo conduce. Al acercar el dedo, *roba* un poco de esa carga en los cruces más cercanos.",
+      "visual": "El dedo baja sobre la rejilla; partículas de carga fluyen de los nodos cercanos hacia el dedo; esos nodos se apagan."
+    },
+    {
+      "id": "escaneo",
+      "text": "Un chip revisa la rejilla más de *cien* veces por segundo y calcula el centro exacto de esa caída.",
+      "tts": "Un chip revisa la rejilla más de cien veces por segundo y calcula el centro exacto de esa caída.",
+      "visual": "Barrido de escaneo línea por línea, mapa de calor del hueco, retícula que se clava en el centro con coordenadas X/Y contando."
+    },
+    {
+      "id": "guantes",
+      "text": "Por eso con guantes no funciona: la tela no conduce, y la rejilla no nota *nada.*",
+      "visual": "Dedo con guante baja, los nodos siguen encendidos, cruz roja grande.",
+      "pause": 0.45
+    },
+    {
+      "id": "loop",
+      "text": "Así que la próxima vez que la toques, recuerda:",
+      "visual": "Volvemos al teléfono del inicio, mismo encuadre que el gancho, para que el loop sea invisible.",
+      "pause": 0
+    }
+  ],
+  "caption": "Tu pantalla no siente tu dedo 👆⚡ Por eso hasta una salchicha puede desbloquear tu celular. ¿Qué otro aparato quieres ver por dentro?",
+  "hashtags": [
+    "#tecnologia",
+    "#comofunciona",
+    "#ciencia",
+    "#celular",
+    "#aprendeentiktok"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Touchscreen#Projected_capacitance"
+  ],
+  "cover": {
+    "text": "Tu pantalla *NO* siente tu dedo"
+  }
+}

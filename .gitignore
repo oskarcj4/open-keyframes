@@ -1,0 +1,12 @@
+node_modules/
+out/
+reels/*/.cache/
+.DS_Store
+__pycache__/
+*.pyc
+public/music/bed.wav
+metrics.csv
+ok.config.json
+.claude/settings.local.json
+.env
+*.log
