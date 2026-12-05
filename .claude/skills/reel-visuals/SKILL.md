@@ -30,6 +30,13 @@ Referencia de calidad: `src/reels/pantalla-tactil/` — léelo completo antes de
 8. **Original**: dibuja objetos genéricos en SVG; nunca logos, marcas, personajes ni
    productos reconocibles de terceros.
 
+### Dirección de referencia para formato corto
+
+Al planear los beats y al revisar el preview, aplica
+[dirección visual para formato corto](references/short-form-visual-direction.md):
+cómo escenificar cada beat (disparador, foco, estado inicial/final, evidencia), qué
+animar en la palabra clave y qué revisar antes del render.
+
 ## Elige el estilo (antes de programar)
 
 | estilo | cuándo | configuración |
