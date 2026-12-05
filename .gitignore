@@ -10,3 +10,4 @@ ok.config.json
 .claude/settings.local.json
 .env
 *.log
+public/assets/unverified/
