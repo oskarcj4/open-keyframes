@@ -1,0 +1,76 @@
+{
+  "slug": "deepfake-pulso",
+  "title": "How your heartbeat exposes deepfakes",
+  "lang": "en",
+  "format": "como-funciona",
+  "hook_type": "contradiccion",
+  "voice": {
+    "engine": "kokoro-onnx",
+    "voice": "am_michael",
+    "speed": 1.1,
+    "pause": 0.1
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "text": "Deepfakes can copy your face. They can't copy your *heartbeat.*",
+      "tts": "Deepfakes can copy your face. They can't copy your heartbeat.",
+      "visual": "Wireframe face centered; on 'copy' it splits into a real face and a glitchy fake; on 'heartbeat' the real one's cheeks pulse red with a PPG trace, the fake stays flat.",
+      "pause": 0.2
+    },
+    {
+      "id": "pulse",
+      "text": "Every heartbeat pushes blood into your face and shifts your skin color, just a *tiny* bit.",
+      "visual": "Heart pulses, blood flow lines run up into a big skin swatch whose color changes with each beat (amplified)."
+    },
+    {
+      "id": "camera",
+      "text": "You can't see it. A camera can. It's called *photoplethysmography*, or PPG.",
+      "tts": "You can't see it. A camera can. It's called photo-plethysmography, or P P G.",
+      "visual": "Window 'rPPG': the PPG waveform draws in sync with the beat, peaks marked."
+    },
+    {
+      "id": "real",
+      "text": "In a real video, your forehead and both *cheeks* pulse together, in sync, over time.",
+      "visual": "Face with three detection boxes; three traces on the side, all in phase; alignment guides; green check on 'sync'."
+    },
+    {
+      "id": "fake",
+      "text": "A deepfake is generated frame by frame. That pulse breaks into *noise* that doesn't match.",
+      "visual": "Same layout, face glitched; traces out of phase and noisy; red X on 'noise'."
+    },
+    {
+      "id": "maps",
+      "text": "FakeCatcher turns those signals into *maps*, and a neural network learns to spot the difference.",
+      "visual": "Signals become a heatmap grid (smooth for real, scrambled for fake) feeding a small network diagram with REAL / FAKE output."
+    },
+    {
+      "id": "result",
+      "text": "It flagged fakes with *96* percent accuracy on Face Forensics, and 91 on videos from the wild.",
+      "tts": "It flagged fakes with ninety-six percent accuracy on Face Forensics, and ninety-one on videos from the wild.",
+      "visual": "Two counters: 96% FaceForensics, 91% in-the-wild dataset; citation in mono."
+    },
+    {
+      "id": "loop",
+      "text": "So next time a video looks perfect, remember:",
+      "visual": "Back to the exact hook frame 0: single wireframe face, centered.",
+      "pause": 0
+    }
+  ],
+  "cover": {
+    "text": "Deepfakes have *NO* pulse",
+    "at": 3.6
+  },
+  "caption": "Your face flushes a little with every heartbeat, and cameras can measure it. Deepfakes don't get that right ❤️ Would you trust a detector that checks for a pulse?",
+  "hashtags": [
+    "#deepfake",
+    "#ai",
+    "#tech",
+    "#howitworks"
+  ],
+  "sources": [
+    "https://arxiv.org/abs/1901.02212",
+    "https://doi.org/10.1109/TPAMI.2020.3009287",
+    "https://en.wikipedia.org/wiki/Photoplethysmogram"
+  ]
+}

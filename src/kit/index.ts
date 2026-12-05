@@ -18,6 +18,7 @@ export * from "./Sfx";
 export * from "./Studio";
 export * from "./Three3D";
 export * from "./Wave";
+export * from "./Face";
 export { defineReel } from "./Reel";
 export type { ReelDef, SceneDef, Transition } from "./Reel";
 export { AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";

@@ -6,6 +6,16 @@ Researching and experimenting with techniques to raise animation quality (multi-
 lighting and materials, depth of field, waves and particles inside the 3D scene, kinetic
 typography, editing rhythm). See the Roadmap in the README.
 
+### Added
+- English example reel `deepfake-pulso`: how FakeCatcher (Ciftci, Demir, Yin — IEEE TPAMI 2020)
+  detects deepfakes from facial blood-flow (PPG) signals. QA 100/100.
+- Kit: `FaceScan` (generic scanner-style face with pulsing detection regions and glitch),
+  `ppgSignal` / `pulseAt` (heartbeat waveform).
+
+### Fixed
+- `voice.py` alignment: words whisper splits or abbreviates ("deep fakes", "fake catcher", "%")
+  are merged back so they keep real timings instead of interpolated ones.
+
 ## 1.0.0 — 2026-12-03
 
 First public release.

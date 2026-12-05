@@ -187,6 +187,15 @@ coincida con el texto del beat.
   `fn(u, frame)` para otra forma; `noiseSignal(u, frame, seed)` es la señal de ruido por defecto
   (suma dos `Wave` con `fn` para mostrar interferencia).
 - `Spectrum x y w h levels colors labels` — barras graves→agudos (aislamiento, ecualizador, filtros).
+- `ppgSignal(t)` / `pulseAt(frame, fps, bpm, phase)` — forma de onda de pulso (latido) e intensidad 0..1 por frame;
+  úsalas con `Wave fn` para trazas de ritmo cardiaco o para hacer latir algo en sincronía.
+
+**Caras** (`src/kit/Face.tsx`)
+- `FaceScan x y scale pulse glitch scan rois labels pulseColor` — cara genérica tipo escáner (malla, rasgos de
+  línea fina, puntos de referencia). `pulse=[frente, mejillaIzq, mejillaDer]` las hace "ruborizarse" (0..1);
+  `rois` muestra cajas de detección; `glitch` añade cortes y separación RGB (contenido sintético/deepfake);
+  `scan` es la línea de escaneo 0..1. `faceRegionPos(x, y, scale)` da la posición de cada región para
+  anclar trazas, callouts o flujos. Original: no representa a ninguna persona real.
 
 **Calidad según la PC** (`getQuality()`, `qn(n)`): el perfil de potencia llega a las escenas.
 `qn(40)` escala partículas/detalle (eco 0.6x, max 1.6x). Escenas con movimiento rápido: pon

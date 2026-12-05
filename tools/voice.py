@@ -296,9 +296,49 @@ def estimate_words(tokens: list[dict], x: np.ndarray) -> list[tuple[float, float
     return out
 
 
+SPOKEN_SYMBOLS = {"%": ["percent", "por", "ciento", "porciento"], "$": ["dollars", "dolares"], "&": ["and", "y"]}
+
+
+def merge_heard(heard: list[tuple[str, float, float]], script: set[str]) -> list[tuple[str, float, float]]:
+    """Une lo que whisper partió o abrevió para que empareje con el guion.
+
+    - Compuestos: "deep" + "fakes" → "deepfakes", "fake" + "catcher" → "fakecatcher" (hasta 3 piezas).
+    - Símbolos: whisper escribe "%" donde el guion dice "percent" / "por ciento".
+    Sin esto esas palabras quedan sin tiempo real (se interpolan), y suelen ser justo las palabras ancla.
+    """
+    out: list[tuple[str, float, float]] = []
+    i = 0
+    while i < len(heard):
+        w, s0, e0 = heard[i]
+        merged = False
+        for n in (3, 2):
+            if i + n <= len(heard):
+                cat = "".join(norm_token(h[0]) for h in heard[i : i + n])
+                if cat in script and norm_token(w) not in script:
+                    out.append((cat, s0, heard[i + n - 1][2]))
+                    i += n
+                    merged = True
+                    break
+        if merged:
+            continue
+        nw = norm_token(w)
+        if nw.endswith("%") and nw != "%":  # "96%" → "96", "%"
+            out.append((nw[:-1], s0, s0 + (e0 - s0) * 0.5))
+            w, s0 = "%", s0 + (e0 - s0) * 0.5
+            nw = "%"
+        if nw == "%":
+            words = [x for x in SPOKEN_SYMBOLS["%"] if x in script] or ["percent"]
+            out.append((words[0], s0, e0))
+        else:
+            out.append((w, s0, e0))
+        i += 1
+    return out
+
+
 def align(tokens: list[dict], heard: list[tuple[str, float, float]], dur: float) -> list[tuple[float, float]]:
     """Empareja el texto del guion con lo que whisper escuchó; interpola lo que no empareja."""
     A = [norm_token(t["w"]) for t in tokens]
+    heard = merge_heard(heard, set(A))
     B = [norm_token(h[0]) for h in heard]
     times: list[tuple[float, float] | None] = [None] * len(A)
     for blk in difflib.SequenceMatcher(a=A, b=B, autojunk=False).get_matching_blocks():

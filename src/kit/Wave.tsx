@@ -116,3 +116,17 @@ export const Spectrum: React.FC<{
     </svg>
   );
 };
+
+/**
+ * Forma de onda de pulso (PPG / fotopletismografía): subida rápida sistólica, muesca dicrótica
+ * y bajada lenta. t en "latidos" (1 = un latido completo). Devuelve aprox. -1..1.
+ */
+export const ppgSignal = (t: number) => {
+  const p = t - Math.floor(t);
+  const sys = Math.exp(-(((p - 0.16) / 0.075) ** 2));
+  const dic = 0.38 * Math.exp(-(((p - 0.46) / 0.1) ** 2));
+  return (sys + dic) * 1.6 - 0.75;
+};
+
+/** Intensidad del pulso (0..1) en un frame, a `bpm` latidos/min, con desfase `phase` (en latidos). */
+export const pulseAt = (frame: number, fps = 30, bpm = 72, phase = 0) => (ppgSignal((frame / fps) * (bpm / 60) + phase) + 0.75) / 1.6;
