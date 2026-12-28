@@ -1,0 +1,124 @@
+{
+  "slug": "gta6-motor",
+  "title": "La historia del motor RAGE: de un ping-pong a GTA 6",
+  "lang": "es",
+  "format": "historia",
+  "hook_type": "contradiccion",
+  "voice": {
+    "engine": "kokoro-onnx",
+    "voice": "em_alex",
+    "speed": 1.1,
+    "pause": 0.1
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "text": "El motor de GTA 6 nació en un juego de *ping-pong.*",
+      "tts": "El motor de G T A seis nació en un juego de ping pong.",
+      "visual": "Mesa de tenis de mesa isométrica; la pelota rebota desde el frame 0; en 'ping-pong' deja una estela de luz.",
+      "pause": 0.15
+    },
+    {
+      "id": "origen",
+      "text": "En 2004, EA compró RenderWare, el motor que usaba Rockstar. Así que crearon el suyo: *RAGE.*",
+      "tts": "En dos mil cuatro, E A compró RenderWare, el motor que usaba Rockstar. Así que crearon el suyo: RAGE.",
+      "visual": "Ventana 'engine.cfg': bloque RenderWare; en 'compró' se tacha en rojo; en 'RAGE' entra el bloque nuevo azul con destello."
+    },
+    {
+      "id": "tenis",
+      "text": "Su primera prueba: Table Tennis, en 2006. Dos años después, movía *GTA IV.*",
+      "tts": "Su primera prueba: Table Tennis, en dos mil seis. Dos años después, movía G T A cuatro.",
+      "visual": "Línea de tiempo 2006 → 2008; la mesa se aleja y en 'GTA' aparece la ciudad isométrica."
+    },
+    {
+      "id": "gtav",
+      "text": "En GTA V, cada cuadro hacía más de *4000* llamadas de dibujo y fingía los reflejos con un cubo de seis caras.",
+      "tts": "En G T A cinco, cada cuadro hacía más de cuatro mil llamadas de dibujo y fingía los reflejos con un cubo de seis caras.",
+      "visual": "Counter a 4155 draw calls; en 'cubo' un cubemap se despliega en 6 caras de 128x128."
+    },
+    {
+      "id": "lod",
+      "text": "Y unas colinas enteras a lo lejos eran solo *2500* triángulos, dibujados de un golpe.",
+      "tts": "Y unas colinas enteras a lo lejos eran solo dos mil quinientos triángulos, dibujados de un golpe.",
+      "visual": "Colinas low-poly en wireframe; contador de triángulos 2500; etiqueta '1 draw call'."
+    },
+    {
+      "id": "rdr2",
+      "text": "Red Dead 2 trajo nubes *volumétricas*: rayos que avanzan paso a paso dentro de la niebla.",
+      "tts": "Red Dead dos trajo nubes volumétricas: rayos que avanzan paso a paso dentro de la niebla.",
+      "visual": "Nube 3D; rayos que la atraviesan con puntos de muestreo (raymarching) en 'paso a paso'."
+    },
+    {
+      "id": "rt",
+      "text": "Y GTA 6 dejó de fingir: calcula cada *rayo* de luz de una ciudad entera.",
+      "tts": "Y G T A seis dejó de fingir: calcula cada rayo de luz de una ciudad entera.",
+      "visual": "Ciudad isométrica de noche; el rayo sale del sol y rebota en 'luz'; en 'entera' toda la ciudad se ilumina."
+    },
+    {
+      "id": "rtgi",
+      "text": "Es iluminación global por *trazado de rayos*: la luz rebota y tiñe paredes, interiores y cristales.",
+      "visual": "Corte de una habitación: rayo entra por la ventana, rebota en el suelo naranja y en 'tiñe' la pared se tiñe de naranja; el vidrio tintado proyecta color en 'cristales'."
+    },
+    {
+      "id": "clima",
+      "text": "El clima cambia por *barrio*: llueve en una calle y en la otra no.",
+      "visual": "Dos barrios; nube con lluvia sobre uno, sol sobre el otro; en 'barrio' línea divisoria."
+    },
+    {
+      "id": "pelo",
+      "text": "Cada peatón tiene *pelo* de mechones con física: se mueve con el viento y se moja.",
+      "visual": "Cabeza estilizada con mechones (curvas) que ondulan; en 'viento' se inclinan; en 'moja' caen gotas y los mechones se aplastan."
+    },
+    {
+      "id": "horizonte",
+      "text": "Las multitudes y las luces se ven hasta el *horizonte*, sin que notes el cambio de detalle.",
+      "visual": "Calle en perspectiva con muchos puntos de personas y farolas hasta el fondo; etiquetas LOD 0/1/2 aparecen y desaparecen suavemente."
+    },
+    {
+      "id": "animacion",
+      "text": "Las animaciones se *adaptan* al cuerpo, al objeto y al vehículo de cada personaje.",
+      "visual": "Esqueleto de líneas: la misma pose se ajusta a tres cuerpos distintos; en 'vehículo' se sienta en un auto."
+    },
+    {
+      "id": "dano",
+      "text": "Un disparo reacciona según *dónde* pega, y un coche abollado maneja distinto.",
+      "visual": "Silueta con zonas de impacto; en 'dónde' parpadea la pierna y cojea. Luego auto con panel deformado; flecha de trayectoria se tuerce."
+    },
+    {
+      "id": "costo",
+      "text": "¿El precio? 1440p y *30* cuadros por segundo, incluso en PS5 Pro.",
+      "tts": "¿El precio? Mil cuatrocientos cuarenta pe y treinta cuadros por segundo, incluso en Pe Ese Cinco Pro.",
+      "visual": "Contador de FPS que cae de 60 a 30 en '30'; barra de presupuesto de GPU llena con bloques: luz, pelo, multitudes."
+    },
+    {
+      "id": "loop",
+      "text": "Y lo más loco de todo:",
+      "visual": "Vuelve al encuadre exacto del gancho: la mesa de ping-pong con la pelota.",
+      "pause": 0
+    }
+  ],
+  "cover": {
+    "text": "De un *PING-PONG* a GTA 6",
+    "at": 2.6
+  },
+  "caption": "De un juego de tenis de mesa en 2006 a calcular la luz de una ciudad entera: así evolucionó RAGE, el motor de Rockstar 🎮 ¿Cuál fue el salto que más te sorprendió?",
+  "hashtags": [
+    "#gta6",
+    "#gaming",
+    "#rockstar",
+    "#raytracing",
+    "#comofunciona"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Rockstar_Advanced_Game_Engine",
+    "https://www.adriancourreges.com/blog/2015/11/02/gta-v-graphics-study/",
+    "https://www.adriancourreges.com/blog/2015/11/02/gta-v-graphics-study-part-2",
+    "https://advances.realtimerendering.com/s2019/index.htm",
+    "https://www.digitalfoundry.net/reviews/grand-theft-auto-6-a-landmark-achievement-that-redefines-a-console-generation",
+    "https://www.youtube.com/watch?v=qsBU0bcpONA",
+    "https://consolyte.gg/articles/gta-6-graphics-comparison-ps5-vs-ps5-pro",
+    "https://vgtimes.com/gaming-news/175004-ray-tracing-realistic-physics-and-30-fps-digital-foundry-takes-a-technical-deep-dive-into-gta-6.html",
+    "https://www.kitguru.net/gaming/matthew-wilson/gta-6-includes-advanced-ray-tracing-even-on-base-consoles/",
+    "https://80.lv/articles/behind-the-incredible-new-tech-and-systems-rockstar-built-to-make-gta-6-feel-alive"
+  ]
+}
