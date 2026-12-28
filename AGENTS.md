@@ -12,6 +12,7 @@ Cuando el usuario pida un reel / TikTok / Short / video corto sobre un tema, sig
 | guion (reel.json) | `.claude/skills/reel-script/SKILL.md` |
 | voz y tiempos | `.claude/skills/reel-voice/SKILL.md` |
 | escenas Remotion | `.claude/skills/reel-visuals/SKILL.md` |
+| técnicas de render 3D/efectos | `.claude/skills/reel-visuals/references/render-techniques.md` + agentes `.claude/agents/fx-*.md` |
 | render + QA | `.claude/skills/reel-qa/SKILL.md` |
 | publicación | `.claude/skills/reel-publish/SKILL.md` |
 | métricas | `.claude/skills/reel-metrics/SKILL.md` |

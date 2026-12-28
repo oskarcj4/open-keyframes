@@ -62,6 +62,13 @@ going over doesn't make the render faster, it just makes the system start killin
 
 ## Adding your own skills or adapting the existing ones
 
+- Render techniques (PBR, IBL, raymarching, GPU instancing, particles, destruction…) are mapped in
+  `.claude/skills/reel-visuals/references/render-techniques.md`. In Claude Code the work is split
+  automatically: `fx-director` (most capable model) picks the techniques per beat and writes
+  `reels/<slug>/fx-plan.json`; `fx-implementer` (smaller model) and `fx-tweaker` (smallest) apply
+  them in parallel. Change the models in the `model` field of `.claude/agents/fx-*.md`. Agents
+  without subagents follow the same steps sequentially.
+
 - Edit `.claude/skills/<skill>/SKILL.md`: Markdown with frontmatter (`name`, `description`).
   The `description` is what the agent uses to decide when to load the skill.
 - New visual components go in `src/kit/` (not in a single reel) so every future reel can use them.

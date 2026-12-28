@@ -29,6 +29,10 @@ asegurar una de esas decisiones, y el QA mide el resultado sobre el video real.
    Estilo `studio` por defecto (minimalista, 3D, subtítulos arriba) salvo que el usuario o el
    nicho pidan otro. Si un beat necesita un objeto realista, créalo con `tools/image.py`.
    Escribe `src/reels/<slug>/index.tsx` + `scenes.tsx`. El registro es automático.
+   Si hay 3D o efectos de luz, volumen, partículas o destrucción: el director de efectos
+   (`fx-director`, el modelo más capaz) elige las técnicas por beat y los implementadores
+   (`fx-implementer` / `fx-tweaker`, más pequeños) las aplican. Detalle en reel-visuals,
+   "Técnicas de render y delegación".
 4. **Render + QA** → `.claude/skills/reel-qa/SKILL.md`. Si no hay `ok.config.json`, antes
    pregunta la potencia (ver "Potencia" abajo).
    `npm run render <slug>` y `python3 tools/qa.py <slug>`. Abre `out/<slug>/frames.png`

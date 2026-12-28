@@ -215,9 +215,50 @@ No condiciones la *coreografía* a la calidad: solo detalle y nitidez, el video 
 `accent` = lo que se explica, `accent2` = contraste, `accent3` = números/énfasis.
 Constantes: `W, H, FPS, SAFE, FOCUS, CAPTION_Y`.
 
+## Técnicas de render y delegación (automático)
+
+Catálogo completo: [técnicas de render](references/render-techniques.md). Cubre procedural
+modeling, displacement, procedural noise, slope masking, normal maps, GPU instancing, PBR
+materials, roughness map, ambient occlusion, subsurface scattering, shadow mapping, soft shadows,
+image-based lighting, HDRI sky, volumetric light, raymarching, planar reflection, GPU particles,
+procedural destruction (solo si aplica) y motion blur: qué idea pide cada una, cómo se aplica
+con el kit, su costo por perfil y quién la implementa.
+
+**Cuándo se activa:** siempre que algún beat tenga 3D (`Stage3D`, `Exploded3D`, `Earbud3D`) o un
+efecto de luz, volumen, partículas o destrucción. Si el reel es solo SVG 2D, sáltalo.
+
+**Reparto de trabajo** (el agente que sigue esta skill lo hace solo, sin preguntar):
+
+| rol | agente (`.claude/agents/`) | modelo | hace |
+|---|---|---|---|
+| director de efectos | `fx-director` | el más capaz (`opus`) | elige técnicas por beat, escribe `reels/<slug>/fx-plan.json`, revisa y aprueba |
+| implementador | `fx-implementer` | más pequeño (`sonnet`) | construye un componente nuevo en `src/kit/fx/` por tarea `standard` |
+| ajustes | `fx-tweaker` | el más pequeño (`haiku`) | configura lo que el kit ya trae, tareas `small` |
+
+Por qué así: elegir qué técnica cuenta mejor una idea, con qué presupuesto y en qué palabra, es
+la decisión difícil y la que más cambia el resultado; implementar una tarea ya especificada no
+necesita el modelo más caro, y en paralelo es más rápido. Para cambiar de modelo, edita el campo
+`model` del agente.
+
+1. Lanza `fx-director` con el slug. Espera `fx-plan.json`.
+2. Lanza en paralelo un `fx-implementer` por cada tarea `standard` y un `fx-tweaker` por cada
+   tarea `small`, pasándole a cada uno su tarea completa (id, file, spec, acceptance). El plan
+   garantiza que dos tareas no tocan el mismo archivo.
+3. Integra tú: exporta los componentes nuevos desde `src/kit/index.ts`, úsalos en
+   `scenes.tsx` anclados a las palabras del plan (`integration`), `npx tsc --noEmit`.
+4. Vuelve a llamar a `fx-director` con la lista de archivos para la revisión. Aplica sus cambios
+   (o relanza al implementador de esa tarea) hasta que apruebe. Máximo 2 vueltas.
+5. Sigue con el proceso normal (stills, render, QA).
+
+**Agentes sin subagentes** (Codex, Cursor, Gemini, etc.): haz los mismos pasos tú en orden:
+primero el plan completo con los criterios del director (`.claude/agents/fx-director.md`),
+después cada tarea con las reglas de `fx-implementer.md` / `fx-tweaker.md`, y al final la
+revisión.
+
 ## Proceso
 
 1. Para cada beat escribe en un comentario: protagonista, palabras ancla → evento, cámara.
+   Si hay 3D o efectos, primero el plan de técnicas (sección anterior).
 2. Programa escena por escena. Reutiliza piezas entre escenas (la misma rejilla, el mismo teléfono):
    la continuidad visual se siente "producida" y es más barata de renderizar.
 3. `npx tsc --noEmit` debe pasar.
