@@ -1,0 +1,988 @@
+{
+  "slug": "datacenter-gpu",
+  "profile": "max",
+  "gpu": true,
+  "concept": "Un solo diorama 3D isométrico (cámara perspectiva fov 24, look de maqueta con tilt-shift y bloom) que crece con cada problema: escritorio -> cuarto -> casa de muñecas en corte -> sótano -> dentro del rack (MIG, NVLink) -> 1 000 racks que brotan alrededor de NUESTRO rack mientras la casa desaparece -> inmersión en un LED, blanco total y vuelta exacta al frame 0. El mundo es función pura del tiempo global, así que los 14 cortes son invisibles. Fenómenos físicos visibles: calor (cámara térmica en barrido + heat haze), aire (partículas que pasan de caos a orden y cierran el lazo por el CRAC), electricidad (flujo por cables, chispas, apagón real de las luces), sonido (frentes de onda 3D), humo del diésel, NVLink como malla de luz contra un 'tu internet' casi quieto.",
+  "budget": "max con GPU (RTX 3050, angle-egl, 3 pestañas, dpr 2): <= 2 técnicas pesadas por escena; pesadas usadas: pasada térmica (calor, primer segundo de pasillos) y motion blur (escala, loop). Estimación ~14 min (ver integración, punto 8).",
+  "beats": [
+    {
+      "id": "hook",
+      "idea": "una PC gamer normal en su escritorio: la GPU brilla adentro",
+      "anchor": "GPU",
+      "techniques": [
+        {
+          "name": "PBR materials",
+          "role": "dominante",
+          "why": "es el plano del gancho y del último frame: vidrio templado con reflejos del envMap, aluminio anodizado, RGB emisivo; tiene que verse como un render de producto",
+          "tier": "standard",
+          "task": "t4"
+        },
+        {
+          "name": "post-processing (bloom + tilt-shift)",
+          "role": "apoyo",
+          "why": "el RGB y la GPU brillan de verdad (HDR) y el tilt-shift vende desde el frame 0 que esto es una maqueta que va a crecer",
+          "tier": "standard",
+          "task": "t2"
+        },
+        {
+          "name": "soft shadows",
+          "role": "apoyo",
+          "why": "rig 'world' con sombra que sigue al encuadre: la PC 'apoyada' en el escritorio",
+          "tier": "standard",
+          "task": "t1"
+        }
+      ]
+    },
+    {
+      "id": "rentar",
+      "idea": "compras 8 GPUs de 30 000 dólares: caen una tras otra sobre el escritorio",
+      "anchor": "ocho",
+      "techniques": [
+        {
+          "name": "procedural modeling",
+          "role": "dominante",
+          "why": "módulo acelerador genérico (placa + disipador alto de aletas instanciadas) que se lee como 'pieza cara y pesada' sin copiar un producto",
+          "tier": "standard",
+          "task": "t4"
+        },
+        {
+          "name": "GPU particles",
+          "role": "apoyo",
+          "why": "polvo al aterrizar (SparkBurst3D con colores grises, sin estela): da peso a cada golpe",
+          "tier": "standard",
+          "task": "t3"
+        }
+      ]
+    },
+    {
+      "id": "rack",
+      "idea": "no caben en la torre: van a un servidor 8U atornillado a un rack",
+      "anchor": "rack",
+      "techniques": [
+        {
+          "name": "procedural modeling",
+          "role": "dominante",
+          "why": "chasis 8U con la bandeja 2x4 donde vuelan los 8 módulos, rack 42U con rieles y puerta perforada; LEDs que se encienden en 'rack'",
+          "tier": "standard",
+          "task": "t4"
+        },
+        {
+          "name": "PBR materials",
+          "role": "apoyo",
+          "why": "acero, rejillas y LEDs emisivos que el bloom hace leer a distancia",
+          "tier": "standard",
+          "task": "t4"
+        }
+      ]
+    },
+    {
+      "id": "calor",
+      "idea": "10 kW: cada vatio se vuelve calor, como siete secadoras",
+      "anchor": "calor",
+      "techniques": [
+        {
+          "name": "vista térmica (pasada alternativa en color falso)",
+          "role": "dominante",
+          "why": "el calor es invisible: un barrido de cámara térmica (ironbow) convierte el cuarto en un mapa de temperatura que sube de azul a rojo; las secadoras aparecen igual de calientes que el rack",
+          "tier": "standard",
+          "task": "t2"
+        },
+        {
+          "name": "heat haze (refracción en pantalla)",
+          "role": "apoyo",
+          "why": "el aire sobre el rack ondula: el calor se ve también en la imagen normal antes del barrido",
+          "tier": "standard",
+          "task": "t2"
+        },
+        {
+          "name": "GPU particles",
+          "role": "apoyo",
+          "why": "la energía entra por el cable (amarillo) y sale como columna caliente; chorros de las 7 secadoras",
+          "tier": "standard",
+          "task": "t3"
+        }
+      ]
+    },
+    {
+      "id": "pasillos",
+      "idea": "ordenar el aire: frío por delante, caliente por detrás, encerrado en su pasillo",
+      "anchor": "delante",
+      "techniques": [
+        {
+          "name": "GPU particles",
+          "role": "dominante",
+          "why": "miles de partículas que pasan de caos (aire mezclado) a corrientes ordenadas frías que entran por el frente y calientes que salen por detrás (fórmula cerrada caos->camino)",
+          "tier": "standard",
+          "task": "t3"
+        },
+        {
+          "name": "PBR materials",
+          "role": "apoyo",
+          "why": "paneles de policarbonato ahumado de la contención que se arman y encierran el aire caliente",
+          "tier": "standard",
+          "task": "t6"
+        }
+      ]
+    },
+    {
+      "id": "crac",
+      "idea": "el aire de precisión cierra el circuito: entra caliente arriba, se enfría en el serpentín, sale frío abajo",
+      "anchor": "toneladas",
+      "techniques": [
+        {
+          "name": "GPU particles",
+          "role": "dominante",
+          "why": "el lazo completo de aire (frente -> rack -> pasillo -> ducto -> serpentín -> piso) con rampa de color rojo -> azul dentro del CRAC",
+          "tier": "standard",
+          "task": "t3"
+        },
+        {
+          "name": "procedural modeling",
+          "role": "apoyo",
+          "why": "CRAC en corte con serpentín en A que brilla cian: muestra dónde se enfría",
+          "tier": "standard",
+          "task": "t6"
+        }
+      ]
+    },
+    {
+      "id": "luz",
+      "idea": "un circuito de casa no aguanta 10 kW: chispas, salta el breaker, apagón; y el ruido",
+      "anchor": "luz",
+      "techniques": [
+        {
+          "name": "GPU particles",
+          "role": "dominante",
+          "why": "chispas balísticas con rebote en el tablero (cerradas, con chisporroteo previo), flujo eléctrico que se acelera y ondas de sonido 3D que salen del rack",
+          "tier": "standard",
+          "task": "t3"
+        },
+        {
+          "name": "post-processing (bloom + exposición)",
+          "role": "apoyo",
+          "why": "destello del corto y casa a oscuras donde solo queda lo emisivo",
+          "tier": "standard",
+          "task": "t2"
+        },
+        {
+          "name": "procedural modeling",
+          "role": "apoyo",
+          "why": "la casa de muñecas en corte con tablero e interruptor que salta",
+          "tier": "standard",
+          "task": "t7"
+        }
+      ]
+    },
+    {
+      "id": "sotano",
+      "idea": "lo bajas al sótano con su propia línea eléctrica y el calor saliendo por un ducto",
+      "anchor": "sótano",
+      "techniques": [
+        {
+          "name": "procedural modeling",
+          "role": "dominante",
+          "why": "corte transversal del terreno (capas de suelo) que revela el sótano; la plataforma baja el equipo completo",
+          "tier": "standard",
+          "task": "t7"
+        },
+        {
+          "name": "GPU particles",
+          "role": "apoyo",
+          "why": "energía por la línea nueva y aire caliente por el ducto hasta la condensadora",
+          "tier": "standard",
+          "task": "t3"
+        },
+        {
+          "name": "heat haze (refracción en pantalla)",
+          "role": "apoyo",
+          "why": "el calor que sale de la condensadora ondula el aire",
+          "tier": "standard",
+          "task": "t2"
+        }
+      ]
+    },
+    {
+      "id": "ups",
+      "idea": "un apagón tumba a los clientes; la UPS toma la carga al instante y el diésel arranca solo",
+      "anchor": "arranca",
+      "techniques": [
+        {
+          "name": "GPU particles",
+          "role": "dominante",
+          "why": "la energía cambia de fuente sin cortarse (red -> baterías -> generador) y el diésel arranca con una bocanada negra de humo (billboards con textura procedural)",
+          "tier": "standard",
+          "task": "t3"
+        },
+        {
+          "name": "procedural modeling",
+          "role": "apoyo",
+          "why": "UPS con barra de carga que baja y sube, generador con vibración cerrada y tapa de escape",
+          "tier": "standard",
+          "task": "t9"
+        }
+      ]
+    },
+    {
+      "id": "slo",
+      "idea": "99,9 % = menos de 9 horas caído al año",
+      "anchor": "99,9",
+      "techniques": []
+    },
+    {
+      "id": "mig",
+      "idea": "MIG parte cada GPU en 7 GPUs aisladas que Kubernetes cobra por separado",
+      "anchor": "siete",
+      "techniques": [
+        {
+          "name": "procedural modeling",
+          "role": "dominante",
+          "why": "el dado se parte en 7 rebanadas, cada una con su memoria, de colores distintos que coinciden con los 7 clientes 2D",
+          "tier": "standard",
+          "task": "t5"
+        },
+        {
+          "name": "volumetric light (barata)",
+          "role": "apoyo",
+          "why": "jaulas de luz aditivas con campo que corre: 'aisladas' se ve literal",
+          "tier": "standard",
+          "task": "t5"
+        },
+        {
+          "name": "post-processing (bloom + tilt-shift)",
+          "role": "apoyo",
+          "why": "macro: el tilt-shift fuerte hace de profundidad de campo de primer plano",
+          "tier": "standard",
+          "task": "t2"
+        }
+      ]
+    },
+    {
+      "id": "nvlink",
+      "idea": "las 8 juntas hablando a 900 GB/s: 7 200 veces tu internet",
+      "anchor": "900",
+      "techniques": [
+        {
+          "name": "GPU particles",
+          "role": "dominante",
+          "why": "pulsos con estela larga que corren por las 32 curvas a 3,5 m/s contra UN punto que avanza a 3,5/7 200 m/s por 'tu internet' (la proporción real: casi quieto)",
+          "tier": "standard",
+          "task": "t3"
+        },
+        {
+          "name": "procedural modeling",
+          "role": "apoyo",
+          "why": "tubos de luz GPU <-> chip de conmutación (topología real 8 x 4) con rayas que corren",
+          "tier": "standard",
+          "task": "t5"
+        },
+        {
+          "name": "post-processing (bloom)",
+          "role": "apoyo",
+          "why": "la malla de luz brilla",
+          "tier": "standard",
+          "task": "t2"
+        }
+      ]
+    },
+    {
+      "id": "escala",
+      "idea": "repites todo mil veces: un datacenter",
+      "anchor": "mil",
+      "techniques": [
+        {
+          "name": "GPU instancing",
+          "role": "dominante",
+          "why": "1 000 racks en pocos draw calls que brotan en onda alrededor de NUESTRO rack mientras la casa desaparece; LEDs y luces de techo en barrido",
+          "tier": "standard",
+          "task": "t8"
+        },
+        {
+          "name": "motion blur",
+          "role": "apoyo",
+          "why": "pull-back de 4 m a 185 m en ~2 s: el desenfoque real de cámara vende la velocidad (motionBlur: true en la SceneDef; solo aquí y en loop)",
+          "tier": "small",
+          "task": null
+        },
+        {
+          "name": "fog (perspectiva aérea)",
+          "role": "apoyo",
+          "why": "FogExp2 de Stage3D: da escala a la vista aérea",
+          "tier": "standard",
+          "task": "t1"
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "idea": "volver al principio: todo empezó con una PC gamer",
+      "anchor": "así",
+      "techniques": [
+        {
+          "name": "motion blur",
+          "role": "dominante",
+          "why": "inmersión de 185 m a 0,9 m dentro de un LED del rack en medio segundo (motionBlur: true en la SceneDef)",
+          "tier": "small",
+          "task": null
+        },
+        {
+          "name": "post-processing (whiteout)",
+          "role": "apoyo",
+          "why": "el LED se vuelve blanco total y del blanco sale el brillo de la GPU de la PC: corte invisible al mundo del gancho",
+          "tier": "standard",
+          "task": "t2"
+        },
+        {
+          "name": "GPU instancing",
+          "role": "apoyo",
+          "why": "el datacenter que se deja atrás en la inmersión",
+          "tier": "standard",
+          "task": "t8"
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "tier": "standard",
+      "technique": "cámara orbital por frame + rig de luces 'world' con sombra que sigue al encuadre + fog (extensión de Stage3D)",
+      "file": "src/kit/Three3D.tsx",
+      "spec": "REGLAS COMUNES (valen para todo tu archivo).\n(a) Stack: Remotion 4 + @react-three/fiber 8 + three 0.170 + TypeScript. Tu componente vive DENTRO de un <Stage3D> (src/kit/Three3D.tsx), que ya crea el <ThreeCanvas>, la cámara, las luces y el envMap PMREM (StudioEnv). No crees otro canvas ni luces globales (salvo que este spec lo pida). Unidades = METROS, y hacia arriba. Define localmente `type V3 = [number, number, number]` (sin export).\n(b) Determinismo: Remotion renderiza frames sueltos, en paralelo, en desorden y, con motion blur, en sub-frames fraccionarios. Todo valor animado sale de las props (la escena pasa `t` = segundos y progresos 0..1, que pueden ser fraccionarios) o de fórmulas cerradas f(semilla, t). Prohibido: Math.random, Date, performance.now, el delta/clock de useFrame, useState/useRef que acumule entre frames, integrar física paso a paso. Aleatoriedad: `hash` de ../anim (semilla fija) o @remotion/noise. Parpadeos discretos (LEDs) sí pueden usar Math.floor(t*k) a propósito.\n(c) CUÁNDO escribir lo que cambia por frame: en el CUERPO del render o en useLayoutEffect. NUNCA en useEffect: @remotion/three dibuja el frame (advance) en un useEffect que corre ANTES que los useEffect de tus componentes, así que lo escrito en useEffect sale un frame tarde y en su valor inicial (0) en el primer frame de cada pestaña: es la causa probable del 'uniform que llega en 0' que tuvo BokehField. Orden de preferencia para llevar valores animados a la GPU: 1) propiedades de materiales estándar (color, emissive, emissiveIntensity, opacity, visible, map.offset) y transforms de objetos; 2) atributos (BufferAttribute / InstancedBufferAttribute / instanceMatrix) con needsUpdate = true; 3) uniforms de ShaderMaterial escritos en el cuerpo del render. Todo parámetro animado de un shader propio necesita la PRUEBA DE DOS STILLS de (i).\n(d) Recursos: geometrías, materiales y texturas en useMemo con dependencias estables (nunca recrear por frame); dispose en el cleanup. Partes repetidas = UNA InstancedMesh (aletas, teclas, rejillas, LEDs, lamas) o geometrías fusionadas con mergeGeometries (three/examples/jsm/utils/BufferGeometryUtils.js) cuando comparten material. Geometrías/materiales idénticos entre instancias del componente: compártelos con una caché a nivel de módulo creada perezosamente (esa caché no necesita dispose). No montes/desmontes luces según el frame (cambiar el número de luces recompila todos los materiales): déjalas montadas y usa intensity 0. Texturas procedurales: DataTexture generada UNA vez con fórmula + hash (sin canvas 2D, sin archivos, colorSpace SRGB para mapas de color).\n(e) Calidad: `import { getQuality, qn } from \"../quality\"`. getQuality() = { level: 'eco'|'balanced'|'max', dpr (1 / 1.5 / 2), shadowMap, envMap (false en eco), particles (0.6 / 1 / 1.6), motionBlur }. qn(n) = round(n*particles), mínimo 1. La coreografía (qué se ve y cuándo) es idéntica en todos los perfiles; solo cambia el detalle. En eco aplica la versión barata que indica este spec.\n(f) Diseño original y genérico: sin logos, sin texto de marca, sin parecido a productos reales concretos (nada del verde/dorado de NVIDIA). Los rótulos los pone la escena en 2D, nunca van en el modelo.\n(g) Legibilidad: la escena usa cámara perspectiva fov 24°. A distancia d, 1 m mide 4517/d px de alto en el lienzo 1080x1920 (d=3 -> 1506 px/m; d=7 -> 645 px/m; d=40 -> 113 px/m; d=180 -> 25 px/m). Todo detalle que deba leerse mide >= 8 px a la distancia de uso de este spec; lo muy fino (aletas, rejillas, perforaciones) debe verse como textura uniforme, sin moiré, también a la distancia mayor indicada. Nada importante puede depender de verse de canto. Emisivos que deban 'brillar' con el bloom del PostFX: emissiveIntensity >= 2 (toneMapped normal).\n(h) Solo creas/editas TU archivo. No toques src/kit/index.ts, el catálogo, otros archivos del kit ni src/reels/datacenter-gpu/*. src/kit/Studio.tsx (tiene cambios de otra sesión), src/reels/inodos-vs-bytes/ y reels/inodos-vs-bytes/ son de SOLO LECTURA: no los edites, no los formatees, no los borres. Importa con rutas relativas (../anim, ../quality, ../theme, ../Three3D). Exporta EXACTAMENTE los nombres del spec (el kit hace `export *` de todos los módulos: un nombre repetido rompe la compilación); helpers internos sin export. Comentario inicial corto en español: qué hace y por qué así. Para probar usa la API ACTUAL de Stage3D (camZ, fov, floorY; cámara fija en [0,0,camZ] mirando a -z) y rota/traslada tu grupo para la vista 3/4 (p. ej. rotation [0.35, -0.6, 0]): no dependas de las props nuevas de Stage3D, otra tarea las agrega en paralelo.\n(i) Prueba visual OBLIGATORIA. Crea el reel temporal src/reels/fxtest-t1-camrig/index.tsx (el slug es exactamente el nombre de la carpeta) escrito COMPLETO en una sola escritura (otros implementadores compilan el mismo bundle en paralelo):\n  import React from \"react\"; import { defineReel, Stage3D, useCurrentFrame } from \"../../kit\"; import { ... } from \"../../kit/fx/<TuArchivo>\";\n  const Test: React.FC = () => { const frame = useCurrentFrame(); const t = frame / 30; return (<> <Stage3D camZ={...} fov={24}> ... </Stage3D> {/* overlays 2D opcionales */} </>); };\n  export default defineReel({ slug: \"fxtest-t1-camrig\", source: \"datacenter-gpu\", palette: \"studio\", background: \"studio\", captions: false, scenes: [{ beats: \"hook\", Scene: Test, transition: \"cut\" }] });\n`source` reutiliza la línea de tiempo de datacenter-gpu: la única escena dura todo el reel (frames 0..2031). Stills:\n  npx remotion still src/index.ts fxtest-t1-camrig out/fxtest-t1/camrig-f<N>.png --frame=<N> --scale=0.5 --gl=angle-egl --chrome-mode=chrome-for-testing\n(si angle-egl no crea contexto WebGL prueba --gl=vulkan con el mismo chrome-mode; último recurso --gl=swangle y dilo en tu respuesta). Sin --props = perfil balanced. eco: --props='{\"okQuality\":{\"level\":\"eco\",\"dpr\":1,\"shadowMap\":1024,\"envMap\":false,\"particles\":0.6,\"motionBlur\":0}}'   max: --props='{\"okQuality\":{\"level\":\"max\",\"dpr\":2,\"shadowMap\":4096,\"envMap\":true,\"particles\":1.6,\"motionBlur\":0}}'. Mira CADA PNG con la herramienta Read (no basta con que el comando termine). PRUEBA DE DOS STILLS: renderiza dos frames que solo difieren en el parámetro animado y mide: python3 -c \"from PIL import Image, ImageChops; import sys; a=Image.open(sys.argv[1]).convert('L'); b=Image.open(sys.argv[2]).convert('L'); box=tuple(map(int,sys.argv[3:7])) if len(sys.argv)>6 else None; a=a.crop(box) if box else a; b=b.crop(box) if box else b; d=ImageChops.difference(a,b); print(sum(d.getdata())/(a.size[0]*a.size[1]))\" A.png B.png [x0 y0 x1 y1]  (diff medio > 0.5 = cambió; < 0.2 = igual). Si el bundle falla por un fxtest-* que no es tuyo, espera 60 s y reintenta; nunca edites ni borres reels ajenos. Si `npx tsc --noEmit` falla SOLO por archivos de otras tareas en curso, filtra la salida por tu ruta y repórtalo. Al terminar BORRA src/reels/fxtest-t1-camrig/ y out/fxtest-t1/ (y nada más).\n(j) Responde con: archivo, API (una línea por prop/export), qué verificaste (números de los diffs, segundos por still en max), qué quedó sin verificar.\n\nQUÉ CONSTRUIR (t1, EDICIÓN ACOTADA de src/kit/Three3D.tsx; NO crees otro archivo del kit). Este reel es un único mundo 3D en metros (escritorio -> cuarto -> casa en corte -> sótano -> datacenter de 1 000 racks) con una cámara que se aleja de 3 m a 185 m. Hace falta que Stage3D acepte una cámara orbital por frame, un rig de luces 'world' cuya sombra siga al encuadre, niebla y fondo, y helpers para anclar overlays 2D. Compatibilidad total: sin las props nuevas, Stage3D renderiza EXACTAMENTE igual que hoy (lente-camara, airpods-ruido, Exploded3D y Earbud3D dependen de él). Three3D.tsx ya se exporta con `export *` desde src/kit/index.ts: tus exports nuevos quedan disponibles sin tocar index.ts. Escribe el archivo completo en una sola escritura (otros implementadores importan Stage3D en paralelo) y deja intactos Part3D, Exploded3D, Earbud3D y sus props.\n\nEXPORTS NUEVOS (exactos):\nexport type Vec3 = [number, number, number];\nexport type Cam3D = { target: Vec3; dist: number; yaw: number; pitch: number; fov?: number; roll?: number; screenY?: number; shake?: number; time?: number };\n  - yaw en grados: 0 = cámara en +z mirando hacia -z; 90 = cámara en +x mirando hacia -x. pitch en grados sobre el horizonte (positivo = cámara arriba mirando hacia abajo). fov vertical (default 24). roll en grados (default 0). screenY = px del lienzo de 1920 donde se proyecta el target (default 1000 = centro de la zona protagonista 520-1480; los subtítulos viven en y≈330). shake 0..1 = temblor determinista; time = segundos que alimentan el temblor.\nexport type CamKey3D = Cam3D & { t: number; dur?: number; ease?: 'inOut' | 'out' | 'linear' };\nexport const camPosition = (c: Cam3D): Vec3;   // target + dist*(cos(pitch)*sin(yaw), sin(pitch), cos(pitch)*cos(yaw)), sin temblor\nexport const camAt = (keys: CamKey3D[], t: number, orbit?: { yawPerSec: number; t0?: number }): Cam3D;\nexport const projectToScreen = (p: Vec3, cam: Cam3D, size?: { width: number; height: number }) => { x: number; y: number; depth: number; visible: boolean };\nexport const pxPerMeter = (cam: Cam3D, height?: number) => number;   // height(1920)/(2*dist*tan(fov/2))\n\ncamAt (función pura, sin React, usable desde overlays 2D): keys ordenadas por t; cada key es la cámara que LLEGA en su t. El tramo a -> b empieza en max(a.t, b.t - (b.dur ?? 0.8)) y termina en b.t; antes de la primera key = la primera; después de la última = la última. u = easing del progreso: inOut = Easing.bezier(0.65, 0, 0.2, 1) de remotion (igual que el Camera 2D del kit), out = Easing.bezier(0.2, 0.7, 0.2, 1), linear. dist en escala LOGARÍTMICA: exp(lerp(ln a.dist, ln b.dist, u)) (un zoom de 100x se siente parejo). target con PESO DE ZOOM para que el sujeto no se salga del cuadro: si a.dist != b.dist, w = (dist(u) - a.dist) / (b.dist - a.dist) (fracción LINEAL de distancia recorrida: al acercarse el target llega temprano, al alejarse sale tarde); si son iguales, w = u; target = lerp(a.target, b.target, w). yaw, pitch, fov, roll, screenY, shake: lerp con u (yaw sin envolver; la escena da valores continuos). Campos opcionales ausentes = default. time = t. orbit: yaw += orbit.yawPerSec * (t - (orbit.t0 ?? 0)) después de interpolar.\nTemblor (si shake > 0): offset de posición = shake * 0.006 * dist * (noise2D('cs-x', time*9, 0), noise2D('cs-y', 0, time*9), noise2D('cs-z', time*9, time*9)) y roll extra = shake * 0.5 grados * noise2D('cs-r', time*7, 3) (import { noise2D } from '@remotion/noise'). projectToScreen aplica el mismo temblor (los overlays tiemblan con la cámara).\nprojectToScreen: construye una PerspectiveCamera idéntica a la del rig (misma posición con temblor, up (0,1,0), lookAt(target), roll, fov, aspect = width/height con default 1080x1920, near/far, el MISMO setViewOffset) y proyecta; x, y en px del lienzo; depth = distancia a lo largo del eje de vista; visible = delante de la cámara y dentro del cuadro. Debe coincidir con el render al píxel. Reutiliza objetos THREE a nivel de módulo para no generar basura (es llamada muchas veces por frame).\n\nSTAGE3D — props nuevas (todas opcionales; las actuales camZ, fov, floorY, children no cambian):\n view?: Cam3D — si existe, un componente interno <CameraRig> montado como PRIMER hijo del ThreeCanvas (antes de las luces y de children, para que los hijos que leen la cámara en su render la vean ya actualizada) escribe EN SU CUERPO DE RENDER, en cada render: camera.position = camPosition + temblor; camera.up.set(0,1,0); camera.lookAt(target); roll (rotateZ local después del lookAt); camera.fov; camera.aspect = size.width/size.height; camera.near = max(0.002, dist/150); camera.far = dist*60 + 150; camera.setViewOffset(W, H, 0, H/2 - screenY*(H/1920), W, H) con W, H = size de useThree (así el target cae en screenY); updateProjectionMatrix(); updateMatrixWorld(). Sin view: la cámara fija de hoy.\n lighting?: 'studio' | 'world' — default 'studio' = las luces actuales tal cual (incluidas las de acento). 'world' (diorama en metros, sin luces de acento): hemisphereLight(sky '#9fb3d9', ground '#1a1410', 0.55*light); ambientLight(0.12*light); key directionalLight color keyColor (default '#fff1dc') intensidad 2.2*light, castShadow, shadow-mapSize = getQuality().shadowMap, shadow-bias -0.0004, shadow-normalBias 0.02, shadow-radius 4; dirección keyDir (default [-0.45, 1, 0.55], normalizada: luz desde arriba-izquierda-frente). La sombra SIGUE AL ENCUADRE: S = 0.75 * alto visible en el target = 0.75 * 2*dist*tan(fov/2); light.position = target + dir*(3*S + 5); light.target.position = target (el target de la luz debe estar en la escena: <primitive object={light.target} /> o scene.add); cámara de sombra ortográfica left/right/top/bottom = ±S, near 0.1, far 6*S + 10, updateProjectionMatrix() cada render. Sin view, usa target [0,0,0] y dist camZ.\n light?: number — multiplicador 0..1+ de TODAS las luces del rig (en ambos modos) y del environmentIntensity (apagón). Default 1.\n keyColor?: string; keyDir?: Vec3;\n envIntensity?: number — default 0.9 en 'studio' (lo de hoy) y 0.45 en 'world'; el valor efectivo es envIntensity*light. ARREGLO NECESARIO en StudioEnv: hoy `intensity` está en las dependencias del useLayoutEffect que genera el PMREM, así que animarla regeneraría el PMREM cada frame. Sepáralo: la generación depende solo de [gl, scene]; scene.environmentIntensity se asigna en el cuerpo del render en cada render.\n fog?: { color: string; density: number } | null — scene.fog = FogExp2 (créala una vez; actualiza color/density en el render; null o ausente => scene.fog = null).\n background?: string | null — scene.background = Color (actualiza en el render); null/ausente = transparente como hoy.\nTodas las asignaciones a scene/cámara/luces van en el cuerpo del render de componentes internos dentro del canvas (o en useLayoutEffect), nunca en useEffect. El piso de sombra floorY y el modo 'studio' quedan idénticos.\n\nPRUEBA (reel fxtest-t1-camrig): piso 40x40 m (meshStandardMaterial '#2a2d33', receiveShadow) en y=0; caja roja 1x1x1 en A=[0,0.5,0] y caja azul en B=[6,0.5,-8] (castShadow) + 6 cajas grises repartidas; esfera emisiva r=0.06 (emissive '#ff2a2a', emissiveIntensity 3) en M=[1.2,0.8,-0.6]. Stage3D lighting='world' background='#0b0d12' view=camAt([{t:0,target:[0,0.5,0],dist:6,yaw:35,pitch:25},{t:2,target:[6,0.5,-8],dist:60,yaw:35,pitch:40,dur:2},{t:4,target:[6,0.5,-8],dist:60,yaw:35,pitch:40}], t, {yawPerSec:4}); fog {color:'#0b0d12', density:0.012} solo si t>3; light = t>4.5 ? 0.15 : 1. Overlay 2D fuera del Stage3D: anillo SVG rojo de 24 px de diámetro en projectToScreen(M, cam) y cruz verde en projectToScreen(target, cam).",
+      "acceptance": [
+        "npx tsc --noEmit pasa",
+        "Compatibilidad: still de lente-camara --frame=45 y de airpods-ruido --frame=30 ANTES y DESPUÉS de la edición (guárdalos en out/fxtest-t1/): diff medio < 0.5 en ambos",
+        "fxtest-t1-camrig f0 a --scale=1: la esfera roja queda dentro del anillo (error <= 3 px) y la cruz del target en y = 1000 ± 4 px; hay sombras de las cajas sobre el piso (prueba de que f0 ya usa la cámara y la luz nuevas)",
+        "f30 (zoom a mitad del tramo log): la caja azul B está dentro del cuadro; stills f28, f30, f32 sin saltos",
+        "f60 (vista a 60 m): sombras todavía visibles bajo las cajas (la sombra sigue al encuadre); f100 vs f60: la niebla oscurece lo lejano",
+        "f140 (light 0.15): escena oscura pero la esfera emisiva sigue brillante; el PMREM no se regenera al cambiar light (verificado con un console.log temporal en la generación o por lectura del código, y quitado después)",
+        "Determinismo: f30 renderizado dos veces en procesos distintos -> diff 0",
+        "grep: sin Math.random ni Date en Three3D.tsx; ninguna asignación por frame dentro de useEffect"
+      ]
+    },
+    {
+      "id": "t2",
+      "tier": "standard",
+      "technique": "post-processing: bloom HDR, tilt-shift, heat haze (refracción en pantalla), vista térmica (pasada alternativa en color falso), whiteout",
+      "file": "src/kit/fx/PostFX.tsx",
+      "spec": "REGLAS COMUNES (valen para todo tu archivo).\n(a) Stack: Remotion 4 + @react-three/fiber 8 + three 0.170 + TypeScript. Tu componente vive DENTRO de un <Stage3D> (src/kit/Three3D.tsx), que ya crea el <ThreeCanvas>, la cámara, las luces y el envMap PMREM (StudioEnv). No crees otro canvas ni luces globales (salvo que este spec lo pida). Unidades = METROS, y hacia arriba. Define localmente `type V3 = [number, number, number]` (sin export).\n(b) Determinismo: Remotion renderiza frames sueltos, en paralelo, en desorden y, con motion blur, en sub-frames fraccionarios. Todo valor animado sale de las props (la escena pasa `t` = segundos y progresos 0..1, que pueden ser fraccionarios) o de fórmulas cerradas f(semilla, t). Prohibido: Math.random, Date, performance.now, el delta/clock de useFrame, useState/useRef que acumule entre frames, integrar física paso a paso. Aleatoriedad: `hash` de ../anim (semilla fija) o @remotion/noise. Parpadeos discretos (LEDs) sí pueden usar Math.floor(t*k) a propósito.\n(c) CUÁNDO escribir lo que cambia por frame: en el CUERPO del render o en useLayoutEffect. NUNCA en useEffect: @remotion/three dibuja el frame (advance) en un useEffect que corre ANTES que los useEffect de tus componentes, así que lo escrito en useEffect sale un frame tarde y en su valor inicial (0) en el primer frame de cada pestaña: es la causa probable del 'uniform que llega en 0' que tuvo BokehField. Orden de preferencia para llevar valores animados a la GPU: 1) propiedades de materiales estándar (color, emissive, emissiveIntensity, opacity, visible, map.offset) y transforms de objetos; 2) atributos (BufferAttribute / InstancedBufferAttribute / instanceMatrix) con needsUpdate = true; 3) uniforms de ShaderMaterial escritos en el cuerpo del render. Todo parámetro animado de un shader propio necesita la PRUEBA DE DOS STILLS de (i).\n(d) Recursos: geometrías, materiales y texturas en useMemo con dependencias estables (nunca recrear por frame); dispose en el cleanup. Partes repetidas = UNA InstancedMesh (aletas, teclas, rejillas, LEDs, lamas) o geometrías fusionadas con mergeGeometries (three/examples/jsm/utils/BufferGeometryUtils.js) cuando comparten material. Geometrías/materiales idénticos entre instancias del componente: compártelos con una caché a nivel de módulo creada perezosamente (esa caché no necesita dispose). No montes/desmontes luces según el frame (cambiar el número de luces recompila todos los materiales): déjalas montadas y usa intensity 0. Texturas procedurales: DataTexture generada UNA vez con fórmula + hash (sin canvas 2D, sin archivos, colorSpace SRGB para mapas de color).\n(e) Calidad: `import { getQuality, qn } from \"../quality\"`. getQuality() = { level: 'eco'|'balanced'|'max', dpr (1 / 1.5 / 2), shadowMap, envMap (false en eco), particles (0.6 / 1 / 1.6), motionBlur }. qn(n) = round(n*particles), mínimo 1. La coreografía (qué se ve y cuándo) es idéntica en todos los perfiles; solo cambia el detalle. En eco aplica la versión barata que indica este spec.\n(f) Diseño original y genérico: sin logos, sin texto de marca, sin parecido a productos reales concretos (nada del verde/dorado de NVIDIA). Los rótulos los pone la escena en 2D, nunca van en el modelo.\n(g) Legibilidad: la escena usa cámara perspectiva fov 24°. A distancia d, 1 m mide 4517/d px de alto en el lienzo 1080x1920 (d=3 -> 1506 px/m; d=7 -> 645 px/m; d=40 -> 113 px/m; d=180 -> 25 px/m). Todo detalle que deba leerse mide >= 8 px a la distancia de uso de este spec; lo muy fino (aletas, rejillas, perforaciones) debe verse como textura uniforme, sin moiré, también a la distancia mayor indicada. Nada importante puede depender de verse de canto. Emisivos que deban 'brillar' con el bloom del PostFX: emissiveIntensity >= 2 (toneMapped normal).\n(h) Solo creas/editas TU archivo. No toques src/kit/index.ts, el catálogo, otros archivos del kit ni src/reels/datacenter-gpu/*. src/kit/Studio.tsx (tiene cambios de otra sesión), src/reels/inodos-vs-bytes/ y reels/inodos-vs-bytes/ son de SOLO LECTURA: no los edites, no los formatees, no los borres. Importa con rutas relativas (../anim, ../quality, ../theme, ../Three3D). Exporta EXACTAMENTE los nombres del spec (el kit hace `export *` de todos los módulos: un nombre repetido rompe la compilación); helpers internos sin export. Comentario inicial corto en español: qué hace y por qué así. Para probar usa la API ACTUAL de Stage3D (camZ, fov, floorY; cámara fija en [0,0,camZ] mirando a -z) y rota/traslada tu grupo para la vista 3/4 (p. ej. rotation [0.35, -0.6, 0]): no dependas de las props nuevas de Stage3D, otra tarea las agrega en paralelo.\n(i) Prueba visual OBLIGATORIA. Crea el reel temporal src/reels/fxtest-t2-postfx/index.tsx (el slug es exactamente el nombre de la carpeta) escrito COMPLETO en una sola escritura (otros implementadores compilan el mismo bundle en paralelo):\n  import React from \"react\"; import { defineReel, Stage3D, useCurrentFrame } from \"../../kit\"; import { ... } from \"../../kit/fx/<TuArchivo>\";\n  const Test: React.FC = () => { const frame = useCurrentFrame(); const t = frame / 30; return (<> <Stage3D camZ={...} fov={24}> ... </Stage3D> {/* overlays 2D opcionales */} </>); };\n  export default defineReel({ slug: \"fxtest-t2-postfx\", source: \"datacenter-gpu\", palette: \"studio\", background: \"studio\", captions: false, scenes: [{ beats: \"hook\", Scene: Test, transition: \"cut\" }] });\n`source` reutiliza la línea de tiempo de datacenter-gpu: la única escena dura todo el reel (frames 0..2031). Stills:\n  npx remotion still src/index.ts fxtest-t2-postfx out/fxtest-t2/postfx-f<N>.png --frame=<N> --scale=0.5 --gl=angle-egl --chrome-mode=chrome-for-testing\n(si angle-egl no crea contexto WebGL prueba --gl=vulkan con el mismo chrome-mode; último recurso --gl=swangle y dilo en tu respuesta). Sin --props = perfil balanced. eco: --props='{\"okQuality\":{\"level\":\"eco\",\"dpr\":1,\"shadowMap\":1024,\"envMap\":false,\"particles\":0.6,\"motionBlur\":0}}'   max: --props='{\"okQuality\":{\"level\":\"max\",\"dpr\":2,\"shadowMap\":4096,\"envMap\":true,\"particles\":1.6,\"motionBlur\":0}}'. Mira CADA PNG con la herramienta Read (no basta con que el comando termine). PRUEBA DE DOS STILLS: renderiza dos frames que solo difieren en el parámetro animado y mide: python3 -c \"from PIL import Image, ImageChops; import sys; a=Image.open(sys.argv[1]).convert('L'); b=Image.open(sys.argv[2]).convert('L'); box=tuple(map(int,sys.argv[3:7])) if len(sys.argv)>6 else None; a=a.crop(box) if box else a; b=b.crop(box) if box else b; d=ImageChops.difference(a,b); print(sum(d.getdata())/(a.size[0]*a.size[1]))\" A.png B.png [x0 y0 x1 y1]  (diff medio > 0.5 = cambió; < 0.2 = igual). Si el bundle falla por un fxtest-* que no es tuyo, espera 60 s y reintenta; nunca edites ni borres reels ajenos. Si `npx tsc --noEmit` falla SOLO por archivos de otras tareas en curso, filtra la salida por tu ruta y repórtalo. Al terminar BORRA src/reels/fxtest-t2-postfx/ y out/fxtest-t2/ (y nada más).\n(j) Responde con: archivo, API (una línea por prop/export), qué verificaste (números de los diffs, segundos por still en max), qué quedó sin verificar.\n\nQUÉ CONSTRUIR (t2, archivo nuevo src/kit/fx/PostFX.tsx): post-procesado reutilizable para escenas 3D del kit: bloom HDR (lo emisivo brilla de verdad), tilt-shift (look de maqueta/diorama), distorsión de aire caliente (heat haze) anclada a puntos del mundo, vista térmica en color falso con barrido desde la imagen normal, viñeta, aberración cromática leve, exposición y blanco total (whiteout) para transiciones; más el material de temperatura y la escala 2D de la vista térmica. Es la técnica dominante del beat 'calor' y el 'look' de todo el reel.\n\nEXPORTS (exactos): PostFX, PostFXProps, HazeSource, ThermalSource, ThermalMaterialParams, useThermalMaterial, ironbow, IRONBOW_STOPS, ThermalScale, ThermalScaleProps.\n\nAPI:\nexport type HazeSource = { at: V3; radius: number; height: number; strength?: number };   // base de la columna de aire caliente (m), radio (m), alto (m); strength 1 = ondulación máx ≈ 7 px a 1080 de ancho\nexport type PostFXProps = {\n  t: number;   // segundos (frame/fps): anima haze, sensor térmico y grano\n  bloom?: { strength?: number; radius?: number; threshold?: number } | false;   // default { strength: 0.85, radius: 0.55, threshold: 0.85 } sobre HDR lineal (antes del tone mapping)\n  tiltShift?: { focusY?: number; band?: number; blur?: number } | false;        // focusY = px de 1920 (default 1000), band = semialto nítido en px (default 280), blur = desenfoque máx en px a 1080 de ancho (default 6)\n  haze?: HazeSource[];   // hasta 4 (el resto se ignora)\n  thermal?: { material: THREE.Material; amount: number; direction?: 'down' | 'up'; resolution?: number } | null;   // amount 0 = imagen normal, 1 = todo térmico; entre medias: barrido horizontal (down: lo térmico entra desde arriba; up: desde abajo)\n  vignette?: number;   // 0..1, default 0.35\n  exposure?: number;   // multiplicador final, default 1 (flash > 1, apagón < 1)\n  whiteout?: number;   // 0..1 mezcla a blanco\n  chroma?: number;     // 0..1 aberración cromática radial en bordes, default 0.12\n  grain?: number;      // 0..1, default 0 (si > 0: semilla Math.floor(t*30))\n};\n\nIMPLEMENTACIÓN:\n- Se monta como hijo de <Stage3D> y TOMA EL RENDER: EffectComposer (three/examples/jsm/postprocessing/EffectComposer.js) + RenderPass + passes propios (ShaderPass / Pass) + UnrealBloomPass + OutputPass. useFrame((state) => { ...; composer.render(0); }, 1): prioridad > 0 hace que R3F NO dibuje por su cuenta; el 0 explícito evita el reloj interno del composer (ningún pass puede depender del delta). Esa callback corre dentro de advance(), después de todos los render/layout effects: es un buen lugar para escribir uniforms justo antes de dibujar (léelos de un ref que el cuerpo del render actualiza con las props). Nunca uses state.clock ni delta.\n- Tamaños: composer.setPixelRatio(gl.getPixelRatio()) y composer.setSize(size.width, size.height) (size de useThree) en useLayoutEffect cuando cambian size o dpr. Todo lo especificado en 'px a 1080 de ancho' se multiplica por drawingBufferWidth/1080; lo especificado en 'px de 1920' se convierte con drawingBufferHeight/1920.\n- Orden de passes: RenderPass (RT HalfFloat, HDR lineal) -> ThermalPass (solo si thermal && amount > 0) -> HazePass (solo si hay haze) -> TiltShift H + V (si tiltShift) -> UnrealBloomPass (si bloom) -> FinalPass (viñeta, chroma, exposure, whiteout, grano) -> OutputPass (tone mapping ACES y sRGB del renderer). Un pass desactivado se salta (pass.enabled = false), no se recrea el composer.\n- ThermalPass: guarda scene.overrideMaterial, scene.background, scene.fog y renderer.shadowMap.autoUpdate; pone overrideMaterial = thermal.material, background = Color(ironbow(0)), fog = null, shadowMap.autoUpdate = false; renderiza la escena a su propio RT de (resolution ?? 0.5) * tamaño; restaura TODO y el render target. Compone mix(beauty, thermalLinear, mask): mask = barrido horizontal según amount y direction, con una línea de escaneo cian-blanca de ~5 px (px de 1920) y un leve corrimiento horizontal (glitch) en una franja de 24 px detrás del frente. La imagen térmica lleva blur 3x3 y líneas de barrido sutiles tipo sensor (modulación 4 % con período de 3 px). Los colores ironbow son sRGB: conviértelos a lineal y compensa el tone mapping ACES (p. ej. x1.35) para que el resultado final se parezca a la ThermalScale 2D.\n- HazePass: en la callback, por fuente proyecta at, at + [0,height,0] y at + right*radius (right = vector derecho de la cámara) a UV con la cámara actual -> columna/elipse en pantalla (si la base está detrás de la cámara, ignórala). Máscara máxima cerca de la base, que se desvanece hacia arriba y hacia los lados (smoothstep). Desplazamiento de UV = strength * mask * (7 px / ancho) * vec2(n1, n2), con n = ruido de valor 2D (2 octavas en balanced/max, 1 en eco) evaluado en uv*vec2(38, 16) + vec2(0, -t*1.8) (la ondulación sube con el tiempo). Fuera de las columnas la imagen NO cambia. Uniforms: vec4 uHaze[4] (cx, cyBase, rx, alto en uv), float uHazeS[4], float uTime, int/float uCount.\n- TiltShift: dos ShaderPass separables (H y V), radio r(y) = blur * smoothstep(band, band + 380, |y_px - focusY|) en px de 1920 convertidos; taps gaussianos: 13 en max, 9 en balanced.\n- Bloom: UnrealBloomPass(new THREE.Vector2(w, h), strength, radius, threshold) (ya trabaja a media resolución).\n- FinalPass: viñeta (smoothstep radial; 0.35 oscurece ~35 % en las esquinas), chroma (offset RGB radial <= 2 px*chroma a 1080 en los bordes, 0 en el centro), exposure (multiplica), whiteout (mix a blanco), grano (hash del píxel y floor(t*30), amplitud 0.06*grain).\n- Recursos: dispose de composer, RTs, materiales de los passes en el cleanup. Cambiar thermal.material o la cantidad de fuentes no recrea el composer.\n- Calidad: eco -> bloom apagado, tiltShift apagado, haze 1 octava, chroma 0, thermal resolution 0.35 (se mantienen barrido térmico, exposición, whiteout y viñeta: la historia se cuenta igual). balanced -> todo, tilt 9 taps. max -> todo, tilt 13 taps, haze 2 octavas, thermal 0.5.\n\nVISTA TÉRMICA:\nexport type ThermalSource = { at: V3; radius: number; power: number; plume?: number };   // power 0..1.5 = aporte de temperatura; plume 0..1 = cuánto sube el calor (columna alargada hacia arriba)\nexport type ThermalMaterialParams = { sources: ThermalSource[]; ambient: number; t: number; contrast?: number; ceilingY?: number };\nexport const useThermalMaterial = (p: ThermalMaterialParams): THREE.ShaderMaterial — crea UN ShaderMaterial (useMemo con []) y escribe sus uniforms en el CUERPO DEL RENDER en cada llamada: hasta 12 fuentes (uniform vec4 uSrc[12] = xyz + radius; uniform vec2 uSrcP[12] = power, plume; uniform float uCount), uAmbient, uTime, uContrast (default 1), uCeil (default 2.6). Vertex con soporte de InstancedMesh (no uses <worldpos_vertex>, que solo calcula worldPosition con ciertos defines):  vec4 wp = vec4(position, 1.0); #ifdef USE_INSTANCING wp = instanceMatrix * wp; #endif wp = modelMatrix * wp; vWorld = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp;  y la normal en mundo (con instanceMatrix si aplica). Fragment: T = ambient + 0.12*smoothstep(0.0, uCeil, y) (el aire caliente se acumula arriba) + Σ power_i * exp(-(dx²+dz²)/r² - dyEff²/(r²*(1+3*plume))) con dyEff = dy - plume*r*0.8 si dy > 0 (si no, dy), más una ondulación lenta de ±6 % con ruido en (vWorld*2, uTime*0.7); color = ironbow(clamp(T*contrast, 0, 1)) en lineal; sombreado leve para que las formas se lean: col *= 0.72 + 0.28*abs(dot(N, V)). Sin luces, sin fog, side DoubleSide.\nexport const IRONBOW_STOPS: Array<[number, string]> = [[0,'#05001a'],[0.16,'#22077a'],[0.33,'#7a12a6'],[0.5,'#d0255a'],[0.67,'#f4682a'],[0.84,'#ffc53d'],[1,'#fffbe8']];\nexport const ironbow = (x: number): string — interpola IRONBOW_STOPS en sRGB (mismos valores que el shader).\nexport type ThermalScaleProps = { x: number; y: number; height?: number; width?: number; value?: number; labels?: [string, string]; title?: string; at?: number };\nexport const ThermalScale: React.FC<ThermalScaleProps> — overlay 2D (HTML/SVG, FUERA del canvas): barra vertical con el gradiente IRONBOW_STOPS (abajo frío, arriba caliente) de width (default 26) x height (default 520) px con borde fino; marcador triangular a la altura value (0..1, default 0.5) que se mueve suave; etiquetas mono (fonts.mono del theme) default ['frío', 'caliente'] en los extremos; title opcional arriba; aparece con ease desde el frame local `at` (useCurrentFrame), default 0.\n\nLEGIBILIDAD: haze con strength 1 = ondulación de ~7 px visible contra líneas rectas detrás; la línea del barrido >= 4 px; en la imagen térmica los objetos se distinguen por el sombreado a 7 m.\n\nPRUEBA (reel fxtest-t2-postfx): <Stage3D camZ={7} fov={24}> (lighting studio) con: plano vertical 8x8 en z=-3 con una retícula de líneas blancas finas (DataTexture o boxes delgados) para que la distorsión se vea; caja gris 0.6x2x1 en el centro apoyada en y=-1 (stand-in de un rack); 3 esferas emisivas (emissiveIntensity 4: cian, magenta, amarillo) alrededor; PostFX t=frame/30, bloom y tiltShift por defecto, haze [{ at: [0, 1.0, 0], radius: 0.4, height: 1.6 }], thermal { material: useThermalMaterial({ sources: [{ at: [0, 0, 0], radius: 0.9, power: 1, plume: 0.8 }], ambient: interpolate(frame, [60,120], [0.1,0.55], clamp), t }), amount: interpolate(frame, [60,90], [0,1], clamp) }; ThermalScale en x=90, y=700 desde el frame 60 con value = ambient. Para whiteout/exposure, una segunda variante del Test por rango de frames (p. ej. frames 300-330 con whiteout 1 y 360 con exposure 0.2).",
+      "acceptance": [
+        "npx tsc --noEmit pasa",
+        "f0 sale ya compuesto (bloom visible), no una imagen cruda ni negra: el composer funciona desde el primer frame de la pestaña",
+        "f30: halos de bloom alrededor de las 3 esferas; las líneas de la retícula se ondulan SOLO sobre la caja; arriba y abajo del cuadro borrosos y el centro nítido (tilt-shift)",
+        "Prueba de dos stills f30 vs f36: diff medio > 0.5 recortando la columna del haze y < 0.2 fuera de ella (el tiempo llega al shader)",
+        "f75: mitad superior en colores ironbow, mitad inferior normal, línea de barrido visible; f110: todo térmico, caja amarilla-blanca y alrededor morado/azul; f110 vs f119: el ambiente cambió (diff > 0.5)",
+        "Los colores de la imagen térmica se parecen a los de la ThermalScale dibujada en el mismo still",
+        "eco f75: sin errores, sin bloom ni tilt-shift, barrido térmico presente. max f75: sin errores; reporta segundos por still",
+        "whiteout 1 da blanco; exposure 0.2 oscurece; tras el ThermalPass la escena vuelve a tener su background, fog y overrideMaterial originales (un still con thermal null después de uno con thermal se ve normal)",
+        "grep: composer.render(0); ningún uniform escrito en useEffect; sin Math.random/Date"
+      ]
+    },
+    {
+      "id": "t3",
+      "tier": "standard",
+      "technique": "GPU particles (caminos con caos->orden, chispas balísticas, humo en billboards, ondas de sonido)",
+      "file": "src/kit/fx/GpuParticles.tsx",
+      "spec": "REGLAS COMUNES (valen para todo tu archivo).\n(a) Stack: Remotion 4 + @react-three/fiber 8 + three 0.170 + TypeScript. Tu componente vive DENTRO de un <Stage3D> (src/kit/Three3D.tsx), que ya crea el <ThreeCanvas>, la cámara, las luces y el envMap PMREM (StudioEnv). No crees otro canvas ni luces globales (salvo que este spec lo pida). Unidades = METROS, y hacia arriba. Define localmente `type V3 = [number, number, number]` (sin export).\n(b) Determinismo: Remotion renderiza frames sueltos, en paralelo, en desorden y, con motion blur, en sub-frames fraccionarios. Todo valor animado sale de las props (la escena pasa `t` = segundos y progresos 0..1, que pueden ser fraccionarios) o de fórmulas cerradas f(semilla, t). Prohibido: Math.random, Date, performance.now, el delta/clock de useFrame, useState/useRef que acumule entre frames, integrar física paso a paso. Aleatoriedad: `hash` de ../anim (semilla fija) o @remotion/noise. Parpadeos discretos (LEDs) sí pueden usar Math.floor(t*k) a propósito.\n(c) CUÁNDO escribir lo que cambia por frame: en el CUERPO del render o en useLayoutEffect. NUNCA en useEffect: @remotion/three dibuja el frame (advance) en un useEffect que corre ANTES que los useEffect de tus componentes, así que lo escrito en useEffect sale un frame tarde y en su valor inicial (0) en el primer frame de cada pestaña: es la causa probable del 'uniform que llega en 0' que tuvo BokehField. Orden de preferencia para llevar valores animados a la GPU: 1) propiedades de materiales estándar (color, emissive, emissiveIntensity, opacity, visible, map.offset) y transforms de objetos; 2) atributos (BufferAttribute / InstancedBufferAttribute / instanceMatrix) con needsUpdate = true; 3) uniforms de ShaderMaterial escritos en el cuerpo del render. Todo parámetro animado de un shader propio necesita la PRUEBA DE DOS STILLS de (i).\n(d) Recursos: geometrías, materiales y texturas en useMemo con dependencias estables (nunca recrear por frame); dispose en el cleanup. Partes repetidas = UNA InstancedMesh (aletas, teclas, rejillas, LEDs, lamas) o geometrías fusionadas con mergeGeometries (three/examples/jsm/utils/BufferGeometryUtils.js) cuando comparten material. Geometrías/materiales idénticos entre instancias del componente: compártelos con una caché a nivel de módulo creada perezosamente (esa caché no necesita dispose). No montes/desmontes luces según el frame (cambiar el número de luces recompila todos los materiales): déjalas montadas y usa intensity 0. Texturas procedurales: DataTexture generada UNA vez con fórmula + hash (sin canvas 2D, sin archivos, colorSpace SRGB para mapas de color).\n(e) Calidad: `import { getQuality, qn } from \"../quality\"`. getQuality() = { level: 'eco'|'balanced'|'max', dpr (1 / 1.5 / 2), shadowMap, envMap (false en eco), particles (0.6 / 1 / 1.6), motionBlur }. qn(n) = round(n*particles), mínimo 1. La coreografía (qué se ve y cuándo) es idéntica en todos los perfiles; solo cambia el detalle. En eco aplica la versión barata que indica este spec.\n(f) Diseño original y genérico: sin logos, sin texto de marca, sin parecido a productos reales concretos (nada del verde/dorado de NVIDIA). Los rótulos los pone la escena en 2D, nunca van en el modelo.\n(g) Legibilidad: la escena usa cámara perspectiva fov 24°. A distancia d, 1 m mide 4517/d px de alto en el lienzo 1080x1920 (d=3 -> 1506 px/m; d=7 -> 645 px/m; d=40 -> 113 px/m; d=180 -> 25 px/m). Todo detalle que deba leerse mide >= 8 px a la distancia de uso de este spec; lo muy fino (aletas, rejillas, perforaciones) debe verse como textura uniforme, sin moiré, también a la distancia mayor indicada. Nada importante puede depender de verse de canto. Emisivos que deban 'brillar' con el bloom del PostFX: emissiveIntensity >= 2 (toneMapped normal).\n(h) Solo creas/editas TU archivo. No toques src/kit/index.ts, el catálogo, otros archivos del kit ni src/reels/datacenter-gpu/*. src/kit/Studio.tsx (tiene cambios de otra sesión), src/reels/inodos-vs-bytes/ y reels/inodos-vs-bytes/ son de SOLO LECTURA: no los edites, no los formatees, no los borres. Importa con rutas relativas (../anim, ../quality, ../theme, ../Three3D). Exporta EXACTAMENTE los nombres del spec (el kit hace `export *` de todos los módulos: un nombre repetido rompe la compilación); helpers internos sin export. Comentario inicial corto en español: qué hace y por qué así. Para probar usa la API ACTUAL de Stage3D (camZ, fov, floorY; cámara fija en [0,0,camZ] mirando a -z) y rota/traslada tu grupo para la vista 3/4 (p. ej. rotation [0.35, -0.6, 0]): no dependas de las props nuevas de Stage3D, otra tarea las agrega en paralelo.\n(i) Prueba visual OBLIGATORIA. Crea el reel temporal src/reels/fxtest-t3-particles/index.tsx (el slug es exactamente el nombre de la carpeta) escrito COMPLETO en una sola escritura (otros implementadores compilan el mismo bundle en paralelo):\n  import React from \"react\"; import { defineReel, Stage3D, useCurrentFrame } from \"../../kit\"; import { ... } from \"../../kit/fx/<TuArchivo>\";\n  const Test: React.FC = () => { const frame = useCurrentFrame(); const t = frame / 30; return (<> <Stage3D camZ={...} fov={24}> ... </Stage3D> {/* overlays 2D opcionales */} </>); };\n  export default defineReel({ slug: \"fxtest-t3-particles\", source: \"datacenter-gpu\", palette: \"studio\", background: \"studio\", captions: false, scenes: [{ beats: \"hook\", Scene: Test, transition: \"cut\" }] });\n`source` reutiliza la línea de tiempo de datacenter-gpu: la única escena dura todo el reel (frames 0..2031). Stills:\n  npx remotion still src/index.ts fxtest-t3-particles out/fxtest-t3/particles-f<N>.png --frame=<N> --scale=0.5 --gl=angle-egl --chrome-mode=chrome-for-testing\n(si angle-egl no crea contexto WebGL prueba --gl=vulkan con el mismo chrome-mode; último recurso --gl=swangle y dilo en tu respuesta). Sin --props = perfil balanced. eco: --props='{\"okQuality\":{\"level\":\"eco\",\"dpr\":1,\"shadowMap\":1024,\"envMap\":false,\"particles\":0.6,\"motionBlur\":0}}'   max: --props='{\"okQuality\":{\"level\":\"max\",\"dpr\":2,\"shadowMap\":4096,\"envMap\":true,\"particles\":1.6,\"motionBlur\":0}}'. Mira CADA PNG con la herramienta Read (no basta con que el comando termine). PRUEBA DE DOS STILLS: renderiza dos frames que solo difieren en el parámetro animado y mide: python3 -c \"from PIL import Image, ImageChops; import sys; a=Image.open(sys.argv[1]).convert('L'); b=Image.open(sys.argv[2]).convert('L'); box=tuple(map(int,sys.argv[3:7])) if len(sys.argv)>6 else None; a=a.crop(box) if box else a; b=b.crop(box) if box else b; d=ImageChops.difference(a,b); print(sum(d.getdata())/(a.size[0]*a.size[1]))\" A.png B.png [x0 y0 x1 y1]  (diff medio > 0.5 = cambió; < 0.2 = igual). Si el bundle falla por un fxtest-* que no es tuyo, espera 60 s y reintenta; nunca edites ni borres reels ajenos. Si `npx tsc --noEmit` falla SOLO por archivos de otras tareas en curso, filtra la salida por tu ruta y repórtalo. Al terminar BORRA src/reels/fxtest-t3-particles/ y out/fxtest-t3/ (y nada más).\n(j) Responde con: archivo, API (una línea por prop/export), qué verificaste (números de los diffs, segundos por still en max), qué quedó sin verificar.\n\nQUÉ CONSTRUIR (t3, archivo nuevo src/kit/fx/GpuParticles.tsx): la familia de partículas genérica del kit (el catálogo la tenía 'por construir'). Cuatro componentes con POSICIÓN CERRADA f(semilla, t), calculada en CPU cada render y escrita en atributos (el patrón probado de los fotones de LightBeams3D), dibujada por la GPU: 1) aire/energía/datos que fluyen por caminos (frío -> caliente, electricidad, pulsos de red), con transición caos -> orden; 2) chispas balísticas; 3) humo en puffs; 4) ondas de sonido.\n\nEXPORTS (exactos): FlowParticles3D, FlowParticlesProps, FlowPath3D, SparkBurst3D, SparkBurstProps, SmokePuffs3D, SmokePuffsProps, PulseRings3D, PulseRingsProps, pathPoint, pathLength.\n\nCAMINOS: export const pathPoint = (points: V3[], s: number, closed?: boolean): V3 — curva CatmullRomCurve3(points, closed, 'centripetal') parametrizada por LONGITUD DE ARCO (getPointAt), s en 0..1 (fract si closed). export const pathLength = (points: V3[], closed?: boolean): number. Cachea las curvas por clave JSON. La escena usa estas mismas funciones para anclar etiquetas o chispas exactamente sobre un camino.\n\n1) export type FlowPath3D = { points: V3[]; closed?: boolean; weight?: number; colors?: string[]; speed?: number };\nexport type FlowParticlesProps = {\n  paths: FlowPath3D[];\n  count: number;        // base; reales = min(20000, qn(count)), repartidas por longitud*weight\n  t: number;            // segundos\n  speed?: number;       // m/s a lo largo del camino (default 0.8; path.speed lo sobreescribe)\n  colors?: string[];    // rampa de color a lo largo de s (default ['#3ad1ff', '#ff5a2a']); path.colors la sobreescribe\n  size?: number;        // diámetro en mundo, m (default 0.03)\n  minPx?: number;       // diámetro mínimo en pantalla, px a 1080 de ancho (default 3): legibles a cualquier distancia\n  spread?: number;      // radio del tubo alrededor del camino, m (default 0.06)\n  jitter?: number;      // bamboleo, m (default spread*0.3)\n  trail?: number;       // 0..1 estela: sprites extra detrás de la cabeza (eco 1, balanced 3, max 4 sprites)\n  progress?: number;    // 0..1 frente de avance: se ocultan las partículas con s > progress (el flujo 'arranca'); default 1\n  density?: number;     // 0..1 fracción visible (oculta por semilla: aparece/desaparece el flujo sin saltos); default 1\n  chaos?: { center: V3; size: V3; amount: number };   // amount 1 = deambulan en la caja; 0 = sobre los caminos\n  opacity?: number;     // default 1\n  blending?: 'additive' | 'normal';   // default additive\n  seed?: number;\n};\nFórmula por partícula i: camino p(i) elegido por longitud acumulada*weight con hash; s0 = hash; v_i = speed*(0.8 + 0.4*hash); s = s0 + t*v_i/len_p (fract si el camino es closed; si es abierto, también fract pero con alpha *= smoothstep(0, 0.04, s)*smoothstep(1, 0.96, s) para que nazcan y mueran sin saltos). Posición = pathPoint(p, s) + offset_i (punto fijo por semilla dentro del disco de radio spread en el plano perpendicular a la tangente; marco = tangente x up, con up alternativo si la tangente es vertical) + bamboleo jitter*sin(t*w_i + phi_i). Caos: posC = center + size*0.5*(sin(t*a_i + p1), sin(t*b_i + p2), sin(t*c_i + p3)) con frecuencias por semilla 0.3-1.1 rad/s; amount por partícula = clamp((amount - 0.3*hash_i)/0.7, 0, 1) para que migren en momentos distintos; posición final = mix(posCamino, posC, amount_i); en caos el color es frío o caliente según la semilla (mitad y mitad). Color = rampa(colors, s). Estela: K sprites en s - k*Δ (Δ = trail*v_i*0.1/len) con alpha*(1 - k/(K+1)) y tamaño*(1 - 0.15k). Todas las posiciones en una sola pasada por el CPU en el cuerpo del render (o useLayoutEffect).\nRender: THREE.Points con atributos position (vec3), aColor (vec3), aAlpha (float), aSize (float, diámetro en mundo) escritos cada render con needsUpdate. ShaderMaterial: gl_PointSize = clamp(max(uMinPx, aSize*uPx/-mv.z), 0, 120) con uPx = drawingBufferHeight/(2*tan(fov/2)) y uMinPx = minPx*drawingBufferWidth/1080, ambos escritos en el cuerpo del render desde la cámara actual (el fov puede cambiar por frame). Fragment: disco suave con núcleo caliente (exp(-d²*4)*0.9 + 0.1*(1-d)), discard fuera. Additive: depthWrite false, depthTest true (las partículas se ocultan detrás de sólidos: el aire 'entra' al rack y sale por detrás). frustumCulled false. Como en BokehField, todo lo que varía por partícula va por atributos propios (vec3/float), no por uniforms ni vec4.\n\n2) export type SparkBurstProps = { at: V3; t: number; start: number; count?: number; speed?: number; spread?: number; dir?: V3; gravity?: number; floorY?: number; restitution?: number; life?: number; size?: number; minPx?: number; colors?: string[]; trail?: number; repeat?: { every: number; times: number }; seed?: number };\nexport const SparkBurst3D — defaults: count 120 (qn), speed 3.5 m/s, spread 70 (semiángulo del cono, grados), dir [0, 1, 0.3], gravity 9.8, floorY ausente = sin rebote, restitution 0.35, life 0.9 s (por chispa 0.5-1.0x), size 0.012, minPx 2, colors ['#ffffff', '#ffe27a', '#ff8a2a', '#ff3a1a'] a lo largo de la vida, trail 0.8. Balística cerrada: tau = t - start - delay_i (delay_i = hash*0.08, chisporroteo), p = at + v*tau + 0.5*g*tau²; con floorY: calcula analíticamente el tiempo de impacto (raíz de la cuadrática) y después refleja vy*restitution (un solo rebote, también cerrado). Visible solo si 0 <= tau <= life_i; alpha = 1 - (tau/life_i)². Estela = 4 sprites en tau - k*0.012 (la estela sale de la velocidad, no de guardar posiciones). repeat: ráfagas adicionales en start + j*every (j < times), cada una con semilla distinta (chisporroteo de un cable sobrecargado). Mismo render que (1).\n\n3) export type SmokePuffsProps = { at: V3; t: number; start: number; end: number; rate?: number; burst?: { at: number; count: number; darkness?: number }; dir?: V3; speed?: number; wind?: V3; size0?: number; growth?: number; life?: number; color?: string; opacity?: number; seed?: number };\nexport const SmokePuffs3D — humo del escape de un generador diésel. Defaults: rate 10 puffs/s (qn), dir [0,1,0], speed 1.2 m/s, wind [0.35, 0, 0] (aceleración de deriva, m/s²), size0 0.15 m, growth 0.6 m/s, life 2.5 s, color '#3a3a3e', opacity 0.55. Puff i nace en b_i = start + i/rate (solo si b_i <= end); edad a = t - b_i (visible si 0 <= a <= life); posición = at + dir*speed*a*(1 - 0.25*a/life) + 0.5*wind*a² + bamboleo noise(seed, a); tamaño = size0 + growth*a; alpha = opacity*smoothstep(0, 0.15, a)*(1 - a/life)²; rotación propia por semilla. burst: en burst.at nacen count puffs juntos más oscuros (color multiplicado por 1 - 0.7*darkness) y más rápidos (arranque en frío). Render con QUADS INSTANCIADOS orientados a cámara en el vertex shader (mvPosition = modelViewMatrix*vec4(centro,1); mvPosition.xy += position.xy*tamaño), NO con points: gl_PointSize tiene un tope de hardware y los puffs grandes se recortarían. Textura de humo procedural (DataTexture 64x64 = fbm * caída radial, generada una vez), rotada por puff; blending normal, depthWrite false; atributos instanciados propios (centro vec3, tamaño, alpha, rotación, oscuridad).\n\n4) export type PulseRingsProps = { at: V3; t: number; start: number; period?: number; speed?: number; maxRadius?: number; color?: string; opacity?: number; active?: number; shape?: 'shell' | 'ring'; count?: number; thickness?: number };\nexport const PulseRings3D — ondas de sonido que salen de una fuente. Defaults: period 0.35 s, speed 2.5 m/s, maxRadius 2.5 m, color '#a98bff', opacity 0.6, active 1 (multiplica la opacidad: fade de toda la fuente), shape 'shell', count 6 simultáneas, thickness 0.04 (solo ring). Onda j: n = floor((t - start)/period); edad_j = (t - start) - (n - j)*period; r = edad*speed; visible si edad >= 0 y r <= maxRadius; alpha = opacity*active*(1 - r/maxRadius)². 'shell' = esferas instanciadas (SphereGeometry 32x16) con borde fresnel aditivo (rim = pow(1 - abs(dot(normalize(vNormalView), vec3(0,0,1))), 2.5)): se leen como frentes de onda 3D; 'ring' = toro plano en XZ. Color y alpha por atributos instanciados propios (no uniforms).\n\nCALIDAD: eco = qn reduce cantidades, estela de 1 sprite, humo con textura 32x32; balanced/max según qn. Topes: FlowParticles 20000 cabezas; SparkBurst 400 por ráfaga; Smoke 200 puffs vivos; Rings 12. Rendimiento: 20000 cabezas x 5 sprites por render en CPU es aceptable; nada de asignar arrays nuevos por frame (reutiliza los Float32Array de los atributos).\n\nLEGIBILIDAD: minPx garantiza que una partícula nunca mida menos de 3 px; referencia de uso: aire en un cuarto visto a 7 m -> size 0.035 (≈ 22 px); energía por un cable visto a 60 m -> size 0.1 con minPx 5; chispas vistas a 3 m -> size 0.012 (≈ 17 px) con estela.\n\nPRUEBA (reel fxtest-t3-particles), <Stage3D camZ={5} fov={24}>: un lazo rectangular cerrado de 2 x 1.2 m en el plano z=0 (esquinas redondeadas por el Catmull-Rom) con colors ['#3ad1ff', '#ff5a2a', '#3ad1ff'], count 1500, trail 0.6, chaos { center [0,0,0], size [3,2,1], amount: clamp(1 - t/1.5) }; SparkBurst3D at [-1, 0, 0] start 1.0 floorY -0.8; SmokePuffs3D at [1, -0.5, 0] start 0.5 end 3 con burst { at: 0.5, count: 6, darkness: 1 }; PulseRings3D at [0, 0.5, -1] start 0.",
+      "acceptance": [
+        "npx tsc --noEmit pasa",
+        "f10: partículas dispersas (caos); f50: todas sobre el lazo, azul -> rojo -> azul a lo largo del recorrido, con estelas",
+        "Prueba de dos stills f50 vs f56: las partículas avanzaron (diff > 0.5 en un recorte del lazo)",
+        "f33 (t=1.1): chispas como trazos que salen en cono desde (-1,0,0); f45: chispas cayendo y rebotando cerca de y=-0.8",
+        "f30 y f60: puffs de humo grises, el primero más oscuro, más grandes y más arriba en f60; ningún puff recortado en cuadrado",
+        "f15 vs f21: los frentes de onda crecieron (radio mayor) y se ven como cascarones con borde brillante",
+        "Determinismo fuera de orden: renderiza la secuencia --frames=38-42 (npx remotion render ... --sequence --image-format=png) y compara su frame 40 con el still --frame=40: diff < 0.2",
+        "eco y max f33: sin errores; eco con menos partículas y estela corta; reporta segundos por still en max",
+        "grep: sin Math.random/Date; los Float32Array de atributos no se reasignan por frame"
+      ]
+    },
+    {
+      "id": "t4",
+      "tier": "standard",
+      "technique": "procedural modeling + PBR materials (PC gamer, módulo acelerador, bandeja 2x4, servidor 8U, rack 42U)",
+      "file": "src/kit/fx/Hardware3D.tsx",
+      "spec": "REGLAS COMUNES (valen para todo tu archivo).\n(a) Stack: Remotion 4 + @react-three/fiber 8 + three 0.170 + TypeScript. Tu componente vive DENTRO de un <Stage3D> (src/kit/Three3D.tsx), que ya crea el <ThreeCanvas>, la cámara, las luces y el envMap PMREM (StudioEnv). No crees otro canvas ni luces globales (salvo que este spec lo pida). Unidades = METROS, y hacia arriba. Define localmente `type V3 = [number, number, number]` (sin export).\n(b) Determinismo: Remotion renderiza frames sueltos, en paralelo, en desorden y, con motion blur, en sub-frames fraccionarios. Todo valor animado sale de las props (la escena pasa `t` = segundos y progresos 0..1, que pueden ser fraccionarios) o de fórmulas cerradas f(semilla, t). Prohibido: Math.random, Date, performance.now, el delta/clock de useFrame, useState/useRef que acumule entre frames, integrar física paso a paso. Aleatoriedad: `hash` de ../anim (semilla fija) o @remotion/noise. Parpadeos discretos (LEDs) sí pueden usar Math.floor(t*k) a propósito.\n(c) CUÁNDO escribir lo que cambia por frame: en el CUERPO del render o en useLayoutEffect. NUNCA en useEffect: @remotion/three dibuja el frame (advance) en un useEffect que corre ANTES que los useEffect de tus componentes, así que lo escrito en useEffect sale un frame tarde y en su valor inicial (0) en el primer frame de cada pestaña: es la causa probable del 'uniform que llega en 0' que tuvo BokehField. Orden de preferencia para llevar valores animados a la GPU: 1) propiedades de materiales estándar (color, emissive, emissiveIntensity, opacity, visible, map.offset) y transforms de objetos; 2) atributos (BufferAttribute / InstancedBufferAttribute / instanceMatrix) con needsUpdate = true; 3) uniforms de ShaderMaterial escritos en el cuerpo del render. Todo parámetro animado de un shader propio necesita la PRUEBA DE DOS STILLS de (i).\n(d) Recursos: geometrías, materiales y texturas en useMemo con dependencias estables (nunca recrear por frame); dispose en el cleanup. Partes repetidas = UNA InstancedMesh (aletas, teclas, rejillas, LEDs, lamas) o geometrías fusionadas con mergeGeometries (three/examples/jsm/utils/BufferGeometryUtils.js) cuando comparten material. Geometrías/materiales idénticos entre instancias del componente: compártelos con una caché a nivel de módulo creada perezosamente (esa caché no necesita dispose). No montes/desmontes luces según el frame (cambiar el número de luces recompila todos los materiales): déjalas montadas y usa intensity 0. Texturas procedurales: DataTexture generada UNA vez con fórmula + hash (sin canvas 2D, sin archivos, colorSpace SRGB para mapas de color).\n(e) Calidad: `import { getQuality, qn } from \"../quality\"`. getQuality() = { level: 'eco'|'balanced'|'max', dpr (1 / 1.5 / 2), shadowMap, envMap (false en eco), particles (0.6 / 1 / 1.6), motionBlur }. qn(n) = round(n*particles), mínimo 1. La coreografía (qué se ve y cuándo) es idéntica en todos los perfiles; solo cambia el detalle. En eco aplica la versión barata que indica este spec.\n(f) Diseño original y genérico: sin logos, sin texto de marca, sin parecido a productos reales concretos (nada del verde/dorado de NVIDIA). Los rótulos los pone la escena en 2D, nunca van en el modelo.\n(g) Legibilidad: la escena usa cámara perspectiva fov 24°. A distancia d, 1 m mide 4517/d px de alto en el lienzo 1080x1920 (d=3 -> 1506 px/m; d=7 -> 645 px/m; d=40 -> 113 px/m; d=180 -> 25 px/m). Todo detalle que deba leerse mide >= 8 px a la distancia de uso de este spec; lo muy fino (aletas, rejillas, perforaciones) debe verse como textura uniforme, sin moiré, también a la distancia mayor indicada. Nada importante puede depender de verse de canto. Emisivos que deban 'brillar' con el bloom del PostFX: emissiveIntensity >= 2 (toneMapped normal).\n(h) Solo creas/editas TU archivo. No toques src/kit/index.ts, el catálogo, otros archivos del kit ni src/reels/datacenter-gpu/*. src/kit/Studio.tsx (tiene cambios de otra sesión), src/reels/inodos-vs-bytes/ y reels/inodos-vs-bytes/ son de SOLO LECTURA: no los edites, no los formatees, no los borres. Importa con rutas relativas (../anim, ../quality, ../theme, ../Three3D). Exporta EXACTAMENTE los nombres del spec (el kit hace `export *` de todos los módulos: un nombre repetido rompe la compilación); helpers internos sin export. Comentario inicial corto en español: qué hace y por qué así. Para probar usa la API ACTUAL de Stage3D (camZ, fov, floorY; cámara fija en [0,0,camZ] mirando a -z) y rota/traslada tu grupo para la vista 3/4 (p. ej. rotation [0.35, -0.6, 0]): no dependas de las props nuevas de Stage3D, otra tarea las agrega en paralelo.\n(i) Prueba visual OBLIGATORIA. Crea el reel temporal src/reels/fxtest-t4-hardware/index.tsx (el slug es exactamente el nombre de la carpeta) escrito COMPLETO en una sola escritura (otros implementadores compilan el mismo bundle en paralelo):\n  import React from \"react\"; import { defineReel, Stage3D, useCurrentFrame } from \"../../kit\"; import { ... } from \"../../kit/fx/<TuArchivo>\";\n  const Test: React.FC = () => { const frame = useCurrentFrame(); const t = frame / 30; return (<> <Stage3D camZ={...} fov={24}> ... </Stage3D> {/* overlays 2D opcionales */} </>); };\n  export default defineReel({ slug: \"fxtest-t4-hardware\", source: \"datacenter-gpu\", palette: \"studio\", background: \"studio\", captions: false, scenes: [{ beats: \"hook\", Scene: Test, transition: \"cut\" }] });\n`source` reutiliza la línea de tiempo de datacenter-gpu: la única escena dura todo el reel (frames 0..2031). Stills:\n  npx remotion still src/index.ts fxtest-t4-hardware out/fxtest-t4/hardware-f<N>.png --frame=<N> --scale=0.5 --gl=angle-egl --chrome-mode=chrome-for-testing\n(si angle-egl no crea contexto WebGL prueba --gl=vulkan con el mismo chrome-mode; último recurso --gl=swangle y dilo en tu respuesta). Sin --props = perfil balanced. eco: --props='{\"okQuality\":{\"level\":\"eco\",\"dpr\":1,\"shadowMap\":1024,\"envMap\":false,\"particles\":0.6,\"motionBlur\":0}}'   max: --props='{\"okQuality\":{\"level\":\"max\",\"dpr\":2,\"shadowMap\":4096,\"envMap\":true,\"particles\":1.6,\"motionBlur\":0}}'. Mira CADA PNG con la herramienta Read (no basta con que el comando termine). PRUEBA DE DOS STILLS: renderiza dos frames que solo difieren en el parámetro animado y mide: python3 -c \"from PIL import Image, ImageChops; import sys; a=Image.open(sys.argv[1]).convert('L'); b=Image.open(sys.argv[2]).convert('L'); box=tuple(map(int,sys.argv[3:7])) if len(sys.argv)>6 else None; a=a.crop(box) if box else a; b=b.crop(box) if box else b; d=ImageChops.difference(a,b); print(sum(d.getdata())/(a.size[0]*a.size[1]))\" A.png B.png [x0 y0 x1 y1]  (diff medio > 0.5 = cambió; < 0.2 = igual). Si el bundle falla por un fxtest-* que no es tuyo, espera 60 s y reintenta; nunca edites ni borres reels ajenos. Si `npx tsc --noEmit` falla SOLO por archivos de otras tareas en curso, filtra la salida por tu ruta y repórtalo. Al terminar BORRA src/reels/fxtest-t4-hardware/ y out/fxtest-t4/ (y nada más).\n(j) Responde con: archivo, API (una línea por prop/export), qué verificaste (números de los diffs, segundos por still en max), qué quedó sin verificar.\n\nQUÉ CONSTRUIR (t4, archivo nuevo src/kit/fx/Hardware3D.tsx): el hardware genérico del mundo del reel, modelado proceduralmente con materiales PBR: la PC gamer (protagonista del gancho y del último frame: tiene que verse espectacular), un módulo acelerador genérico tipo 'SXM' (placa + disipador alto de aletas), la bandeja 2x4 donde van 8 módulos con 4 chips de conmutación, el chasis de servidor 8U y el rack 42U. Reutilizable para cualquier reel de hardware/servidores. Todos los orígenes = centro de la base (y=0 abajo); frente hacia +z.\n\nEXPORTS (exactos): PcTower3D, PcTower3DProps, GpuModule3D, GpuModule3DProps, GpuTray3D, GpuTray3DProps, Server8U3D, Server8U3DProps, Rack42U3D, Rack42U3DProps, HW, rackUnitY, serverSlotLocal.\n\nCONSTANTES (exactas: otras tareas y la escena usan estos números):\nexport const HW = {\n  PC: { size: [0.21, 0.47, 0.45], gpuBar: [0.1, 0.205, 0.0] },   // gpuBar = punto local de la barra de luz de la GPU interna, junto al vidrio\n  MODULE: { size: [0.14, 0.097, 0.11], pcbH: 0.012, dieTop: [0, 0.017, 0] },\n  PACKAGE: { substrate: [0.075, 0.003, 0.075], die: [0.032, 0.002, 0.028], dieY: 0.015, hbm: { size: [0.011, 0.002, 0.008], xs: [-0.0255, 0.0255], zs: [-0.0115, 0, 0.0115] } },\n  TRAY: { size: [0.42, 0.01, 0.62], slots: [[-0.115,0.01,-0.24],[-0.115,0.01,-0.08],[-0.115,0.01,0.08],[-0.115,0.01,0.24],[0.115,0.01,-0.24],[0.115,0.01,-0.08],[0.115,0.01,0.08],[0.115,0.01,0.24]], switches: [[0,0.01,-0.24],[0,0.01,-0.08],[0,0.01,0.08],[0,0.01,0.24]], switchTop: 0.045 },\n  SERVER: { size: [0.44, 0.3556, 0.8], trayLocal: [0, 0.16, 0.02] },\n  RACK: { size: [0.6, 2.0, 1.07], plinth: 0.1, unit: 0.04445, units: 42, serverFrontZ: 0.47 },\n} as const;  (tipa los arrays como V3/números, sin readonly molesto para la escena)\nexport const rackUnitY = (u: number) => HW.RACK.plinth + (u - 1)*HW.RACK.unit;   // y local de la base de la unidad u (1..42)\nexport const serverSlotLocal = (i: number): V3 => trayLocal + TRAY.slots[i]   // origen del módulo i en coordenadas locales del servidor\n(slots 0-3 = columna x=-0.115 de -z a +z; 4-7 = columna x=+0.115. Los módulos se apoyan con su origen en el slot.)\n\n1) PcTower3DProps = { position?: V3; rotationY?: number; fanAngle?: number /* rad */; rgb?: number /* fase de tono en vueltas 0..1 */; glow?: number /* 0..1.5 brillo de la GPU interna */; power?: number /* 0..1 todas las luces */; lightSpill?: boolean /* default true */ }.\nCaja 0.21 (x) x 0.47 (y) x 0.45 (z), frente +z, VIDRIO TEMPLADO en la cara +x (marco negro de 0.012), panel de acero en -x. Cuerpo aluminio anodizado '#15171c' (metalness 0.8, roughness 0.35, clearcoat 0.3). Vidrio: meshPhysicalMaterial transparent, opacity 0.2, roughness 0.03, clearcoat 1, envMapIntensity 1.5, color '#9fb6c8', depthWrite false (sin transmission: evita una pasada de render extra; en eco opacity 0.25 sin clearcoat). Frente: malla de ventilación (alphaMap perforado de DataTexture) con 3 ventiladores de 0.12 m detrás (y = 0.11, 0.24, 0.37; z = +0.2): marco, 7 aspas (geometría torcida procedural compartida), buje y ANILLO RGB (toro r 0.055, tubo 0.004, emissive). Dentro (visible por el vidrio): placa base sobre la pared -x (PCB oscura con trazas tenues), disipador de torre de CPU con ventilador y anillo RGB, 2 módulos de RAM con tapa RGB, fuente abajo con cubierta, y la GPU gamer horizontal (0.30 en z x 0.05 en y x 0.12 en x, a y≈0.2, con su barra de luz emisiva de 0.28 x 0.012 en la cara +x -> HW.PC.gpuBar). RGB: color de cada pieza = HSL(rgb + offset_pieza, 1, 0.55), emissiveIntensity 2.5*power (la GPU 2.5*glow*power). fanAngle rota las aspas (ventiladores delanteros y de CPU). lightSpill: UN pointLight montado siempre (intensidad 0.9*power, distance 2.5, decay 2, color = mezcla del RGB actual, sin sombra) a 0.08 m del vidrio por fuera: tiñe el escritorio y la pared. Legibilidad: usada a 2.6-3.4 m (aros RGB ≈ 160 px) y a 6-7 m (PC ≈ 300 px).\n2) GpuModule3DProps = { position?: V3; rotation?: V3; glow?: number /* 0..2 tira de acento */; accent?: string /* default '#3ad1ff' */; heatsinkLift?: number /* 0..1 */; showDie?: boolean /* default true */; heat?: number /* 0..1 tinte naranja de aletas */; tumble?: V3 /* rotación extra en vuelo */ }.\nMódulo genérico: PCB 0.14 x 0.012 x 0.11 azul marino oscuro '#13202e' con borde de contactos plateados; disipador: base 0.13 x 0.01 x 0.1 + 20 aletas a lo largo de x (espesor 0.003, paso 0.0065, alto 0.072, fondo 0.1) en UNA InstancedMesh + tapa superior 0.13 x 0.004 x 0.1 de aluminio cepillado '#b8c0c8' (metalness 1, roughness 0.35) que lo hace leer como bloque sólido desde lejos + tira de acento emisiva en el canto frontal (glow). heatsinkLift: el disipador sube 0.12*lift y se desvanece (opacity -> 0 a lift 1, transparent solo si < 1) dejando ver el ENCAPSULADO de HW.PACKAGE: sustrato oscuro '#1c2330' a y=pcbH, dado de silicio en dieY (meshPhysicalMaterial '#2a3340', metalness 0.9, roughness 0.2, iridescence 0.6 en balanced/max) y 6 pilas HBM (xs x zs) gris claro. showDie false oculta dado y HBM (otra tarea dibuja ahí la partición MIG). Legibilidad: a 3.4 m el módulo mide ≈ 180 px; las aletas se leen como rayado uniforme a 7 m.\n3) GpuTray3DProps = { position?: V3; modules?: number /* 0..8 módulos asentados en los slots i < modules */; moduleProps?: (i: number) => Partial<GpuModule3DProps>; traces?: number /* 0..1 brillo de pistas */ }.\nPlaca base HW.TRAY.size (PCB oscura), 8 slots, 4 chips de conmutación (0.045 x 0.006 x 0.045 + disipador bajo de 0.03 -> switchTop) en HW.TRAY.switches, pistas finas (boxes de 0.002 de alto, emissive cian tenue * traces) de cada chip a cada slot.\n4) Server8U3DProps = { position?: V3; rotationY?: number; lid?: number /* 1 = cerrada (default), 0 = abierta */; modules?: number; moduleProps?: (i: number) => Partial<GpuModule3DProps>; leds?: number /* 0..1 */; fanAngle?: number; t?: number }.\nChasis 0.44 x 0.3556 x 0.80 acero oscuro '#1e2127'; bandeja GpuTray3D en HW.SERVER.trayLocal; bisel frontal con rejilla hexagonal (alphaMap DataTexture, celda 0.008, sin moiré a 7 m) y 6 ventiladores detrás girando con fanAngle; tira de LEDs de estado (emissive, LEDs >= 0.006 m) y LEDs de actividad que parpadean con t (Math.floor(t*12) + hash: parpadeo discreto intencional) * leds; asas frontales; atrás 4 fuentes con asas y LED; tapa articulada en el borde trasero: lid 0 = girada 100° hacia arriba-atrás. Legibilidad: 6-7 m (chasis ≈ 290 px de ancho).\n5) Rack42U3DProps = { position?: V3; rotationY?: number; door?: number /* 0 cerrada .. 1 abierta 110° */; leds?: number; t?: number; blanks?: Array<[number, number]> /* [uInicio, cantidad] de tapas 1U; default: todas menos 17..24 (hueco del servidor) y 41 */ }.\nRack 0.6 x 2.0 x 1.07, zócalo de 0.1, 4 postes de 0.04, paneles laterales acero '#1b1e24' (roughness 0.6, metalness 0.6), puerta frontal perforada (alphaMap hex, bisagra en el canto -x, frente en z = +0.535), rieles de montaje con agujeros cuadrados (textura, sin moiré) a x = ±0.2413, tapas ciegas 1U negras, un switch 1U en U41 con puertos y LEDs, 2 regletas verticales atrás con LEDs, mazos de cable atrás (tubos). El servidor se monta desde la escena en y = rackUnitY(17), z local = HW.RACK.serverFrontZ - HW.SERVER.size[2]/2. Legibilidad: rack ≈ 260 px de alto a 35 m; LEDs con emissiveIntensity >= 3 para que el bloom los haga visibles aun a 40 m.\n\nCALIDAD: eco = sin iridescence, sin clearcoat, ventiladores con 5 aspas, rejillas como color plano oscuro (sin alphaMap); balanced/max completos. Draw calls: un servidor con 8 módulos <= 70 (aletas instanciadas, partes estáticas del chasis fusionadas por material). Las geometrías/materiales que no cambian por instancia se comparten entre componentes (caché de módulo).\n\nPRUEBA (reel fxtest-t4-hardware): una escena que cambia de objeto por rangos de frames, cada uno con su camZ y el grupo girado [0.35, -0.6, 0]: frames 0-89 PcTower3D (camZ 2.2; fanAngle = t*2π*1.2, rgb = t*0.12, glow 1); 90-179 GpuModule3D (camZ 0.9; heatsinkLift = interpolate(frame,[100,140],[0,1])) a la izquierda y GpuTray3D con 8 módulos a la derecha; 180-269 Server8U3D (camZ 2.6; lid = interpolate(frame,[200,240],[0,1]); leds 1); 270-359 Rack42U3D (camZ 6; door = interpolate(frame,[280,300],[0,1]); servidor montado en U17; leds 1); 360-449 PC, rack con servidor y un módulo juntos a escala real (camZ 7) para juzgar proporciones.",
+      "acceptance": [
+        "npx tsc --noEmit pasa",
+        "f45: PC gamer creíble: vidrio con reflejos que deja ver el interior, 3 anillos RGB de colores distintos, barra de la GPU brillante, cuerpo oscuro con reflejos de estudio; f45 vs f48 los ventiladores giraron (diff > 0.5 en su recorte)",
+        "f150: módulo con el disipador levantado y semitransparente, se ve el dado con reflejo iridiscente y las 6 HBM; bandeja con 8 módulos en 2x4 y 4 chips en el centro",
+        "f200 (tapa abierta) muestra los 8 módulos dentro del chasis; f245 tapa cerrada; LEDs del bisel encendidos",
+        "f300: rack con puerta abierta, rieles, tapas ciegas, servidor en U17-U24 a ras del frente; LEDs visibles",
+        "f400: a escala real (PC 0.47 m junto al rack de 2 m) todo se lee; las aletas y rejillas no hacen moiré",
+        "eco y max f45 y f300: sin errores; reporta segundos por still en max",
+        "grep: aletas en una InstancedMesh; sin Math.random/Date; HW, rackUnitY y serverSlotLocal exportados con los valores del spec"
+      ]
+    },
+    {
+      "id": "t5",
+      "tier": "standard",
+      "technique": "procedural modeling (partición MIG en 7) + volumetric light barata (jaulas de luz) + tubos de luz con textura que corre (NVLink)",
+      "file": "src/kit/fx/GpuFabric3D.tsx",
+      "spec": "REGLAS COMUNES (valen para todo tu archivo).\n(a) Stack: Remotion 4 + @react-three/fiber 8 + three 0.170 + TypeScript. Tu componente vive DENTRO de un <Stage3D> (src/kit/Three3D.tsx), que ya crea el <ThreeCanvas>, la cámara, las luces y el envMap PMREM (StudioEnv). No crees otro canvas ni luces globales (salvo que este spec lo pida). Unidades = METROS, y hacia arriba. Define localmente `type V3 = [number, number, number]` (sin export).\n(b) Determinismo: Remotion renderiza frames sueltos, en paralelo, en desorden y, con motion blur, en sub-frames fraccionarios. Todo valor animado sale de las props (la escena pasa `t` = segundos y progresos 0..1, que pueden ser fraccionarios) o de fórmulas cerradas f(semilla, t). Prohibido: Math.random, Date, performance.now, el delta/clock de useFrame, useState/useRef que acumule entre frames, integrar física paso a paso. Aleatoriedad: `hash` de ../anim (semilla fija) o @remotion/noise. Parpadeos discretos (LEDs) sí pueden usar Math.floor(t*k) a propósito.\n(c) CUÁNDO escribir lo que cambia por frame: en el CUERPO del render o en useLayoutEffect. NUNCA en useEffect: @remotion/three dibuja el frame (advance) en un useEffect que corre ANTES que los useEffect de tus componentes, así que lo escrito en useEffect sale un frame tarde y en su valor inicial (0) en el primer frame de cada pestaña: es la causa probable del 'uniform que llega en 0' que tuvo BokehField. Orden de preferencia para llevar valores animados a la GPU: 1) propiedades de materiales estándar (color, emissive, emissiveIntensity, opacity, visible, map.offset) y transforms de objetos; 2) atributos (BufferAttribute / InstancedBufferAttribute / instanceMatrix) con needsUpdate = true; 3) uniforms de ShaderMaterial escritos en el cuerpo del render. Todo parámetro animado de un shader propio necesita la PRUEBA DE DOS STILLS de (i).\n(d) Recursos: geometrías, materiales y texturas en useMemo con dependencias estables (nunca recrear por frame); dispose en el cleanup. Partes repetidas = UNA InstancedMesh (aletas, teclas, rejillas, LEDs, lamas) o geometrías fusionadas con mergeGeometries (three/examples/jsm/utils/BufferGeometryUtils.js) cuando comparten material. Geometrías/materiales idénticos entre instancias del componente: compártelos con una caché a nivel de módulo creada perezosamente (esa caché no necesita dispose). No montes/desmontes luces según el frame (cambiar el número de luces recompila todos los materiales): déjalas montadas y usa intensity 0. Texturas procedurales: DataTexture generada UNA vez con fórmula + hash (sin canvas 2D, sin archivos, colorSpace SRGB para mapas de color).\n(e) Calidad: `import { getQuality, qn } from \"../quality\"`. getQuality() = { level: 'eco'|'balanced'|'max', dpr (1 / 1.5 / 2), shadowMap, envMap (false en eco), particles (0.6 / 1 / 1.6), motionBlur }. qn(n) = round(n*particles), mínimo 1. La coreografía (qué se ve y cuándo) es idéntica en todos los perfiles; solo cambia el detalle. En eco aplica la versión barata que indica este spec.\n(f) Diseño original y genérico: sin logos, sin texto de marca, sin parecido a productos reales concretos (nada del verde/dorado de NVIDIA). Los rótulos los pone la escena en 2D, nunca van en el modelo.\n(g) Legibilidad: la escena usa cámara perspectiva fov 24°. A distancia d, 1 m mide 4517/d px de alto en el lienzo 1080x1920 (d=3 -> 1506 px/m; d=7 -> 645 px/m; d=40 -> 113 px/m; d=180 -> 25 px/m). Todo detalle que deba leerse mide >= 8 px a la distancia de uso de este spec; lo muy fino (aletas, rejillas, perforaciones) debe verse como textura uniforme, sin moiré, también a la distancia mayor indicada. Nada importante puede depender de verse de canto. Emisivos que deban 'brillar' con el bloom del PostFX: emissiveIntensity >= 2 (toneMapped normal).\n(h) Solo creas/editas TU archivo. No toques src/kit/index.ts, el catálogo, otros archivos del kit ni src/reels/datacenter-gpu/*. src/kit/Studio.tsx (tiene cambios de otra sesión), src/reels/inodos-vs-bytes/ y reels/inodos-vs-bytes/ son de SOLO LECTURA: no los edites, no los formatees, no los borres. Importa con rutas relativas (../anim, ../quality, ../theme, ../Three3D). Exporta EXACTAMENTE los nombres del spec (el kit hace `export *` de todos los módulos: un nombre repetido rompe la compilación); helpers internos sin export. Comentario inicial corto en español: qué hace y por qué así. Para probar usa la API ACTUAL de Stage3D (camZ, fov, floorY; cámara fija en [0,0,camZ] mirando a -z) y rota/traslada tu grupo para la vista 3/4 (p. ej. rotation [0.35, -0.6, 0]): no dependas de las props nuevas de Stage3D, otra tarea las agrega en paralelo.\n(i) Prueba visual OBLIGATORIA. Crea el reel temporal src/reels/fxtest-t5-fabric/index.tsx (el slug es exactamente el nombre de la carpeta) escrito COMPLETO en una sola escritura (otros implementadores compilan el mismo bundle en paralelo):\n  import React from \"react\"; import { defineReel, Stage3D, useCurrentFrame } from \"../../kit\"; import { ... } from \"../../kit/fx/<TuArchivo>\";\n  const Test: React.FC = () => { const frame = useCurrentFrame(); const t = frame / 30; return (<> <Stage3D camZ={...} fov={24}> ... </Stage3D> {/* overlays 2D opcionales */} </>); };\n  export default defineReel({ slug: \"fxtest-t5-fabric\", source: \"datacenter-gpu\", palette: \"studio\", background: \"studio\", captions: false, scenes: [{ beats: \"hook\", Scene: Test, transition: \"cut\" }] });\n`source` reutiliza la línea de tiempo de datacenter-gpu: la única escena dura todo el reel (frames 0..2031). Stills:\n  npx remotion still src/index.ts fxtest-t5-fabric out/fxtest-t5/fabric-f<N>.png --frame=<N> --scale=0.5 --gl=angle-egl --chrome-mode=chrome-for-testing\n(si angle-egl no crea contexto WebGL prueba --gl=vulkan con el mismo chrome-mode; último recurso --gl=swangle y dilo en tu respuesta). Sin --props = perfil balanced. eco: --props='{\"okQuality\":{\"level\":\"eco\",\"dpr\":1,\"shadowMap\":1024,\"envMap\":false,\"particles\":0.6,\"motionBlur\":0}}'   max: --props='{\"okQuality\":{\"level\":\"max\",\"dpr\":2,\"shadowMap\":4096,\"envMap\":true,\"particles\":1.6,\"motionBlur\":0}}'. Mira CADA PNG con la herramienta Read (no basta con que el comando termine). PRUEBA DE DOS STILLS: renderiza dos frames que solo difieren en el parámetro animado y mide: python3 -c \"from PIL import Image, ImageChops; import sys; a=Image.open(sys.argv[1]).convert('L'); b=Image.open(sys.argv[2]).convert('L'); box=tuple(map(int,sys.argv[3:7])) if len(sys.argv)>6 else None; a=a.crop(box) if box else a; b=b.crop(box) if box else b; d=ImageChops.difference(a,b); print(sum(d.getdata())/(a.size[0]*a.size[1]))\" A.png B.png [x0 y0 x1 y1]  (diff medio > 0.5 = cambió; < 0.2 = igual). Si el bundle falla por un fxtest-* que no es tuyo, espera 60 s y reintenta; nunca edites ni borres reels ajenos. Si `npx tsc --noEmit` falla SOLO por archivos de otras tareas en curso, filtra la salida por tu ruta y repórtalo. Al terminar BORRA src/reels/fxtest-t5-fabric/ y out/fxtest-t5/ (y nada más).\n(j) Responde con: archivo, API (una línea por prop/export), qué verificaste (números de los diffs, segundos por still en max), qué quedó sin verificar.\n\nQUÉ CONSTRUIR (t5, archivo nuevo src/kit/fx/GpuFabric3D.tsx): dos visualizaciones de cómo se usan las GPUs: (1) MIG, un dado que se parte en 7 GPUs aisladas, cada una con su memoria y una jaula de luz de su color; (2) NVLink, tubos de luz entre los 8 módulos y los 4 chips de conmutación, con pulsos que corren (y un enlace genérico 'lento' para comparar con tu internet).\n\nEXPORTS (exactos): MigSplit3D, MigSplit3DProps, migSliceAnchors, MIG_COLORS, LinkTube3D, LinkTube3DProps, NvLinkMesh3D, NvLinkMesh3DProps, nvlinkCurves.\n\nCoordenadas compartidas con el módulo acelerador de otra tarea (no lo importes; estos números son el contrato): origen = centro de la base de la PCB del módulo; la PCB mide 0.14 (x) x 0.012 (y) x 0.11 (z); el dado ocupa 0.032 (x) x 0.002 (y) x 0.028 (z) con centro en y = 0.016 (cara superior y = 0.017); HBM: 6 pilas de 0.011 x 0.002 x 0.008 en x = ±0.0255, z = -0.0115 / 0 / 0.0115. La escena monta MigSplit3D con la MISMA position/rotation que el módulo (al que oculta su dado) cuando el disipador está levantado.\n\n1) export const MIG_COLORS = ['#3ad1ff', '#38e38d', '#ffd23f', '#ff8a3d', '#ff4f8b', '#a98bff', '#f2f5ff'];\nexport type MigSplit3DProps = { position?: V3; rotation?: V3; scale?: number; split?: number /* 0..1 */; lit?: number /* 0..1 encendido escalonado */; walls?: number /* 0..1 alto de las jaulas de luz */; colors?: string[]; busy?: number[] /* 0..1 por rebanada: pulso de actividad */; t?: number };\nGeometría: 7 rebanadas a lo largo de x, ancho ws = 0.032/7; centro x_i = (i - 3)*(ws + gap), gap = split*0.0032; y = 0.016 + split*0.0025 (se levantan un poco); cada rebanada = bloque de cómputo (ws*0.92 x 0.002 x 0.020, z de -0.014 a 0.006) + bloque de memoria adelante (ws*0.92 x 0.0016 x 0.006, z de 0.008 a 0.014, tono más claro): se lee 'cómputo + su memoria'. Con split 0 parece un dado entero con 6 HBM (dibuja las 6 HBM y desvanécelas con split: su memoria pasa a los bloques de cada rebanada). Material silicio oscuro con emissive = color_i * (0.15 + 2.2*lit_i) * (1 + 0.35*busy_i*(0.5 + 0.5*sin(t*6 + i))), lit_i = clamp(lit*7 - i, 0, 1). JAULAS: por rebanada 4 paredes de luz (2 a lo largo de z en x_i ± (ws/2 + gap*0.45), 2 a lo largo de x en z = ±0.0145) de alto 0.011*walls: UNA InstancedMesh de PlaneGeometry con MeshBasicMaterial (transparent, additive, toneMapped false, DoubleSide, depthWrite false) con map = DataTexture de líneas horizontales finas + retícula hexagonal tenue (map.offset.y = -t*0.5: el campo de fuerza 'corre') y alphaMap = degradado vertical (brillante en la base, se apaga arriba); color por instancia = color de su rebanada (instanceColor). walls < 0.01 = jaulas ocultas.\nexport const migSliceAnchors = (split: number, walls: number): V3[] — centro superior de cada jaula (x_i, 0.016 + split*0.0025 + 0.011*walls + 0.002, 0) en coordenadas locales (antes de position/rotation/scale): la escena los proyecta para dibujar las líneas 2D a cada cliente.\nLegibilidad: se usa a 0.27-0.42 m de distancia (16 700-10 700 px/m): rebanada ≈ 70 px, hueco ≈ 50 px, jaula ≈ 180 px de alto.\n2) export type LinkTube3DProps = { from: V3; to: V3; arc?: number; radius?: number; color?: string; progress?: number; flow?: number; t?: number; stripe?: number; opacity?: number; glow?: number; halo?: boolean };\nEnlace de luz: curva QuadraticBezierCurve3(from, mid + [0, arc, 0], to) con mid = punto medio y arc default 0.25*longitud; TubeGeometry(curve, clamp(qn(48), 24, 96), radius (default 0.0025), 8) con u a lo largo; material MeshBasicMaterial({ map: rayas (DataTexture 64x4 con 1-2 guiones brillantes en alpha), transparent, AdditiveBlending, toneMapped false, depthWrite false }), color = color (default '#7cf3ff') * glow (default 1.6); map.repeat.x = longitud/stripe (stripe default 0.02 m); map.offset.x = -((t*flow)/stripe) mod 1 (flow en m/s: las rayas viajan de from a to). progress 0..1 = se dibuja desde from (geometry.setDrawRange en múltiplos de un segmento tubular: radial*6 índices). halo (default true) = segundo tubo de radio x3, opacity 0.25, sin rayas. Flow 0 = tubo quieto; un enlace 'lento' es radius 0.0012, color '#8a90ab', glow 0.6, flow casi 0.\n3) export type NvLinkMesh3DProps = { nodes: V3[]; hubs: V3[]; progress?: number; stagger?: number; flow?: number; t?: number; color?: string; radius?: number; arc?: number; glow?: number; highlight?: number | null };\nMalla de enlaces nodes x hubs (8 x 4 = 32: cada GPU con cada chip de conmutación, como la topología real) construida con LinkTube3D; progress con escalonado por enlace (stagger default 0.4: el enlace k empieza en k/32*stagger); arc default 0.06; highlight = índice de nodo cuyos enlaces brillan x1.6.\nexport const nvlinkCurves = (nodes: V3[], hubs: V3[], arc?: number, samples?: number): V3[][] — polilíneas muestreadas (default 24 puntos) de EXACTAMENTE las mismas curvas, orden nodo-mayor (índice = n*hubs.length + h): la escena hace correr partículas por ellas.\n\nCALIDAD: eco = jaulas sin map animado (degradado fijo), tubos sin halo; balanced/max completos.\n\nPRUEBA (reel fxtest-t5-fabric), <Stage3D camZ={2} fov={24}>: frames 0-119 MigSplit3D scale 12 girado [0.9, -0.3, 0]: split = interpolate(frame,[20,50],[0,1]), lit = interpolate(frame,[50,70],[0,1]), walls = interpolate(frame,[70,85],[0,1]), busy con fases distintas, t = frame/30. Frames 120-239 NvLinkMesh3D escalado x4 y girado [0.9, -0.2, 0] con nodes = los 8 puntos (x = ±0.115, y = 0.1, z = -0.24/-0.08/0.08/0.24) y hubs = (0, 0.045, mismos z), progress = interpolate(frame,[130,160],[0,1]), flow 0.5 (en escala x4), t; un LinkTube3D lento desde (-0.21, 0.03, 0.1) a (-0.6, 0.06, 0.1); pequeñas esferas en 4 puntos de nvlinkCurves para verificar que caen dentro de los tubos.",
+      "acceptance": [
+        "npx tsc --noEmit pasa",
+        "f30: dado entero con 6 HBM; f60: 7 rebanadas separadas, 3-4 encendidas; f90: 7 rebanadas de colores distintos dentro de jaulas de luz de su color",
+        "Prueba de dos stills f90 vs f95: las paredes de luz cambian (map.offset llega al render): diff > 0.5 en un recorte de las jaulas",
+        "f145: enlaces a medio dibujar con escalonado; f170 vs f172: las rayas avanzaron (diff > 0.5 en recorte de enlaces); el enlace lento se ve tenue y fino pero visible",
+        "las esferas de prueba sobre nvlinkCurves quedan dentro de los tubos",
+        "eco y max f90 y f170: sin errores; reporta segundos por still en max",
+        "grep: sin Math.random/Date; todo valor por frame escrito en el render"
+      ]
+    },
+    {
+      "id": "t6",
+      "tier": "standard",
+      "technique": "procedural modeling + PBR materials (escritorio gamer, contención de pasillo, CRAC en corte, secador, cable y ducto por camino)",
+      "file": "src/kit/fx/Facility3D.tsx",
+      "spec": "REGLAS COMUNES (valen para todo tu archivo).\n(a) Stack: Remotion 4 + @react-three/fiber 8 + three 0.170 + TypeScript. Tu componente vive DENTRO de un <Stage3D> (src/kit/Three3D.tsx), que ya crea el <ThreeCanvas>, la cámara, las luces y el envMap PMREM (StudioEnv). No crees otro canvas ni luces globales (salvo que este spec lo pida). Unidades = METROS, y hacia arriba. Define localmente `type V3 = [number, number, number]` (sin export).\n(b) Determinismo: Remotion renderiza frames sueltos, en paralelo, en desorden y, con motion blur, en sub-frames fraccionarios. Todo valor animado sale de las props (la escena pasa `t` = segundos y progresos 0..1, que pueden ser fraccionarios) o de fórmulas cerradas f(semilla, t). Prohibido: Math.random, Date, performance.now, el delta/clock de useFrame, useState/useRef que acumule entre frames, integrar física paso a paso. Aleatoriedad: `hash` de ../anim (semilla fija) o @remotion/noise. Parpadeos discretos (LEDs) sí pueden usar Math.floor(t*k) a propósito.\n(c) CUÁNDO escribir lo que cambia por frame: en el CUERPO del render o en useLayoutEffect. NUNCA en useEffect: @remotion/three dibuja el frame (advance) en un useEffect que corre ANTES que los useEffect de tus componentes, así que lo escrito en useEffect sale un frame tarde y en su valor inicial (0) en el primer frame de cada pestaña: es la causa probable del 'uniform que llega en 0' que tuvo BokehField. Orden de preferencia para llevar valores animados a la GPU: 1) propiedades de materiales estándar (color, emissive, emissiveIntensity, opacity, visible, map.offset) y transforms de objetos; 2) atributos (BufferAttribute / InstancedBufferAttribute / instanceMatrix) con needsUpdate = true; 3) uniforms de ShaderMaterial escritos en el cuerpo del render. Todo parámetro animado de un shader propio necesita la PRUEBA DE DOS STILLS de (i).\n(d) Recursos: geometrías, materiales y texturas en useMemo con dependencias estables (nunca recrear por frame); dispose en el cleanup. Partes repetidas = UNA InstancedMesh (aletas, teclas, rejillas, LEDs, lamas) o geometrías fusionadas con mergeGeometries (three/examples/jsm/utils/BufferGeometryUtils.js) cuando comparten material. Geometrías/materiales idénticos entre instancias del componente: compártelos con una caché a nivel de módulo creada perezosamente (esa caché no necesita dispose). No montes/desmontes luces según el frame (cambiar el número de luces recompila todos los materiales): déjalas montadas y usa intensity 0. Texturas procedurales: DataTexture generada UNA vez con fórmula + hash (sin canvas 2D, sin archivos, colorSpace SRGB para mapas de color).\n(e) Calidad: `import { getQuality, qn } from \"../quality\"`. getQuality() = { level: 'eco'|'balanced'|'max', dpr (1 / 1.5 / 2), shadowMap, envMap (false en eco), particles (0.6 / 1 / 1.6), motionBlur }. qn(n) = round(n*particles), mínimo 1. La coreografía (qué se ve y cuándo) es idéntica en todos los perfiles; solo cambia el detalle. En eco aplica la versión barata que indica este spec.\n(f) Diseño original y genérico: sin logos, sin texto de marca, sin parecido a productos reales concretos (nada del verde/dorado de NVIDIA). Los rótulos los pone la escena en 2D, nunca van en el modelo.\n(g) Legibilidad: la escena usa cámara perspectiva fov 24°. A distancia d, 1 m mide 4517/d px de alto en el lienzo 1080x1920 (d=3 -> 1506 px/m; d=7 -> 645 px/m; d=40 -> 113 px/m; d=180 -> 25 px/m). Todo detalle que deba leerse mide >= 8 px a la distancia de uso de este spec; lo muy fino (aletas, rejillas, perforaciones) debe verse como textura uniforme, sin moiré, también a la distancia mayor indicada. Nada importante puede depender de verse de canto. Emisivos que deban 'brillar' con el bloom del PostFX: emissiveIntensity >= 2 (toneMapped normal).\n(h) Solo creas/editas TU archivo. No toques src/kit/index.ts, el catálogo, otros archivos del kit ni src/reels/datacenter-gpu/*. src/kit/Studio.tsx (tiene cambios de otra sesión), src/reels/inodos-vs-bytes/ y reels/inodos-vs-bytes/ son de SOLO LECTURA: no los edites, no los formatees, no los borres. Importa con rutas relativas (../anim, ../quality, ../theme, ../Three3D). Exporta EXACTAMENTE los nombres del spec (el kit hace `export *` de todos los módulos: un nombre repetido rompe la compilación); helpers internos sin export. Comentario inicial corto en español: qué hace y por qué así. Para probar usa la API ACTUAL de Stage3D (camZ, fov, floorY; cámara fija en [0,0,camZ] mirando a -z) y rota/traslada tu grupo para la vista 3/4 (p. ej. rotation [0.35, -0.6, 0]): no dependas de las props nuevas de Stage3D, otra tarea las agrega en paralelo.\n(i) Prueba visual OBLIGATORIA. Crea el reel temporal src/reels/fxtest-t6-facility/index.tsx (el slug es exactamente el nombre de la carpeta) escrito COMPLETO en una sola escritura (otros implementadores compilan el mismo bundle en paralelo):\n  import React from \"react\"; import { defineReel, Stage3D, useCurrentFrame } from \"../../kit\"; import { ... } from \"../../kit/fx/<TuArchivo>\";\n  const Test: React.FC = () => { const frame = useCurrentFrame(); const t = frame / 30; return (<> <Stage3D camZ={...} fov={24}> ... </Stage3D> {/* overlays 2D opcionales */} </>); };\n  export default defineReel({ slug: \"fxtest-t6-facility\", source: \"datacenter-gpu\", palette: \"studio\", background: \"studio\", captions: false, scenes: [{ beats: \"hook\", Scene: Test, transition: \"cut\" }] });\n`source` reutiliza la línea de tiempo de datacenter-gpu: la única escena dura todo el reel (frames 0..2031). Stills:\n  npx remotion still src/index.ts fxtest-t6-facility out/fxtest-t6/facility-f<N>.png --frame=<N> --scale=0.5 --gl=angle-egl --chrome-mode=chrome-for-testing\n(si angle-egl no crea contexto WebGL prueba --gl=vulkan con el mismo chrome-mode; último recurso --gl=swangle y dilo en tu respuesta). Sin --props = perfil balanced. eco: --props='{\"okQuality\":{\"level\":\"eco\",\"dpr\":1,\"shadowMap\":1024,\"envMap\":false,\"particles\":0.6,\"motionBlur\":0}}'   max: --props='{\"okQuality\":{\"level\":\"max\",\"dpr\":2,\"shadowMap\":4096,\"envMap\":true,\"particles\":1.6,\"motionBlur\":0}}'. Mira CADA PNG con la herramienta Read (no basta con que el comando termine). PRUEBA DE DOS STILLS: renderiza dos frames que solo difieren en el parámetro animado y mide: python3 -c \"from PIL import Image, ImageChops; import sys; a=Image.open(sys.argv[1]).convert('L'); b=Image.open(sys.argv[2]).convert('L'); box=tuple(map(int,sys.argv[3:7])) if len(sys.argv)>6 else None; a=a.crop(box) if box else a; b=b.crop(box) if box else b; d=ImageChops.difference(a,b); print(sum(d.getdata())/(a.size[0]*a.size[1]))\" A.png B.png [x0 y0 x1 y1]  (diff medio > 0.5 = cambió; < 0.2 = igual). Si el bundle falla por un fxtest-* que no es tuyo, espera 60 s y reintenta; nunca edites ni borres reels ajenos. Si `npx tsc --noEmit` falla SOLO por archivos de otras tareas en curso, filtra la salida por tu ruta y repórtalo. Al terminar BORRA src/reels/fxtest-t6-facility/ y out/fxtest-t6/ (y nada más).\n(j) Responde con: archivo, API (una línea por prop/export), qué verificaste (números de los diffs, segundos por still en max), qué quedó sin verificar.\n\nQUÉ CONSTRUIR (t6, archivo nuevo src/kit/fx/Facility3D.tsx): el mobiliario y la infraestructura de cuarto del mundo del reel: escritorio gamer completo, contención de pasillo caliente, aire acondicionado de precisión (CRAC) en corte, secador de pelo genérico, y dos piezas genéricas que siguen un camino: cable y ducto (con crecimiento y brillo de calor). Orígenes = punto del piso bajo el centro del objeto; frente hacia +z.\n\nEXPORTS (exactos): Desk3D, Desk3DProps, Containment3D, Containment3DProps, Crac3D, Crac3DProps, HairDryer3D, HairDryer3DProps, Cable3D, Cable3DProps, Duct3D, Duct3DProps, FACILITY.\n\nCONSTANTES (exactas):\nexport const FACILITY = {\n  DESK: { size: [1.8, 0.75, 0.8], monitor: [0.15, 0.75, -0.25], keyboard: [0.15, 0.75, 0.2], mouse: [0.48, 0.75, 0.2], pcSpot: [0.68, 0.75, -0.05], dropZone: { x: [-0.85, -0.2], z: [-0.35, 0.3] } },\n  CONTAINMENT: { size: [0.7, 2.25, 1.1], vent: [0, 2.25, 0] },\n  CRAC: { size: [0.85, 1.95, 0.85], returnTop: [0, 1.95, 0], supplyFront: [0, 0.26, 0.425], coilTop: [0, 1.55, 0], coilBottom: [0, 0.6, 0] },\n  HAIRDRYER: { nozzle: [0, 0.135, 0.17] },\n};  (todas las posiciones en coordenadas locales del componente)\n\n1) Desk3DProps = { position?: V3; rotationY?: number; monitorOn?: number /* 0..1 */; rgb?: number /* fase de tono en vueltas */; power?: number /* 0..1 */; t?: number; chair?: boolean /* default true */ }.\nTablero 1.8 x 0.04 x 0.8 con la cara superior a y = 0.75, nogal oscuro con veta procedural (DataTexture color + roughness), patas de acero negro en C; monitor genérico de 0.62 x 0.37 (marco fino, pie) en FACILITY.DESK.monitor mirando a +z con pantalla emisiva = DataTexture procedural de un paisaje genérico de atardecer (cielo en degradado, sol con franjas, montañas en silueta; nada de juegos reales) * monitorOn * 1.4; teclado 0.44 x 0.025 x 0.14 con ~70 teclas en UNA InstancedMesh oscura + UNA InstancedMesh de quads de retroiluminación (MeshBasicMaterial, toneMapped false, instanceColor = arcoíris que corre: HSL(rgb + x*0.8, 1, 0.55) * power, escrito por frame); ratón con tira RGB; alfombrilla grande con borde RGB emisivo; silla gamer genérica en (0.1, 0, 0.75) mirando a -z (asiento, respaldo con laterales, apoyabrazos, pistón, base de 5 radios con ruedas). La zona dropZone del tablero queda libre (ahí aterrizan 8 módulos). La PC NO es de esta tarea (la escena la pone en pcSpot). Legibilidad: 2.6-3.6 m (tecla ≈ 25 px).\n2) Containment3DProps = { position?: V3; size?: V3 /* default CONTAINMENT.size */; sides?: { left?: boolean; right?: boolean; roof?: boolean; back?: boolean; front?: boolean } /* default left, right, roof = true; back, front = false */; build?: number /* 0..1 */; door?: number /* 0..1 */; glow?: number /* 0..1 tinte caliente interior */ }.\nContención de pasillo caliente: marco de aluminio (perfiles de 0.03, legibles a 7 m ≈ 20 px), paneles de policarbonato ahumado (meshPhysicalMaterial transparent, opacity 0.28, roughness 0.15, color '#a9c4d6', clearcoat 0.6, depthWrite false), puerta con ventana y manija en el lado +x (gira con door), techo de dos paneles con collar redondo de r 0.16 en FACILITY.CONTAINMENT.vent. build: cada panel entra deslizándose 0.35 m desde afuera y aparece en opacidad, escalonados en el rango 0..1 (lado izq., marco de puerta, puerta, techo 1, techo 2). glow: emissive '#ff5a2a' * 0.3*glow en las caras internas (se lee 'adentro está caliente').\n3) Crac3DProps = { position?: V3; rotationY?: number; cutaway?: number /* 0..1 */; fan?: number /* rad */; coil?: number /* 0..1 */; display?: number; power?: number }.\nGabinete 0.85 x 1.95 x 0.85 gris claro pintado '#d9dde2' (roughness 0.5); rejilla de retorno arriba (ranuras oscuras), rejilla de inyección abajo al frente (lamas instanciadas, y 0.08-0.45), pantalla de estado frontal (0.18 x 0.1, emissive con barras simples * display), puerta con bisagras. cutaway: el panel lateral +x se desliza +x 0.5 m y se desvanece dejando ver el interior: filtro plisado arriba, SERPENTÍN en A (dos placas inclinadas con aletas = textura de rayas finas + tubos de cobre en U instanciados en los costados) entre coilTop y coilBottom, bandeja de condensado, turbina abajo (rueda con ~24 álabes instanciados que gira con fan), compresor (cilindro) y caja eléctrica. coil: aletas con emissive cian '#7fe8ff' * 0.9*coil + brillo blanco escarchado (se lee 'aquí se enfría'). Legibilidad: 3.6-8.6 m; aletas como textura sin moiré.\n4) HairDryer3DProps = { position?: V3; rotation?: V3; on?: number; color?: string; t?: number }.\nSecador genérico: cuerpo cilíndrico 0.21 de largo x 0.085 de diámetro a lo largo de +z, boquilla cónica de 0.07, rejilla trasera, mango de 0.13 hacia -y, cordón corto; plástico brillante color (default '#e8e4f0'). on: anillo interno de la boquilla emissive '#ff7a2a' * 2.5*on + vibración 0.0015*on*sin(t*2π*19). Origen = base del mango; boquilla en FACILITY.HAIRDRYER.nozzle. Legibilidad: 6.5-7.8 m (≈ 140 px de largo).\n5) Cable3DProps = { points: V3[]; radius?: number /* default 0.025 */; grow?: number /* 0..1 */; color?: string /* default '#1d1f24' */; heat?: number /* 0..1 */; segments?: number }.\nTubo por CatmullRomCurve3(points, false, 'centripetal', tension 0.5) con TubeGeometry (segments default clamp(qn(64), 32, 160), radial 10); grow con geometry.setDrawRange en múltiplos de segmento (crece desde el primer punto); heat: emissive rampa 0 -> nada, 0.5 -> '#ff7a2a' x1.2, 1 -> '#ffd0a0' x3.5 (cable sobrecargado al rojo, para el bloom). La geometría se recrea solo si cambian points/radius (clave JSON), nunca por grow/heat.\n6) Duct3DProps = { points: V3[]; radius?: number /* default 0.15 */; square?: boolean /* sección cuadrada: TubeGeometry de 4 radiales girada 45° */; grow?: number; color?: string /* chapa galvanizada '#aeb6bd', metalness 0.8, roughness 0.4 */; heat?: number /* tinte naranja emissive */ }. Mismo patrón que Cable3D; abrazaderas cada 1 m (anillos instanciados) para que se lea como ducto.\n\nCALIDAD: eco = sin clearcoat, veta y pantalla en texturas 128 px, sin alphaMaps; balanced/max completos.\n\nPRUEBA (reel fxtest-t6-facility): por rangos de frames con el grupo girado [0.35, -0.6, 0]: 0-89 Desk3D (camZ 3.2; rgb = t*0.15, monitorOn 1); 90-179 Containment3D (camZ 6; build = interpolate(frame,[100,150],[0,1]), glow 1); 180-269 Crac3D (camZ 4; cutaway = interpolate(frame,[190,220],[0,1]), coil 1, fan = t*2π*3); 270-329 siete HairDryer3D en fila apuntando arriba (camZ 6.5, on 1); 330-419 Cable3D (grow = interpolate(frame,[340,380],[0,1]), heat = interpolate(frame,[380,410],[0,1])) y Duct3D en L de 3 tramos (camZ 6).",
+      "acceptance": [
+        "npx tsc --noEmit pasa",
+        "f45: escritorio gamer creíble con monitor encendido, teclado retroiluminado en arcoíris y silla; f45 vs f50 el arcoíris corrió (diff > 0.5 en recorte del teclado)",
+        "f120 (build a medias): paneles entrando escalonados; f170: contención completa con brillo cálido interior y collar en el techo",
+        "f230: CRAC en corte: serpentín en A cian escarchado, turbina, filtro; f230 vs f233 la turbina giró",
+        "f300: siete secadores reconocibles en fila con la boquilla encendida",
+        "f360: cable a medio crecer; f415: cable al rojo-blanco con heat 1; el ducto con abrazaderas se lee como ducto",
+        "eco y max f45 y f230: sin errores; reporta segundos por still en max",
+        "grep: sin Math.random/Date; la geometría de Cable3D/Duct3D no se recrea al animar grow/heat"
+      ]
+    },
+    {
+      "id": "t7",
+      "tier": "standard",
+      "technique": "procedural modeling (casa de muñecas en corte, losa de terreno con capas, sótano, elevador, poste con catenaria)",
+      "file": "src/kit/fx/House3D.tsx",
+      "spec": "REGLAS COMUNES (valen para todo tu archivo).\n(a) Stack: Remotion 4 + @react-three/fiber 8 + three 0.170 + TypeScript. Tu componente vive DENTRO de un <Stage3D> (src/kit/Three3D.tsx), que ya crea el <ThreeCanvas>, la cámara, las luces y el envMap PMREM (StudioEnv). No crees otro canvas ni luces globales (salvo que este spec lo pida). Unidades = METROS, y hacia arriba. Define localmente `type V3 = [number, number, number]` (sin export).\n(b) Determinismo: Remotion renderiza frames sueltos, en paralelo, en desorden y, con motion blur, en sub-frames fraccionarios. Todo valor animado sale de las props (la escena pasa `t` = segundos y progresos 0..1, que pueden ser fraccionarios) o de fórmulas cerradas f(semilla, t). Prohibido: Math.random, Date, performance.now, el delta/clock de useFrame, useState/useRef que acumule entre frames, integrar física paso a paso. Aleatoriedad: `hash` de ../anim (semilla fija) o @remotion/noise. Parpadeos discretos (LEDs) sí pueden usar Math.floor(t*k) a propósito.\n(c) CUÁNDO escribir lo que cambia por frame: en el CUERPO del render o en useLayoutEffect. NUNCA en useEffect: @remotion/three dibuja el frame (advance) en un useEffect que corre ANTES que los useEffect de tus componentes, así que lo escrito en useEffect sale un frame tarde y en su valor inicial (0) en el primer frame de cada pestaña: es la causa probable del 'uniform que llega en 0' que tuvo BokehField. Orden de preferencia para llevar valores animados a la GPU: 1) propiedades de materiales estándar (color, emissive, emissiveIntensity, opacity, visible, map.offset) y transforms de objetos; 2) atributos (BufferAttribute / InstancedBufferAttribute / instanceMatrix) con needsUpdate = true; 3) uniforms de ShaderMaterial escritos en el cuerpo del render. Todo parámetro animado de un shader propio necesita la PRUEBA DE DOS STILLS de (i).\n(d) Recursos: geometrías, materiales y texturas en useMemo con dependencias estables (nunca recrear por frame); dispose en el cleanup. Partes repetidas = UNA InstancedMesh (aletas, teclas, rejillas, LEDs, lamas) o geometrías fusionadas con mergeGeometries (three/examples/jsm/utils/BufferGeometryUtils.js) cuando comparten material. Geometrías/materiales idénticos entre instancias del componente: compártelos con una caché a nivel de módulo creada perezosamente (esa caché no necesita dispose). No montes/desmontes luces según el frame (cambiar el número de luces recompila todos los materiales): déjalas montadas y usa intensity 0. Texturas procedurales: DataTexture generada UNA vez con fórmula + hash (sin canvas 2D, sin archivos, colorSpace SRGB para mapas de color).\n(e) Calidad: `import { getQuality, qn } from \"../quality\"`. getQuality() = { level: 'eco'|'balanced'|'max', dpr (1 / 1.5 / 2), shadowMap, envMap (false en eco), particles (0.6 / 1 / 1.6), motionBlur }. qn(n) = round(n*particles), mínimo 1. La coreografía (qué se ve y cuándo) es idéntica en todos los perfiles; solo cambia el detalle. En eco aplica la versión barata que indica este spec.\n(f) Diseño original y genérico: sin logos, sin texto de marca, sin parecido a productos reales concretos (nada del verde/dorado de NVIDIA). Los rótulos los pone la escena en 2D, nunca van en el modelo.\n(g) Legibilidad: la escena usa cámara perspectiva fov 24°. A distancia d, 1 m mide 4517/d px de alto en el lienzo 1080x1920 (d=3 -> 1506 px/m; d=7 -> 645 px/m; d=40 -> 113 px/m; d=180 -> 25 px/m). Todo detalle que deba leerse mide >= 8 px a la distancia de uso de este spec; lo muy fino (aletas, rejillas, perforaciones) debe verse como textura uniforme, sin moiré, también a la distancia mayor indicada. Nada importante puede depender de verse de canto. Emisivos que deban 'brillar' con el bloom del PostFX: emissiveIntensity >= 2 (toneMapped normal).\n(h) Solo creas/editas TU archivo. No toques src/kit/index.ts, el catálogo, otros archivos del kit ni src/reels/datacenter-gpu/*. src/kit/Studio.tsx (tiene cambios de otra sesión), src/reels/inodos-vs-bytes/ y reels/inodos-vs-bytes/ son de SOLO LECTURA: no los edites, no los formatees, no los borres. Importa con rutas relativas (../anim, ../quality, ../theme, ../Three3D). Exporta EXACTAMENTE los nombres del spec (el kit hace `export *` de todos los módulos: un nombre repetido rompe la compilación); helpers internos sin export. Comentario inicial corto en español: qué hace y por qué así. Para probar usa la API ACTUAL de Stage3D (camZ, fov, floorY; cámara fija en [0,0,camZ] mirando a -z) y rota/traslada tu grupo para la vista 3/4 (p. ej. rotation [0.35, -0.6, 0]): no dependas de las props nuevas de Stage3D, otra tarea las agrega en paralelo.\n(i) Prueba visual OBLIGATORIA. Crea el reel temporal src/reels/fxtest-t7-house/index.tsx (el slug es exactamente el nombre de la carpeta) escrito COMPLETO en una sola escritura (otros implementadores compilan el mismo bundle en paralelo):\n  import React from \"react\"; import { defineReel, Stage3D, useCurrentFrame } from \"../../kit\"; import { ... } from \"../../kit/fx/<TuArchivo>\";\n  const Test: React.FC = () => { const frame = useCurrentFrame(); const t = frame / 30; return (<> <Stage3D camZ={...} fov={24}> ... </Stage3D> {/* overlays 2D opcionales */} </>); };\n  export default defineReel({ slug: \"fxtest-t7-house\", source: \"datacenter-gpu\", palette: \"studio\", background: \"studio\", captions: false, scenes: [{ beats: \"hook\", Scene: Test, transition: \"cut\" }] });\n`source` reutiliza la línea de tiempo de datacenter-gpu: la única escena dura todo el reel (frames 0..2031). Stills:\n  npx remotion still src/index.ts fxtest-t7-house out/fxtest-t7/house-f<N>.png --frame=<N> --scale=0.5 --gl=angle-egl --chrome-mode=chrome-for-testing\n(si angle-egl no crea contexto WebGL prueba --gl=vulkan con el mismo chrome-mode; último recurso --gl=swangle y dilo en tu respuesta). Sin --props = perfil balanced. eco: --props='{\"okQuality\":{\"level\":\"eco\",\"dpr\":1,\"shadowMap\":1024,\"envMap\":false,\"particles\":0.6,\"motionBlur\":0}}'   max: --props='{\"okQuality\":{\"level\":\"max\",\"dpr\":2,\"shadowMap\":4096,\"envMap\":true,\"particles\":1.6,\"motionBlur\":0}}'. Mira CADA PNG con la herramienta Read (no basta con que el comando termine). PRUEBA DE DOS STILLS: renderiza dos frames que solo difieren en el parámetro animado y mide: python3 -c \"from PIL import Image, ImageChops; import sys; a=Image.open(sys.argv[1]).convert('L'); b=Image.open(sys.argv[2]).convert('L'); box=tuple(map(int,sys.argv[3:7])) if len(sys.argv)>6 else None; a=a.crop(box) if box else a; b=b.crop(box) if box else b; d=ImageChops.difference(a,b); print(sum(d.getdata())/(a.size[0]*a.size[1]))\" A.png B.png [x0 y0 x1 y1]  (diff medio > 0.5 = cambió; < 0.2 = igual). Si el bundle falla por un fxtest-* que no es tuyo, espera 60 s y reintenta; nunca edites ni borres reels ajenos. Si `npx tsc --noEmit` falla SOLO por archivos de otras tareas en curso, filtra la salida por tu ruta y repórtalo. Al terminar BORRA src/reels/fxtest-t7-house/ y out/fxtest-t7/ (y nada más).\n(j) Responde con: archivo, API (una línea por prop/export), qué verificaste (números de los diffs, segundos por still en max), qué quedó sin verificar.\n\nQUÉ CONSTRUIR (t7, archivo nuevo src/kit/fx/House3D.tsx): la casa en corte tipo casa de muñecas sobre una losa de terreno flotante (diorama): cuarto gamer, sala con tablero eléctrico, sótano que se revela cortando el terreno, plataforma elevadora que baja el equipo al sótano, poste de luz con acometida, calle con faroles. De noche y acogedora. Es el escenario que crece en el reel; la escena coloca dentro el escritorio, el rack, etc. usando las constantes HOUSE.\n\nEXPORTS (exactos): HouseCutaway3D, HouseCutaway3DProps, HOUSE.\n\nCONSTANTES (exactas; coordenadas de MUNDO en metros, origen = centro del piso del cuarto gamer, y arriba; la cámara siempre mira desde el cuadrante +x/+z, por eso se cortan las paredes de +z y +x):\nexport const HOUSE = {\n  slab: { x: [-11, 10], z: [-6, 3.2], y: [-4.2, 0] },     // losa de terreno; caras de corte visibles en +z y +x\n  cutZ: 2.45,                                               // plano del corte transversal que revela el sótano\n  shell: { x: [-2.8, 8.8], z: [-2.8, 2.4], wallH: 2.8, wallT: 0.2, ridgeY: 4.6, eave: 0.35 },\n  room: { x: [-2.6, 2.6], z: [-2.6, 2.2] },                 // interior del cuarto gamer (piso y=0)\n  roomWallX: [2.6, 2.8],                                    // pared interior entre cuarto y sala\n  living: { x: [2.8, 8.6], z: [-2.6, 2.2] },\n  basement: { x: [-2.6, 2.6], z: [-2.6, 2.2], floorY: -3.0, ceilY: -0.25 },\n  pod: { x: [-0.2, 2.5], z: [-2.6, 0.8], drop: 3.0 },       // plataforma elevadora: su cara superior está en y = -drop*lift\n  panel: { center: [3.5, 1.45, -2.56], breaker: [3.42, 1.55, -2.5] },   // tablero eléctrico en la pared del fondo de la sala, mirando a +z\n  outlet: [-0.15, 0.35, -2.58],\n  pole: [-9.2, 0, 1.6], poleTop: [-9.2, 7.0, 1.6], serviceDrop: [-2.8, 2.6, 1.6],\n  lamps: { room: [-2.3, 1.6, 1.8], living: [5.7, 2.4, 0], basement: [0, -0.5, 0] },\n  streetLamps: [[-9.9, 0, -3.0], [-9.9, 0, 2.0]],\n  street: { x: [-11, -10.0] },                              // franja de asfalto a lo largo de z en el borde izquierdo\n  pads: { generator: { center: [-6.6, 0, 1.2], size: [3.0, 1.5] }, condenser: { center: [-4.2, 0, 1.5], size: [1.2, 1.2] } },\n  serviceEntry: [-2.6, -1.0, 1.6],\n};\n\nHouseCutaway3DProps = { position?: V3 /* default [0,0,0] */; cutFront?: number /* 0..1, default 0 */; cutRoomWall?: number /* default 0 */; cutSide?: number /* default 1 */; roof?: number /* default 1 */; shell?: number /* default 1 */; ground?: number /* default 1 */; basement?: number /* default 0 */; lift?: number /* default 0 */; lights?: number /* default 1 */; lampLevels?: { room?: number; living?: number; basement?: number }; streetLights?: number /* default 1 */; panelGlow?: number; trip?: number; t?: number };\n- cutFront: alto de TODAS las paredes del lado +z como fracción: 0 = muñón de 0.35 m con tapa oscura que muestra el espesor (look de maqueta cortada), 1 = pared completa de 2.8 m con ventanas. cutRoomWall: igual para la pared interior roomWallX. cutSide: igual para la pared exterior +x (x 8.6-8.8). Las paredes del fondo (-z) y la izquierda (-x) siempre completas, con ventanas (vidrio con emissive cálido '#ffcf8a' * lights de noche). Paredes con huecos de ventana hechas con varias cajas (sin CSG).\n- roof: 0 = oculto; 1 = techo a dos aguas sobre el muro (cumbrera a lo largo de x en ridgeY, alero eave); entre medias sube (1-roof)*3 m y se desvanece. En planos interiores la escena usa roof 0.\n- Interior: cuarto gamer con piso de madera (veta procedural), zócalo, una ventana grande en la pared del fondo sobre el escritorio con cielo nocturno emisivo tenue, lámpara de pie en lamps.room, alfombra, estantería en la pared -x; el piso del cuarto tiene un HUECO exacto del tamaño de pod (piso armado con 4 cajas alrededor) que ocupa la plataforma. Sala: sofá, TV sobre mueble (pantalla emisiva que titila con ruido de t), lámpara colgante en lamps.living, alfombra, mesada de cocina al fondo; el tablero eléctrico en panel.center (caja gris 0.36 x 0.52 x 0.1, puerta abierta, 2 columnas x 6 interruptores de 0.05 x 0.025 con palanca; el del cuarto en panel.breaker: trip 0 = palanca arriba, 1 = abajo -40° con indicador rojo emisivo; panelGlow = ese interruptor y su cable brillan naranja).\n- Luces: 3 pointLights MONTADAS SIEMPRE (cuarto, sala, sótano; cálidas '#ffb46b', decay 2, distance 7, sin sombras) con intensidad 1.6 * lights * lampLevels[x] (default 1), y emisivos de lámparas/ventanas/TV escalados igual; faroles: 2 pointLights + cabezas emisivas * streetLights. Apagón = lights 0; el parpadeo lo da la escena con el valor de lights.\n- Losa (ground): pasto arriba (verde oscuro de noche con ruido), caras de corte con CAPAS de suelo en una DataTexture (0 a -0.4 tierra negra '#3b2a1e', -0.4 a -2.2 arcilla '#6b4a2f', debajo grava/roca '#4a4743' con piedras), calle de asfalto con línea discontinua y vereda en street, losas de hormigón en pads, 3 árboles low-poly procedurales (copas de icosaedros con jitter por hash) en (7.5, 0, -4.6), (-10.2, 0, -4.8), (9.2, 0, 1.8).\n- basement: 0 = el bloque de terreno frontal (z de cutZ a slab.z[1], todo el ancho de la losa, y de -4.2 a 0, con su pasto encima) está en su lugar y oculta el sótano; 1 = ese bloque se desliza +z 2 m y se desvanece, dejando a la vista la cara de corte en cutZ con las capas de suelo y la abertura del sótano (se ve el espesor de muros y losas cortados). El sótano: muros de hormigón con ruido, piso de hormigón pulido en floorY, losa de techo de 0.25 con el hueco del pod, 2 lámparas tubulares emisivas + la pointLight del sótano, 4 rieles guía verticales en las esquinas del pod (de floorY a 0) con franjas amarillas y negras.\n- lift: la PLATAFORMA del pod (losa de 0.25 con borde de franjas de seguridad) baja de y = 0 a y = -pod.drop (la escena mueve el equipo que va encima con el mismo offset); al bajar deja ver el hueco en el piso del cuarto (con borde de franjas).\n- Poste: madera (cilindro cónico r 0.14), cruceta, 3 aisladores, transformador (cilindro), cables de acometida al muro en serviceDrop con catenaria cerrada y = a*cosh((x - x0)/a) + c (tubos de r 0.03, legibles a 60 m).\n- shell (0..1): toda la casa sobre el suelo (muros, techo, muebles) se aplasta hacia el piso (scale.y = shell) y se desvanece; ground (0..1): losa, calle, árboles, poste y sótano se hunden (y - 6*(1 - ground)) y se desvanecen. Los dos en 1 = normal; los usa la escena para que el mundo 'se convierta' en datacenter. Materiales pasan a transparent solo si opacity < 1 (needsUpdate al cambiar).\nLEGIBILIDAD: vista de la casa a 50 m (90 px/m): ventanas ≈ 90 px, poste ≈ 25 px de ancho, cables ≈ 5 px; vista del tablero a 3 m: palanca ≈ 40 px; vista del corte a 62 m (73 px/m): capas de suelo bien distintas, sótano reconocible.\nPRIORIDAD si el tiempo no alcanza: losa + corte/sótano + muros con cortes + piso con hueco + plataforma + tablero + luces/ventanas + poste/cables + faroles; muebles y árboles al final (simples está bien).\nCALIDAD: eco = texturas a 128 px, sin TV animada, árboles con menos caras; balanced/max completos. Draw calls de la casa completa <= 220 (fusiona por material lo estático).\n\nPRUEBA (reel fxtest-t7-house): <Stage3D camZ={55} fov={24}> con el grupo girado [0.3, -0.35, 0] y trasladado para centrar la casa (vista 3/4 desde +x/+z). Rangos: 0-59 casa de noche completa (roof 1, cutFront 0, lights 1); 60-119 basement = interpolate(frame,[60,100],[0,1]); 120-179 lift = interpolate(frame,[120,170],[0,1]); 180-239 apagón (lights 0, streetLights 0) con trip 1; 240-299 cutFront 1, cutSide 1, roof = interpolate(frame,[240,280],[1,0]); 300-359 shell y ground de 1 a 0; 360-419 primer plano del tablero (camZ 3.5, grupo trasladado para centrar panel.center) con trip = interpolate(frame,[380,384],[0,1]).",
+      "acceptance": [
+        "npx tsc --noEmit pasa",
+        "f30: casa de muñecas de noche sobre una losa flotante: interiores visibles por el muro frontal cortado, ventanas cálidas, poste con cables con catenaria, calle con faroles, capas de suelo en las caras de corte",
+        "f80 (basement a medias) y f110: el bloque frontal se retira y aparece el sótano en corte con capas de suelo y muros cortados",
+        "f150: la plataforma bajó a media altura con su borde de franjas; se ve el hueco en el piso del cuarto",
+        "f200: todo apagado salvo la luna/ambiente; f30 vs f200 diff > 0.5 en ventanas",
+        "f300: muros completos con ventanas y el techo subiendo/desvaneciéndose; f350: casa aplastándose y losa hundiéndose",
+        "f390: palanca del interruptor del cuarto abajo con indicador rojo (vs f378 arriba)",
+        "eco y max f30: sin errores; reporta segundos por still en max",
+        "grep: pointLights siempre montadas (sin montaje condicional por props), sin Math.random/Date"
+      ]
+    },
+    {
+      "id": "t8",
+      "tier": "standard",
+      "technique": "GPU instancing (1 000 racks con onda de aparición, LEDs, contención, luces en barrido)",
+      "file": "src/kit/fx/RackHall3D.tsx",
+      "spec": "REGLAS COMUNES (valen para todo tu archivo).\n(a) Stack: Remotion 4 + @react-three/fiber 8 + three 0.170 + TypeScript. Tu componente vive DENTRO de un <Stage3D> (src/kit/Three3D.tsx), que ya crea el <ThreeCanvas>, la cámara, las luces y el envMap PMREM (StudioEnv). No crees otro canvas ni luces globales (salvo que este spec lo pida). Unidades = METROS, y hacia arriba. Define localmente `type V3 = [number, number, number]` (sin export).\n(b) Determinismo: Remotion renderiza frames sueltos, en paralelo, en desorden y, con motion blur, en sub-frames fraccionarios. Todo valor animado sale de las props (la escena pasa `t` = segundos y progresos 0..1, que pueden ser fraccionarios) o de fórmulas cerradas f(semilla, t). Prohibido: Math.random, Date, performance.now, el delta/clock de useFrame, useState/useRef que acumule entre frames, integrar física paso a paso. Aleatoriedad: `hash` de ../anim (semilla fija) o @remotion/noise. Parpadeos discretos (LEDs) sí pueden usar Math.floor(t*k) a propósito.\n(c) CUÁNDO escribir lo que cambia por frame: en el CUERPO del render o en useLayoutEffect. NUNCA en useEffect: @remotion/three dibuja el frame (advance) en un useEffect que corre ANTES que los useEffect de tus componentes, así que lo escrito en useEffect sale un frame tarde y en su valor inicial (0) en el primer frame de cada pestaña: es la causa probable del 'uniform que llega en 0' que tuvo BokehField. Orden de preferencia para llevar valores animados a la GPU: 1) propiedades de materiales estándar (color, emissive, emissiveIntensity, opacity, visible, map.offset) y transforms de objetos; 2) atributos (BufferAttribute / InstancedBufferAttribute / instanceMatrix) con needsUpdate = true; 3) uniforms de ShaderMaterial escritos en el cuerpo del render. Todo parámetro animado de un shader propio necesita la PRUEBA DE DOS STILLS de (i).\n(d) Recursos: geometrías, materiales y texturas en useMemo con dependencias estables (nunca recrear por frame); dispose en el cleanup. Partes repetidas = UNA InstancedMesh (aletas, teclas, rejillas, LEDs, lamas) o geometrías fusionadas con mergeGeometries (three/examples/jsm/utils/BufferGeometryUtils.js) cuando comparten material. Geometrías/materiales idénticos entre instancias del componente: compártelos con una caché a nivel de módulo creada perezosamente (esa caché no necesita dispose). No montes/desmontes luces según el frame (cambiar el número de luces recompila todos los materiales): déjalas montadas y usa intensity 0. Texturas procedurales: DataTexture generada UNA vez con fórmula + hash (sin canvas 2D, sin archivos, colorSpace SRGB para mapas de color).\n(e) Calidad: `import { getQuality, qn } from \"../quality\"`. getQuality() = { level: 'eco'|'balanced'|'max', dpr (1 / 1.5 / 2), shadowMap, envMap (false en eco), particles (0.6 / 1 / 1.6), motionBlur }. qn(n) = round(n*particles), mínimo 1. La coreografía (qué se ve y cuándo) es idéntica en todos los perfiles; solo cambia el detalle. En eco aplica la versión barata que indica este spec.\n(f) Diseño original y genérico: sin logos, sin texto de marca, sin parecido a productos reales concretos (nada del verde/dorado de NVIDIA). Los rótulos los pone la escena en 2D, nunca van en el modelo.\n(g) Legibilidad: la escena usa cámara perspectiva fov 24°. A distancia d, 1 m mide 4517/d px de alto en el lienzo 1080x1920 (d=3 -> 1506 px/m; d=7 -> 645 px/m; d=40 -> 113 px/m; d=180 -> 25 px/m). Todo detalle que deba leerse mide >= 8 px a la distancia de uso de este spec; lo muy fino (aletas, rejillas, perforaciones) debe verse como textura uniforme, sin moiré, también a la distancia mayor indicada. Nada importante puede depender de verse de canto. Emisivos que deban 'brillar' con el bloom del PostFX: emissiveIntensity >= 2 (toneMapped normal).\n(h) Solo creas/editas TU archivo. No toques src/kit/index.ts, el catálogo, otros archivos del kit ni src/reels/datacenter-gpu/*. src/kit/Studio.tsx (tiene cambios de otra sesión), src/reels/inodos-vs-bytes/ y reels/inodos-vs-bytes/ son de SOLO LECTURA: no los edites, no los formatees, no los borres. Importa con rutas relativas (../anim, ../quality, ../theme, ../Three3D). Exporta EXACTAMENTE los nombres del spec (el kit hace `export *` de todos los módulos: un nombre repetido rompe la compilación); helpers internos sin export. Comentario inicial corto en español: qué hace y por qué así. Para probar usa la API ACTUAL de Stage3D (camZ, fov, floorY; cámara fija en [0,0,camZ] mirando a -z) y rota/traslada tu grupo para la vista 3/4 (p. ej. rotation [0.35, -0.6, 0]): no dependas de las props nuevas de Stage3D, otra tarea las agrega en paralelo.\n(i) Prueba visual OBLIGATORIA. Crea el reel temporal src/reels/fxtest-t8-hall/index.tsx (el slug es exactamente el nombre de la carpeta) escrito COMPLETO en una sola escritura (otros implementadores compilan el mismo bundle en paralelo):\n  import React from \"react\"; import { defineReel, Stage3D, useCurrentFrame } from \"../../kit\"; import { ... } from \"../../kit/fx/<TuArchivo>\";\n  const Test: React.FC = () => { const frame = useCurrentFrame(); const t = frame / 30; return (<> <Stage3D camZ={...} fov={24}> ... </Stage3D> {/* overlays 2D opcionales */} </>); };\n  export default defineReel({ slug: \"fxtest-t8-hall\", source: \"datacenter-gpu\", palette: \"studio\", background: \"studio\", captions: false, scenes: [{ beats: \"hook\", Scene: Test, transition: \"cut\" }] });\n`source` reutiliza la línea de tiempo de datacenter-gpu: la única escena dura todo el reel (frames 0..2031). Stills:\n  npx remotion still src/index.ts fxtest-t8-hall out/fxtest-t8/hall-f<N>.png --frame=<N> --scale=0.5 --gl=angle-egl --chrome-mode=chrome-for-testing\n(si angle-egl no crea contexto WebGL prueba --gl=vulkan con el mismo chrome-mode; último recurso --gl=swangle y dilo en tu respuesta). Sin --props = perfil balanced. eco: --props='{\"okQuality\":{\"level\":\"eco\",\"dpr\":1,\"shadowMap\":1024,\"envMap\":false,\"particles\":0.6,\"motionBlur\":0}}'   max: --props='{\"okQuality\":{\"level\":\"max\",\"dpr\":2,\"shadowMap\":4096,\"envMap\":true,\"particles\":1.6,\"motionBlur\":0}}'. Mira CADA PNG con la herramienta Read (no basta con que el comando termine). PRUEBA DE DOS STILLS: renderiza dos frames que solo difieren en el parámetro animado y mide: python3 -c \"from PIL import Image, ImageChops; import sys; a=Image.open(sys.argv[1]).convert('L'); b=Image.open(sys.argv[2]).convert('L'); box=tuple(map(int,sys.argv[3:7])) if len(sys.argv)>6 else None; a=a.crop(box) if box else a; b=b.crop(box) if box else b; d=ImageChops.difference(a,b); print(sum(d.getdata())/(a.size[0]*a.size[1]))\" A.png B.png [x0 y0 x1 y1]  (diff medio > 0.5 = cambió; < 0.2 = igual). Si el bundle falla por un fxtest-* que no es tuyo, espera 60 s y reintenta; nunca edites ni borres reels ajenos. Si `npx tsc --noEmit` falla SOLO por archivos de otras tareas en curso, filtra la salida por tu ruta y repórtalo. Al terminar BORRA src/reels/fxtest-t8-hall/ y out/fxtest-t8/ (y nada más).\n(j) Responde con: archivo, API (una línea por prop/export), qué verificaste (números de los diffs, segundos por still en max), qué quedó sin verificar.\n\nQUÉ CONSTRUIR (t8, archivo nuevo src/kit/fx/RackHall3D.tsx): un datacenter de 1 000 racks con GPU INSTANCING (un puñado de draw calls) que aparece como una onda alrededor de un rack semilla (el rack 'real' del reel, que dibuja otra pieza y que esta componente NO dibuja), con LEDs que parpadean, contención de pasillos, bandejas de cable, luces de techo que se encienden en barrido y un edificio en corte. Reutilizable para cualquier 'miles de servidores'.\n\nEXPORTS (exactos): RackHall3D, RackHall3DProps, HALL, hallRackPosition.\n\nCONSTANTES (exactas):\nexport const HALL = { rows: 20, perRow: 50, rack: [0.6, 2.0, 1.07], pitchX: 0.6, hotAisle: 1.0, coldAisle: 1.2, crossAisleAfter: 25, crossAisle: 2.0, seed: { row: 10, col: 24 } };\nDisposición: los racks van en filas a lo largo de x; las filas se agrupan en PARES espalda con espalda (pasillo caliente de 1.0 m entre las espaldas) y entre pares hay pasillo frío de 1.2 m. Paso de un par = 2*1.07 + 1.0 + 1.2 = 4.34 m. Fila 2p = fila B del par p (mira a +z, frente en +z); fila 2p+1 = fila A (mira a -z), centro a 2.07 m detrás (-z) de la B. Pares apilados hacia -z. Columna c: x = c*0.6 (+ crossAisle si c >= crossAisleAfter). El rack semilla (seed.row = 10 es una fila B, mira a +z) cae exactamente en `origin`.\nexport const hallRackPosition = (row: number, col: number, origin: V3): { pos: V3; facing: 1 | -1 } — centro de la base del rack en mundo, relativo a origin y a HALL.seed (z_B(p) = -(p - p_seed)*4.34, z_A = z_B - 2.07; x relativo a la columna semilla, con el pasillo cruzado).\n\nRackHall3DProps = { origin: V3; reveal: number /* m: radio de la onda de aparición desde origin */; revealWidth?: number /* default 6 */; lights?: number /* 0..1 luces de techo y LEDs, con barrido por filas */; t: number; aisles?: number /* 0..1 techos y puertas de contención */; building?: number /* 0..1 muros y cerchas */; campus?: number /* 0..1 exterior */; ledPalette?: string[] /* default ['#3ad1ff', '#38e38d', '#ffb02e'] */ };\nINSTANCIAS (todas con InstancedMesh, matrices escritas en el cuerpo del render o useLayoutEffect, reutilizando Matrix4 de módulo):\n- Cuerpo de rack: caja 0.6 x 2.0 x 1.07 grafito '#1a1d23' (MeshStandardMaterial, roughness 0.55, metalness 0.5) — 999 instancias (todas menos la semilla). Rotación 180° para las filas A.\n- Panel frontal de LEDs: quad en la cara frontal con MeshBasicMaterial (toneMapped false) y map = atlas de LEDs (DataTexture generada una vez: 8 servidores apilados, cada uno con una ranura de luz horizontal y 2x3 puntos) — color por instancia (instanceColor) escrito por frame: brillo = lights_fila*(0.55 + 0.45*step(0.5, hash(i*7 + Math.floor(t*3 + hash(i)*3)))) y color de ledPalette por semilla (70 % / 25 % / 5 %). Si en headless el instanceColor de un material estándar no cambia entre dos frames, cámbialo por un atributo instanciado propio en un ShaderMaterial (patrón BokehField). Emisión fuerte para que el bloom del PostFX los haga brillar desde 185 m.\n- Contención por par y por mitad (20): techo translúcido sobre el pasillo caliente a lo largo de la fila + 2 puertas en los extremos (40), aparecen con aisles y con la onda.\n- Bandejas de cable sobre cada fila a y = 2.6 (instanciadas), luces de techo: barras emisivas sobre cada pasillo frío a y = 4.5 (instanciadas), encendidas por barrido: lights_fila = clamp(lights*(rows + 4) - fila_desde_el_frente, 0, 1).\n- Unidades de enfriamiento a lo largo de los muros largos (24 cajas gris claro), solo con building > 0.\n- Piso: plano con baldosas de 0.6 m (DataTexture: juntas finas, baldosas perforadas más claras/azuladas en pasillos fríos), gris claro '#c8ccd2' con roughness 0.35 y envMap (piso brillante sin reflejo planar); crece con la onda: semiextensión = min(total, reveal + 3) alrededor de origin.\n- Muros (building): 4 cajas de 6 m de alto que suben desde el piso (scale.y = building) con margen de 4 m alrededor de la grilla; cerchas de techo instanciadas (sin cubierta: techo en corte para ver desde arriba).\n- Campus (campus, opcional; en eco nada): fila de 16 generadores (cajas + chimeneas), 12 enfriadores en una losa, cerco perimetral, todo instanciado, fuera de los muros.\nONDA DE APARICIÓN: para cada instancia d = distancia horizontal de su centro a origin; s = clamp((reveal - d)/revealWidth, 0, 1); escala y = s <= 0 ? 0 (matriz de escala 0) : 1 - (1 - s)^3 + 0.18*sin(π*s)*(1 - s) (con rebote), manteniendo la base en el piso. Mismo s para contención, bandejas y luces según su centro. reveal 0 = no se ve nada del datacenter (solo la semilla, que no es tuya).\nCANTIDAD: SIEMPRE 1 000 racks (999 + la semilla) en todos los perfiles: el número ES la historia. eco = atlas de LEDs a 64 px, contención opaca, sin campus ni unidades de enfriamiento; balanced/max completos. Draw calls totales <= 16.\nLEGIBILIDAD: vista aérea a 185 m (24 px/m): rack ≈ 15 x 26 px, pasillos ≈ 25-30 px, LEDs como puntos brillantes por el bloom; a 40 m (113 px/m): racks ≈ 68 px con su panel de LEDs legible.\n\nPRUEBA (reel fxtest-t8-hall): <Stage3D camZ={200} fov={24}> con el grupo girado [0.7, -0.6, 0] y trasladado para centrar la grilla; origin [0,0,0]; un Rack 'semilla' de prueba = caja roja 0.6 x 2 x 1.07 en origin; reveal = interpolate(frame,[30,90],[0,80]); lights = interpolate(frame,[90,110],[0,1]); aisles 1 desde f90; building = interpolate(frame,[120,150],[0,1]); campus igual que building; t = frame/30.",
+      "acceptance": [
+        "npx tsc --noEmit pasa",
+        "f30: solo la caja roja semilla; f60: un disco de racks alrededor de la semilla con borde que rebota; f100: los 999 racks en pares con pasillos calientes con techo, luces encendiéndose por filas",
+        "Prueba de dos stills f110 vs f116: los LEDs parpadean (diff > 0.5 en un recorte de filas)",
+        "f155: muros y cerchas, campus afuera; el piso claro con baldosas contrasta con los racks oscuros",
+        "hallRackPosition(10, 24, [0,0,0]).pos == [0,0,0] y facing == 1; las filas A miran a -z",
+        "Draw calls <= 16 (verificado con gl.info.render.calls en un console.log temporal, quitado después) y 1 000 racks en eco también",
+        "eco y max f110: sin errores; reporta segundos por still en max",
+        "grep: sin Math.random/Date; matrices escritas en render/useLayoutEffect, no en useEffect"
+      ]
+    },
+    {
+      "id": "t9",
+      "tier": "standard",
+      "technique": "procedural modeling (UPS, generador diésel con vibración cerrada, condensadora, ATS)",
+      "file": "src/kit/fx/Utility3D.tsx",
+      "spec": "REGLAS COMUNES (valen para todo tu archivo).\n(a) Stack: Remotion 4 + @react-three/fiber 8 + three 0.170 + TypeScript. Tu componente vive DENTRO de un <Stage3D> (src/kit/Three3D.tsx), que ya crea el <ThreeCanvas>, la cámara, las luces y el envMap PMREM (StudioEnv). No crees otro canvas ni luces globales (salvo que este spec lo pida). Unidades = METROS, y hacia arriba. Define localmente `type V3 = [number, number, number]` (sin export).\n(b) Determinismo: Remotion renderiza frames sueltos, en paralelo, en desorden y, con motion blur, en sub-frames fraccionarios. Todo valor animado sale de las props (la escena pasa `t` = segundos y progresos 0..1, que pueden ser fraccionarios) o de fórmulas cerradas f(semilla, t). Prohibido: Math.random, Date, performance.now, el delta/clock de useFrame, useState/useRef que acumule entre frames, integrar física paso a paso. Aleatoriedad: `hash` de ../anim (semilla fija) o @remotion/noise. Parpadeos discretos (LEDs) sí pueden usar Math.floor(t*k) a propósito.\n(c) CUÁNDO escribir lo que cambia por frame: en el CUERPO del render o en useLayoutEffect. NUNCA en useEffect: @remotion/three dibuja el frame (advance) en un useEffect que corre ANTES que los useEffect de tus componentes, así que lo escrito en useEffect sale un frame tarde y en su valor inicial (0) en el primer frame de cada pestaña: es la causa probable del 'uniform que llega en 0' que tuvo BokehField. Orden de preferencia para llevar valores animados a la GPU: 1) propiedades de materiales estándar (color, emissive, emissiveIntensity, opacity, visible, map.offset) y transforms de objetos; 2) atributos (BufferAttribute / InstancedBufferAttribute / instanceMatrix) con needsUpdate = true; 3) uniforms de ShaderMaterial escritos en el cuerpo del render. Todo parámetro animado de un shader propio necesita la PRUEBA DE DOS STILLS de (i).\n(d) Recursos: geometrías, materiales y texturas en useMemo con dependencias estables (nunca recrear por frame); dispose en el cleanup. Partes repetidas = UNA InstancedMesh (aletas, teclas, rejillas, LEDs, lamas) o geometrías fusionadas con mergeGeometries (three/examples/jsm/utils/BufferGeometryUtils.js) cuando comparten material. Geometrías/materiales idénticos entre instancias del componente: compártelos con una caché a nivel de módulo creada perezosamente (esa caché no necesita dispose). No montes/desmontes luces según el frame (cambiar el número de luces recompila todos los materiales): déjalas montadas y usa intensity 0. Texturas procedurales: DataTexture generada UNA vez con fórmula + hash (sin canvas 2D, sin archivos, colorSpace SRGB para mapas de color).\n(e) Calidad: `import { getQuality, qn } from \"../quality\"`. getQuality() = { level: 'eco'|'balanced'|'max', dpr (1 / 1.5 / 2), shadowMap, envMap (false en eco), particles (0.6 / 1 / 1.6), motionBlur }. qn(n) = round(n*particles), mínimo 1. La coreografía (qué se ve y cuándo) es idéntica en todos los perfiles; solo cambia el detalle. En eco aplica la versión barata que indica este spec.\n(f) Diseño original y genérico: sin logos, sin texto de marca, sin parecido a productos reales concretos (nada del verde/dorado de NVIDIA). Los rótulos los pone la escena en 2D, nunca van en el modelo.\n(g) Legibilidad: la escena usa cámara perspectiva fov 24°. A distancia d, 1 m mide 4517/d px de alto en el lienzo 1080x1920 (d=3 -> 1506 px/m; d=7 -> 645 px/m; d=40 -> 113 px/m; d=180 -> 25 px/m). Todo detalle que deba leerse mide >= 8 px a la distancia de uso de este spec; lo muy fino (aletas, rejillas, perforaciones) debe verse como textura uniforme, sin moiré, también a la distancia mayor indicada. Nada importante puede depender de verse de canto. Emisivos que deban 'brillar' con el bloom del PostFX: emissiveIntensity >= 2 (toneMapped normal).\n(h) Solo creas/editas TU archivo. No toques src/kit/index.ts, el catálogo, otros archivos del kit ni src/reels/datacenter-gpu/*. src/kit/Studio.tsx (tiene cambios de otra sesión), src/reels/inodos-vs-bytes/ y reels/inodos-vs-bytes/ son de SOLO LECTURA: no los edites, no los formatees, no los borres. Importa con rutas relativas (../anim, ../quality, ../theme, ../Three3D). Exporta EXACTAMENTE los nombres del spec (el kit hace `export *` de todos los módulos: un nombre repetido rompe la compilación); helpers internos sin export. Comentario inicial corto en español: qué hace y por qué así. Para probar usa la API ACTUAL de Stage3D (camZ, fov, floorY; cámara fija en [0,0,camZ] mirando a -z) y rota/traslada tu grupo para la vista 3/4 (p. ej. rotation [0.35, -0.6, 0]): no dependas de las props nuevas de Stage3D, otra tarea las agrega en paralelo.\n(i) Prueba visual OBLIGATORIA. Crea el reel temporal src/reels/fxtest-t9-utility/index.tsx (el slug es exactamente el nombre de la carpeta) escrito COMPLETO en una sola escritura (otros implementadores compilan el mismo bundle en paralelo):\n  import React from \"react\"; import { defineReel, Stage3D, useCurrentFrame } from \"../../kit\"; import { ... } from \"../../kit/fx/<TuArchivo>\";\n  const Test: React.FC = () => { const frame = useCurrentFrame(); const t = frame / 30; return (<> <Stage3D camZ={...} fov={24}> ... </Stage3D> {/* overlays 2D opcionales */} </>); };\n  export default defineReel({ slug: \"fxtest-t9-utility\", source: \"datacenter-gpu\", palette: \"studio\", background: \"studio\", captions: false, scenes: [{ beats: \"hook\", Scene: Test, transition: \"cut\" }] });\n`source` reutiliza la línea de tiempo de datacenter-gpu: la única escena dura todo el reel (frames 0..2031). Stills:\n  npx remotion still src/index.ts fxtest-t9-utility out/fxtest-t9/utility-f<N>.png --frame=<N> --scale=0.5 --gl=angle-egl --chrome-mode=chrome-for-testing\n(si angle-egl no crea contexto WebGL prueba --gl=vulkan con el mismo chrome-mode; último recurso --gl=swangle y dilo en tu respuesta). Sin --props = perfil balanced. eco: --props='{\"okQuality\":{\"level\":\"eco\",\"dpr\":1,\"shadowMap\":1024,\"envMap\":false,\"particles\":0.6,\"motionBlur\":0}}'   max: --props='{\"okQuality\":{\"level\":\"max\",\"dpr\":2,\"shadowMap\":4096,\"envMap\":true,\"particles\":1.6,\"motionBlur\":0}}'. Mira CADA PNG con la herramienta Read (no basta con que el comando termine). PRUEBA DE DOS STILLS: renderiza dos frames que solo difieren en el parámetro animado y mide: python3 -c \"from PIL import Image, ImageChops; import sys; a=Image.open(sys.argv[1]).convert('L'); b=Image.open(sys.argv[2]).convert('L'); box=tuple(map(int,sys.argv[3:7])) if len(sys.argv)>6 else None; a=a.crop(box) if box else a; b=b.crop(box) if box else b; d=ImageChops.difference(a,b); print(sum(d.getdata())/(a.size[0]*a.size[1]))\" A.png B.png [x0 y0 x1 y1]  (diff medio > 0.5 = cambió; < 0.2 = igual). Si el bundle falla por un fxtest-* que no es tuyo, espera 60 s y reintenta; nunca edites ni borres reels ajenos. Si `npx tsc --noEmit` falla SOLO por archivos de otras tareas en curso, filtra la salida por tu ruta y repórtalo. Al terminar BORRA src/reels/fxtest-t9-utility/ y out/fxtest-t9/ (y nada más).\n(j) Responde con: archivo, API (una línea por prop/export), qué verificaste (números de los diffs, segundos por still en max), qué quedó sin verificar.\n\nQUÉ CONSTRUIR (t9, archivo nuevo src/kit/fx/Utility3D.tsx): equipos de respaldo y rechazo de calor del mundo del reel: gabinete de baterías UPS, generador diésel con arranque y vibración, condensadora exterior y una caja de transferencia automática (ATS). Orígenes = punto del piso bajo el centro; frente hacia +z.\n\nEXPORTS (exactos): UpsCabinet3D, UpsCabinet3DProps, DieselGenerator3D, DieselGenerator3DProps, Condenser3D, Condenser3DProps, TransferSwitch3D, TransferSwitch3DProps, UTILITY.\n\nCONSTANTES (exactas, locales):\nexport const UTILITY = {\n  UPS: { size: [0.6, 1.9, 0.85], barTop: [0, 1.55, 0.43] },\n  GENERATOR: { size: [2.6, 1.4, 1.1], exhaust: [-0.9, 2.45, 0], radiatorFan: [1.3, 0.75, 0], cableOut: [0, 0.15, 0.55] },\n  CONDENSER: { size: [0.9, 0.8, 0.9], fanTop: [0, 0.8, 0] },\n  ATS: { size: [0.45, 0.6, 0.2] },\n};\n\n1) UpsCabinet3DProps = { position?: V3; rotationY?: number; charge?: number /* 0..1 */; active?: number /* 0..1 */; mode?: 'online' | 'battery'; cutaway?: number /* 0..1 */; t?: number }.\nGabinete 0.6 x 1.9 x 0.85 grafito '#22252b' con puerta y ventilaciones; al frente: pantalla (emissive * active) y BARRA DE CARGA vertical de 10 segmentos (InstancedMesh de cajas de 0.04 x 0.05 x 0.01, legibles a 18 m ≈ 12 px) encendidos hasta charge, color por nivel (> 0.5 verde '#38e38d', 0.2-0.5 ámbar '#ffb02e', < 0.2 rojo '#ff4d4d'), emissiveIntensity >= 2.5; LED de modo (verde online, ámbar parpadeando con Math.floor(t*3) en battery). cutaway: el panel lateral +x se desliza y deja ver 4 estantes x 4 bloques de batería con bornes.\n2) DieselGenerator3DProps = { position?: V3; rotationY?: number; run?: number /* 0..1 */; start?: number /* s del arranque */; t?: number; shake?: number /* m, default 0.025 */; color?: string /* default '#c9cfc6' */ }.\nEncapsulado 2.6 (x) x 1.4 x 1.1 sobre un patín/tanque de combustible más oscuro de 0.25 de alto (incluido en la altura), lamas laterales instanciadas (legibles a 12 m), rejilla del radiador en +x con el ventilador detrás girando run*t*2π*8, chimenea de escape (cilindro r 0.06) desde el techo hasta UTILITY.GENERATOR.exhaust con tapa de lluvia que se abre 60° con run, puerta del panel de control con pantalla y LED verde (run > 0.5). Vibración cerrada: offset = run*shake*(sin(t*2π*13), 0.4*sin(t*2π*17 + 1), sin(t*2π*11 + 2)) + sacudida de arranque si t en [start, start + 0.35]: 2*shake*(1 - (t - start)/0.35)*sin(t*2π*9). Color genérico (nada de amarillo de marca).\n3) Condenser3DProps = { position?: V3; rotationY?: number; fan?: number /* rad */; heat?: number /* 0..1 */ }.\nUnidad exterior de descarga vertical 0.9 x 0.8 x 0.9: serpentín en los 4 lados (textura de rayas finas, sin moiré a 12 m), rejilla superior (anillos concéntricos + rayos, tubos de r >= 0.008), aspas que giran con fan, patas; heat: tinte emissive '#ff6a2a' * 0.6*heat en el serpentín (se lee 'saca calor').\n4) TransferSwitch3DProps = { position?: V3; rotationY?: number; source?: 'grid' | 'generator' | 'none'; t?: number }. Caja de pared 0.45 x 0.6 x 0.2 gris con 2 LEDs (red = azul '#3ad1ff', generador = amarillo '#ffd23f') y una palanca que cambia de lado según source.\n\nCALIDAD: eco = lamas como textura, sin cutaway detallado (bloques simples); balanced/max completos.\n\nPRUEBA (reel fxtest-t9-utility) con el grupo girado [0.3, -0.6, 0]: 0-89 dos UpsCabinet3D (camZ 5; charge = interpolate(frame,[0,80],[1,0.1]), mode battery, cutaway = interpolate(frame,[40,70],[0,1])); 90-209 DieselGenerator3D (camZ 9; run = interpolate(frame,[120,130],[0,1]), start 4.0 s, t) con un marcador fijo detrás para juzgar la vibración; 210-269 Condenser3D (camZ 4; fan = t*2π*4, heat 1) y TransferSwitch3D con source 'grid' hasta f240 y 'generator' después.",
+      "acceptance": [
+        "npx tsc --noEmit pasa",
+        "f20 vs f75: la barra de carga bajó de verde a rojo y en f75 se ven las baterías por el corte",
+        "f125: generador arrancando, tapa de escape abierta; prueba de dos stills f150 vs f151: la vibración mueve el encapsulado respecto del marcador (diff > 0.5 en su recorte) y f100 (run 0) vs f101 no cambia",
+        "f230: condensadora reconocible con aspas visibles y serpentín cálido; f230 vs f233 las aspas giraron",
+        "f235 vs f245: la palanca y los LEDs del ATS cambiaron de red a generador",
+        "eco y max f150: sin errores; reporta segundos por still en max",
+        "grep: sin Math.random/Date"
+      ]
+    }
+  ],
+  "world": {
+    "units": "metros, y arriba, origen = centro del piso del cuarto gamer; la cámara mira siempre desde el cuadrante +x/+z (paredes cortadas: +z y +x)",
+    "palette": {
+      "COLD": "#3ad1ff",
+      "HOT": "#ff5a2a",
+      "POWER": "#ffd23f",
+      "BATTERY": "#38e38d",
+      "NVLINK": "#7cf3ff",
+      "NOISE": "#a98bff",
+      "INTERNET": "#8a90ab",
+      "BG": "#07080c"
+    },
+    "DESK_POS": [
+      -1.6,
+      0,
+      -2.15
+    ],
+    "PC_POS": [
+      -0.92,
+      0.75,
+      -2.2
+    ],
+    "DESK_DROP": "i => [-2.37 + 0.16*(i % 4), 0.75, i < 4 ? -2.37 : -2.06]  (dentro de FACILITY.DESK.dropZone)",
+    "RACK_POS": [
+      0.35,
+      0,
+      -0.965
+    ],
+    "SERVER_STAGE": [
+      0.35,
+      0,
+      0.45
+    ],
+    "SERVER_IN_RACK": "RACK_POS + [0, rackUnitY(17), HW.RACK.serverFrontZ - HW.SERVER.size[2]/2]  (U17-U24)",
+    "CONTAIN": {
+      "pos": [
+        0.35,
+        0,
+        -2.05
+      ],
+      "size": [
+        0.7,
+        2.25,
+        1.1
+      ]
+    },
+    "CRAC_POS": [
+      1.8,
+      0,
+      -2.05
+    ],
+    "DUCT_ROOM": [
+      [
+        0.35,
+        2.25,
+        -2.05
+      ],
+      [
+        0.35,
+        2.4,
+        -2.05
+      ],
+      [
+        1.8,
+        2.4,
+        -2.05
+      ],
+      [
+        1.8,
+        1.95,
+        -2.05
+      ]
+    ],
+    "DRYERS": "i => [-0.55 + 0.26*i, 0.9 + 0.03*sin(g*2 + i), 0.7], rotation [-PI/2, 0, 0] (boquilla hacia arriba, fila flotante tipo infografía)",
+    "POD": "rack + servidor + contención + CRAC + DUCT_ROOM + sus partículas se mueven juntos con [0, -HOUSE.pod.drop*lift(g), 0]",
+    "RACK_B": [
+      0.35,
+      -3.0,
+      -0.965
+    ],
+    "UPS_POS": [
+      [
+        -2.0,
+        -3.0,
+        -2.05
+      ],
+      [
+        -1.35,
+        -3.0,
+        -2.05
+      ]
+    ],
+    "ATS_POS": [
+      -2.5,
+      -1.6,
+      0.3
+    ],
+    "CONDENSER_POS": [
+      -4.2,
+      0,
+      1.5
+    ],
+    "GENERATOR_POS": [
+      -6.6,
+      0,
+      1.2
+    ],
+    "ROOM_CABLE": [
+      [
+        3.5,
+        1.2,
+        -2.5
+      ],
+      [
+        3.5,
+        0.3,
+        -2.5
+      ],
+      [
+        0.0,
+        0.3,
+        -2.5
+      ],
+      [
+        0.1,
+        0.3,
+        -1.6
+      ]
+    ],
+    "STREET_LINE": [
+      [
+        -9.2,
+        0.3,
+        1.6
+      ],
+      [
+        -9.2,
+        -0.2,
+        2.5
+      ],
+      [
+        -9.2,
+        -1.0,
+        2.5
+      ],
+      [
+        -2.7,
+        -1.0,
+        2.5
+      ],
+      [
+        -2.4,
+        -1.0,
+        2.0
+      ],
+      [
+        -2.45,
+        -1.6,
+        0.3
+      ]
+    ],
+    "GEN_LINE": [
+      [
+        -6.6,
+        0.15,
+        1.8
+      ],
+      [
+        -6.6,
+        -0.2,
+        2.5
+      ],
+      [
+        -6.6,
+        -1.25,
+        2.5
+      ],
+      [
+        -2.7,
+        -1.25,
+        2.5
+      ],
+      [
+        -2.4,
+        -1.25,
+        2.0
+      ],
+      [
+        -2.45,
+        -1.7,
+        0.3
+      ]
+    ],
+    "ATS_TO_UPS": [
+      [
+        -2.45,
+        -1.6,
+        0.3
+      ],
+      [
+        -2.45,
+        -2.9,
+        0.3
+      ],
+      [
+        -1.7,
+        -2.9,
+        -1.55
+      ]
+    ],
+    "UPS_TO_RACK": [
+      [
+        -1.35,
+        -2.9,
+        -1.55
+      ],
+      [
+        0.1,
+        -2.9,
+        -1.55
+      ],
+      [
+        0.1,
+        -2.7,
+        -1.5
+      ]
+    ],
+    "EXHAUST_DUCT": [
+      [
+        2.25,
+        -1.6,
+        -2.05
+      ],
+      [
+        2.4,
+        -0.55,
+        -2.05
+      ],
+      [
+        2.4,
+        -0.55,
+        2.0
+      ],
+      [
+        -2.4,
+        -0.55,
+        2.0
+      ],
+      [
+        -3.6,
+        -0.55,
+        2.5
+      ],
+      [
+        -3.6,
+        0.35,
+        2.5
+      ],
+      [
+        -3.75,
+        0.45,
+        1.9
+      ]
+    ],
+    "AIR_HEIGHTS": [
+      0.45,
+      0.8,
+      1.15,
+      1.5,
+      1.85
+    ],
+    "AIR_PATHS": "por cada altura h: COLD (pasillos: desde [1.4,0.25,1.4]; crac en adelante: desde la inyección del CRAC [1.8,0.25,-1.55]) -> [1.2,0.18,-0.2] -> [0.35,0.2,0.25] -> [0.35,h,0.05] -> [0.35,h,-0.43]; THROUGH [0.35,h,-0.43] -> [0.35,h,-1.5] (rampa COLD->HOT); HOT [0.35,h,-1.5] -> [0.35,h+0.15,-1.9] -> [0.35,2.15,-2.05] (vent) y, desde crac, -> DUCT_ROOM -> [1.8,1.55,-2.05] -> [1.8,0.6,-2.05] (serpentín, rampa HOT->COLD) -> inyección. Tres caminos abiertos por altura con la misma velocidad para que se encadenen.",
+    "TRAY_WORLD": "server (pulled out in basement) = SERVER_IN_RACK + [0,-3,0] + [0,0,0.55*pull]; tray = server + HW.SERVER.trayLocal; módulo i = server + serverSlotLocal(i)",
+    "INTERNET_LINE": "desde tray + [-0.21, 0.03, 0.1] hasta tray + [-0.66, 0.06, 0.1] (sale a la izquierda de la pantalla) + un router genérico (caja 0.12 x 0.03 x 0.08 con 2 antenas) al final",
+    "HALL_ORIGIN": "RACK_B (nuestro rack es la semilla del datacenter: fila 10, columna 24)"
+  },
+  "integration": "INTEGRACIÓN — datacenter-gpu (todo en src/reels/datacenter-gpu/; el agente principal exporta los 9 módulos nuevos en src/kit/index.ts: PostFX, GpuParticles, Hardware3D, GpuFabric3D, Facility3D, House3D, RackHall3D, Utility3D; Three3D ya está exportado).\n\n0) CONCEPTO: UN solo mundo 3D en metros que crece: escritorio -> cuarto -> casa de muñecas en corte -> sótano -> (dentro del rack: MIG y NVLink) -> datacenter de 1 000 racks que brota alrededor de NUESTRO rack -> inmersión de vuelta a la PC. El mundo es función del TIEMPO GLOBAL g (segundos desde el inicio del reel): cada escena calcula g = useScene().globalFrame / fps y renderiza el MISMO <World g={g} cam={...} /> (World = Stage3D view+lighting 'world' + todos los objetos con props calculadas desde g + PostFX). Así los cortes entre escenas son invisibles: mismo estado y misma cámara a ambos lados. Las escenas solo aportan sus overlays 2D, Sfx y flags. Tiempos de palabras en global: helper gw(beatId, palabra, n = 0) sobre useTimeline().beats (segundos globales de word.s, con la misma normalización que useScene). Estado del mundo y cámara = funciones PURAS de g (y de k en hook/loop): nada de estado entre frames. Las partículas, LEDs, ventiladores y ondas usan t = g (global), no el frame local, para no saltar en los cortes.\n\n1) index.tsx: palette 'studio', background 'studio', captions { style: 'studio' } (subtítulos en y≈330), music 'music/bed.wav' musicVolume 0.08, 14 escenas (una por beat) TODAS con transition: 'cut' (el default para i>0 es 'zoom', que haría swoosh+blur y rompería la continuidad del plano). motionBlur: true SOLO en escala y loop. No uses el <Camera> 2D del kit en este reel: todo el encuadre lo hace la cámara 3D (parallax y alejamientos reales).\n\n2) STAGE3D/POSTFX por tramo: Stage3D lighting 'world', background '#07080c'. Noche (hook..ups): keyColor '#b8c6ff' (luna), keyDir [-0.45, 1, 0.55], light 0.55, envIntensity 0.45; las luces cálidas las ponen HouseCutaway3D (lights), PcTower3D (lightSpill) y el monitor. slo: light 0.35. mig/nvlink: light 0.6 (lo que brilla es lo emisivo). escala/loop-hall: keyColor '#ffffff', light 1.1, fog { color '#0b0e14', density 0.0025 } desde g 63.5. PostFX en TODAS las escenas: t = g; bloom por defecto; tiltShift { focusY 1000, band 300, blur 5 } en interiores, { band 220, blur 8 } en planos de casa/corte/datacenter (maqueta), { band 160, blur 10 } en DIE (macro); vignette 0.35 (slo 0.55). La misma config de PostFX, luces y cámara en hook frame 0 y en el último frame del loop.\n\n3) CONSTANTES (ver 'world' en este JSON): copiarlas a scenes.tsx; HOUSE (t7), HW (t4), FACILITY (t6), UTILITY (t9), HALL (t8), MIG_COLORS (t5) vienen del kit.\n\nCÁMARA (Cam3D de t1; fov 24; screenY 1000 por defecto). Encuadres base (target, dist, yaw, pitch):\n HOOK_CAM(k) = { target [-0.95, 0.98, -2.2], dist 2.9 - 0.3*ease(k,[0,100]), yaw 38 + 1.5*k/30, pitch 20 }  (k = frame local del hook; en loop k = frame - (dur - 1) <= 0, así ease da 0 y el último frame del loop = frame 0 del hook)\n DESK  { [-1.55, 0.85, -2.2], 3.4, 30, 30 }      ROOM  { [-0.4, 0.9, -1.4], 6.4, 34, 22 }      RACKV { [0.35, 1.1, -1.1], 6.6, 36, 18 }\n SIDE  { [0.4, 1.1, -1.3], 7.0, 68, 16 } (frente del rack a la izquierda, espalda a la derecha)   CRACV { [1.8, 1.0, -2.05], 3.6, 58, 12 }   LOOPV { [0.9, 1.15, -1.4], 8.6, 48, 22 }\n HOUSEV { [2.2, 1.4, 0.0], 50, 20, 18 }   PANELV { [3.5, 1.45, -2.56], 3.0, 12, 6 }   SECTION { [-3.3, -0.6, 0.6], 62, 12, 9 }   BASE { [-0.8, -2.0, -1.0], 18, 16, 8 }   GEN { [-6.6, 0.9, 1.2], 12, 18, 12 }\n SERVER_OUT { tray center, 1.5, 28, 50 }   DIE { die top del módulo 1, 0.27, 18, 60 }   TRAYV { tray center, 2.6, 10, 58 }   HALLV { RACK_B + [1.3, 0, -10.6], 185, 34, 40 }\nRestricciones: en planos interiores yaw entre 12° y 75°, pitch >= 6° y roof = 0 (las paredes cortadas son las de +x/+z). Cada tramo de CAM_KEYS LLEGA en la palabra ancla (camAt: la key es el destino en su t; dur = duración del movimiento). Zooms grandes ya son logarítmicos y con peso de zoom en el target (t1). Movimiento desde el frame 0 y nunca congelado: cada escena suma orbit { yawPerSec: 1.5-3, t0: inicio de la escena } salvo hook/loop (HOOK_CAM ya orbita).\n\n4) OVERLAYS 2D: todos son hermanos del Stage3D (fuera de cualquier transform), anclados con projectToScreen(p, cam) del mismo Cam3D del frame y SIEMPRE con clamp a x 90-910, y 560-1480. Nada importante debajo de 1540 ni a la derecha de 930; la banda 220-540 es de los subtítulos. Números grandes y fórmulas: banda y 1250-1460 (el protagonista 3D está centrado en y≈1000). Counter con locale 'fr-FR' para que salga '30 000', '240 000', '99,9' (como en el guion). Líneas guía SVG punteadas desde la etiqueta al punto proyectado.\n\n5) ESCENA POR ESCENA (g = segundos globales; frames = g*30):\nHOOK [0 - 3.54 s] (anclas: GPU 1.10, Perfecto 1.86, gamer 3.04). Mundo HOOK_STATE(k): HouseCutaway3D (cutFront 0, cutRoomWall 0, cutSide 1, roof 0, lights 1 con lampLevels {room 0.5, living 0.25, basement 0}, basement 0, lift 0); Desk3D en DESK_POS (monitorOn 1, rgb = 0.12*k/30 + 0.25*ease(k,[kGamer,kGamer+12]), power 1); PcTower3D en PC_POS (fanAngle = 2π*1.2*k/30, rgb igual, glow = 0.7 + 0.8*ease(k,[kGPU-4,kGPU+8]), lightSpill). SIN rack, sin módulos. Cámara HOOK_CAM(k): orbita y se acerca desde el frame 0 (movimiento inmediato). Overlays: en GPU MonoLabel 'GPU' anclado a PC_POS + HW.PC.gpuBar con guía (etiqueta a +170 px en x); en Perfecto un Verdict 'yes' chico (size 120) sobre la PC; en gamer el RGB acelera (fórmula de arriba) + Sfx 'pop'. Frame 0 sin overlays (debe ser idéntico al último del loop).\nRENTAR [3.54 - 8.67] (rentarla 4.10, horas 4.84, ocho 5.76, H100 6.19, 30 7.24, cada 8.06). Cámara: primera key = HOOK_CAM(k en 3.54) en t 3.54, DESK en 'horas' (dur 1.0), DESK con dist 3.1 en 'H100' (dur 0.6). En rentarla: Tag/Callout 2D '$ / hora' con reloj junto a la PC (proyección de la tapa de la PC + (-190, -60)). En ocho: 8 GpuModule3D caen desde y 2.2 sobre DESK_DROP[i], inicio_i = gOcho + 0.1*i, caída 0.32 s (y cerrada con gravedad ajustada para llegar en 0.32 s, tumble que se endereza) + 2 rebotes amortiguados cerrados (0.04*e^(-8τ)*|sin 14τ|); por aterrizaje SparkBurst3D de polvo (colors ['#9aa3ad','#6b7280'], gravity 2, speed 0.6, life 0.4, count 20, trail 0) + Sfx 'tap' + shake 0.15 de cámara por 0.1 s. En H100 MonoLabel 'H100 × 8' sobre las dos filas. En 30 Counter prefix '$' 0 -> 30 000 (y 1320, size 110, label 'cada una'); en cada un segundo Counter 30 000 -> 240 000 suffix '+' (len 10, label 'total') que reemplaza al primero, y todos los módulos encienden su tira de acento (glow 0 -> 1.5).\nRACK [8.67 - 12.46] (caben 8.83, torre 9.41, van 9.97, servidor 10.35, 8U 10.93, atornillado 11.35, rack 12.25). Cámara: DESK en 8.67, {target PC, dist 2.2, yaw 40, pitch 20} en torre (dur 0.5), ROOM en servidor (dur 0.8), {target [0.35,0.3,0.4], dist 3.6, yaw 34, pitch 26} en 8U (dur 0.5), {[0.35,1.0,-0.9], 5.2, 34, 18} en rack (dur 0.9). En caben el módulo 0 vuela hacia el vidrio de la PC y en torre rebota hacia atrás (cerrado) + Verdict 'no' sobre la PC. En van aparece Server8U3D en SERVER_STAGE (pop 0.3 s, lid 0). En servidor el Rack42U3D sube desde el piso en RACK_POS (scale.y 0 -> 1 en 0.35 s, door 1) y los 8 módulos vuelan en arco (ápice +0.5 m) de DESK_DROP a SERVER_STAGE + serverSlotLocal(i), inicio gVan + 0.14 + 0.06*i, vuelo 0.35 s; al llegar se ocultan y Server8U3D.modules = cantidad llegada. En 8U lid 0 -> 1 (0.25 s) + Sfx 'click' + llave de cota SVG en el canto frontal derecho del chasis (proyección de base y tapa) con MonoLabel '8U · 35,6 cm'. En atornillado el servidor sube a la altura de SERVER_IN_RACK y entra en -z por los rieles (0.3 s + 0.4 s), Sfx 'click' x2, door 1 -> 0. En rack leds 0 -> 1 (servidor y rack) + Sfx 'ding' + MonoLabel 'rack · 42U'.\nCALOR [12.46 - 18.58] (consume 13.16, 10 14.08, vatio 15.78, calor 16.58, siete 17.26, secadoras 17.60). Cámara: RACKV en consume (dur 0.6), RACKV con dist 7.5/pitch 22 en calor (dur 1.2), {[0.3,0.9,-0.3], 7.8, 30, 20} en secadoras (dur 0.6). En consume Cable3D ROOM_CABLE grow 0 -> 1 + FlowParticles3D POWER por ROOM_CABLE (count 120, size 0.03, speed 1.6). En 10 Counter '10' suffix ' kW' (y 1330, size 120, label 'de consumo'). Desde 'Y cada' (15.10) haze { at [0.35, 2.05, -1.2], radius 0.45, height 1.4, strength 0 -> 1 } y columna de calor FlowParticles3D (caminos verticales desde la espalda del rack, colors HOT, density 0 -> 1). En vatio -> calor: thermal.amount 0 -> 1 (direction 'down') + Sfx 'glitch' + HUD térmico 2D (corchetes en las esquinas de la zona protagonista, '● TÉRMICA' mono en (120, 590), ThermalScale x 110, y 760, height 520, value = ambient). useThermalMaterial: sources = rack { at [0.35,1.0,-0.97], radius 0.85, power 1.0, plume 0.9 }, PC { PC_POS+[0,0.25,0], 0.25, 0.35, 0.6 }, monitor { [-1.45,1.0,-2.4], 0.3, 0.2, 0.3 } + las 7 secadoras; ambient = lin(g,[calor, 18.4],[0.12, 0.5]) (el cuarto se calienta). En siete aparecen los 7 HairDryer3D en DRYERS[i] (pop escalonado 0.05 s, on 1, Sfx 'pop' suave) con chorros FlowParticles3D (caminos verticales de 0.8 m desde cada boquilla, colors HOT, speed 2.5) y su fuente térmica { boquilla + [0,0.15,0], 0.25, 0.75, 1 }. En secadoras fórmula '7 × 1,5 kW ≈ 10 kW' (y 1420, mono 50).\nPASILLOS [18.58 - 23.77] (ordenas 19.06, aire 19.56, frío 20.20, caliente 21.24, encerrado 22.32, pasillo 23.22). Continúa en vista térmica desde el corte. En ordenas thermal.amount 1 -> 0 con direction 'up' (0.45 s) + Sfx 'glitch'; las secadoras se encogen y desaparecen. Cámara SIDE en frío (dur 1.0), SIDE dist 6.4 en encerrado (dur 0.6), SIDE yaw 62 dist 6.8 en pasillo (dur 0.5). En aire: DOS FlowParticles3D (grupo frío = caminos COLD+THROUGH, grupo caliente = HOT hasta el vent; count 1200 cada uno, size 0.035, trail 0.5, speed 0.9) con chaos { center [0.35,1.2,-1.0], size [3.0,2.2,3.4] } y density 0 -> 1: amount frío 1 -> 0 entre frío y frío+0.7 s, amount caliente 1 -> 0 entre caliente y caliente+0.7 s (primero se ordena el frío, después el caliente). MonoLabel 'FRÍO' (COLD) anclado al frente del rack en frío; 'CALIENTE' (HOT) a la espalda en caliente. En encerrado Containment3D en CONTAIN (build 0 -> 1 en 0.7 s, Sfx 'click' x3); en pasillo glow 0 -> 1 + MonoLabel 'pasillo caliente'; haze sobre el collar del techo (strength 0.6).\nCRAC [23.77 - 29.83] (aire 23.95, precisión 24.48, saca 25.00, tres 25.89, 35 27.84, BTU 28.91). Cámara CRACV en precisión (dur 0.7), LOOPV en 'casi' 25.70 (dur 0.8), luego orbit 2°/s. En aire Crac3D sube desde abajo del piso en CRAC_POS (0.4 s; el piso lo oculta) + Sfx 'whoosh'. En precisión cutaway 0 -> 1, display 1, MonoLabel 'aire de precisión'. En saca Duct3D DUCT_ROOM grow 0 -> 1 (0.4 s) y el aire pasa a lazo completo: los caminos COLD empiezan en la inyección del CRAC y se agrega el tramo HOT -> ducto -> serpentín con progress 0 -> 1 (0.8 s), coil 0 -> 1, fan = 2π*3*g. En tres Counter '≈ 3' suffix ' toneladas' (y 1310, size 110, label 'de refrigeración'). En 35 fórmula '10,2 kW × 3 412' (y 1400, mono 46) y en BTU se completa '= 34 800 BTU/h' (y 1455).\nLUZ [29.83 - 35.21] (circuito 30.69, dos 31.87, kilovatios 32.48, luz 33.49, ruido 34.11). Cámara HOUSEV en circuito (dur 0.9: zoom log 8.6 -> 50 m), PANELV en kilovatios (dur 0.7), HOUSEV en luz+0.12 s (dur 0.4: tras ver la chispa se aleja para ver el apagón), shake 0.7 de ruido a ruido+0.8 s (decae). Mundo: roof 0 -> 1 y cutRoomWall 0 -> 1 mientras sale la cámara (de interior a casa); PulseRings3D en el rack (shell, NOISE, period 0.45, maxRadius 3.5, active 0.35) desde 30.6 (el servidor ya hace ruido). En circuito ROOM_CABLE heat 0 -> 0.6 y POWER al doble de velocidad. En dos barra comparativa 2D (y 1300-1420): 'circuito de casa ≈ 2 kW' (barra de 160 px) vs 'servidor 10 kW' (crece hasta 800 px, pasa el tope del circuito y se pone roja con '×5'). En kilovatios panelGlow 0 -> 1, cable heat -> 1, SparkBurst3D con repeat { every 0.18, times 5 } (count 25) en HOUSE.panel.breaker. En luz: SparkBurst3D grande (count 160, speed 3.5, floorY 0) + PostFX exposure 2.2 -> 1 en 6 frames + Sfx 'zap' y 'boom'; trip 0 -> 1 (2 frames); luego lampLevels living, room y ventanas a 0 escalonados (luz+0.06 / +0.13 s), POWER density 0, LEDs del rack/servidor, PC y monitor a 0 en 0.3 s, Stage3D light 0.55 -> 0.25, ondas active -> 0. En 34.0 vuelve la luz con parpadeo cerrado (0.15 s) y trip -> 0 (se rearma). En ruido PulseRings3D active 1 (period 0.25, maxRadius 6, color '#ff4f8b') + shake + Wave/Spectrum 2D rojo (y 1380, ancho 700, label 'ruido') + Sfx 'glitch'.\nSOTANO [35.21 - 39.96] (bajas 35.39, sótano 35.97, línea 37.23, eléctrica 37.55, calor 38.41, ducto 39.57). Cámara SECTION en sótano (dur 0.8), {[-4.5,-0.8,1.8], 30, 12, 8} en línea (dur 0.8), {[-2.0,-0.6,1.0], 34, 14, 10} en 'por' 39.17 (dur 0.6). En bajas basement 0 -> 1 (0.4 s, Sfx 'whoosh'); lift 0 -> 1 de bajas+0.16 a sótano+0.35 (ease con asentamiento final) moviendo el POD; ROOM_CABLE grow 1 -> 0; lámpara del sótano a 1; las ondas pasan al sótano apagadas (maxRadius 2, active 0.25: el ruido queda bajo tierra). En línea Cable3D STREET_LINE grow 0 -> 1 + MonoLabel 'línea propia'; en eléctrica POWER por STREET_LINE (size 0.1, minPx 5, speed 2.5). Condenser3D aparece en CONDENSER_POS a calor-0.1 s (pop) con fan girando y heat 1; en 'el' Duct3D EXHAUST_DUCT grow 0 -> 1; en calor FlowParticles3D HOT por EXHAUST_DUCT (size 0.1, speed 2); en ducto haze { at [-4.2, 0.85, 1.5], radius 0.5, height 1.6, strength 1.2 } + MonoLabel 'ducto de calor'.\nUPS [39.96 - 45.91] (apagón 40.14, segundo 40.74, tumba 41.04, clientes 41.72, pones 42.62, UPS 43.31, planta 44.30, diésel 44.70, arranca 45.20, sola 45.52). Cámara SECTION en apagón (dur 0.5), BASE en pones (dur 0.6), GEN en diésel (dur 0.6), GEN con dist 10 y shake 0.6 en arranca (dur 0.3), SECTION en 45.75 (dur 0.5). En apagón: POWER de STREET_LINE parpadea (density = paridad de floor(g*12) durante 0.4 s) y se corta; streetLights y lights a 0 + Sfx 'glitch'. En segundo MonoLabel '1 s'. En tumba leds del rack 0, ventiladores quietos. Clientes: 3 avatares 2D (círculo + silueta SVG) en (300, 640), (540, 610), (780, 640) con líneas al tope del rack proyectado; en clientes se ponen rojos con Verdict 'no' x3 (size 90). A 42.1 vuelve la red (todo encendido). En pones 2 UpsCabinet3D entran desde -x a UPS_POS (0.4 s) + TransferSwitch3D en ATS_POS. En UPS: la red se corta otra vez (STREET_LINE density 0) pero el rack SIGUE encendido: mode 'battery', partículas BATTERY por ATS_TO_UPS/UPS_TO_RACK al instante, Battery 2D del kit en (780, 1320) con level 1 -> 0.6 (lin hasta arranca), los avatares vuelven a verde. En planta DieselGenerator3D cae sobre GENERATOR_POS desde +3 m (0.3 s, rebote) y Cable3D GEN_LINE crece. En arranca run 0 -> 1, start = gArranca, SmokePuffs3D en GENERATOR_POS + UTILITY.GENERATOR.exhaust (start gArranca, end 46.6, burst { at: gArranca, count 6, darkness 1 }), POWER por GEN_LINE, ATS source 'generator', la batería deja de bajar y sube + Sfx 'boom' (0.35) y 'whoosh'. En sola ProgressRing del kit 'arranque ≈ 10 s' en (360, 1320).\nSLO [45.91 - 50.86] (99,9 46.73, % 48.01, menos 49.29, nueve 49.61). Beat de números: sin técnica nueva, el mundo sigue vivo atenuado. Mundo: vuelve la red (streetLights 1, lights 1), generador run 1 -> 0.3 -> 0 en 47.5 (últimos puffs), UPS online cargando; cámara SECTION dist 60 con orbit 3°/s; Stage3D light 0.35, vignette 0.55, tiltShift blur 9. Overlays: en 99,9 Counter 0 -> 99,9 (decimals 1, suffix ' %', size 190, y 720, label 'disponibilidad', locale fr-FR); en % pulso del contador + PostFX exposure 1.1 un instante; en menos fórmula '8 760 h × 0,1 % = 8,76 h' (y 1290, mono 50); en nueve tira del año (y 1360-1430): 52 columnas x 7 filas de días, un día rojo 36 % lleno con una lupa SVG que lo amplía x6 y la nota '8,76 h ≈ 0,4 días'.\nMIG [50.86 - 56.79] (clientes 51.18, vez 51.94, MIG 52.16, parte 52.86, H100 53.42, siete 54.32, GPUs 54.64, aisladas 55.10, Kubernetes 55.84, cobra 56.30). Cámara: {RACK_B + [0,1.0,0], 5, 28, 18} en clientes (dur 1.0: zoom log 60 -> 5 m), SERVER_OUT en vez (dur 0.6), DIE en parte (dur 0.6), DIE con dist 0.42 en siete (dur 0.5). Mundo: door del rack 0 -> 1 (51.2-51.45), el servidor sale 0.55 m en +z (51.4-51.85), lid 1 -> 0 (51.7-52.0). En MIG heatsinkLift 0 -> 1 de los 8 módulos en ola (gMIG + 0.03*i, el 1 primero). En parte GpuModule3D(1) showDie false y MigSplit3D en la misma pose (split 0 -> 1 en 0.45 s, Sfx 'pop'); en cada 53.16 los otros 7 también (escalonado 0.04 s, fuera de cuadro). En H100 MonoLabel '8 × 7 = 56 GPUs' (y 1430). En siete lit 0 -> 1 (0.3 s) + MonoLabel '7 GPUs'. Clientes: 7 avatares 2D con MIG_COLORS en la banda y 600-690 (x 140..860, aparecen en clientes con pop escalonado); en GPUs líneas SVG de cada avatar a projectToScreen(migSliceAnchors) de su rebanada (draw-on 0.35 s). En aisladas walls 0 -> 1 (0.3 s) + Sfx 'zap' suave; busy con fases distintas. En Kubernetes chips 2D '$/h' bajo cada avatar con contadores chicos que corren (valores distintos) y MonoLabel 'Kubernetes · cobra por hora' (y 1430); en cobra Sfx 'success'.\nNVLINK [56.79 - 62.48] (uno 56.95, ocho 57.59, juntas 57.81, 900 58.99, siete 60.65, internet 62.01). Cámara TRAYV en ocho (dur 0.7), TRAYV dist 2.3 en 900 (dur 0.5), TRAYV dist 2.9 con target corrido -0.12 m en x en siete (dur 0.6) para que entre la línea lenta. Mundo: walls 1 -> 0 y split 1 -> 0 (56.8-57.3: las 7 se vuelven a unir); los 7 avatares se apagan y queda UNO grande arriba al centro en uno. En ocho los 8 dados brillan del mismo color (COLD; MigSplit3D lit 1 con colors = 7 x COLD o GpuModule3D glow 1.5). En juntas NvLinkMesh3D nodes = 8 dados (tray + slots + dieTop), hubs = 4 chips (tray + switches + [0, switchTop, 0]), progress 0 -> 1 (0.6 s, stagger 0.4), color NVLINK, radius 0.0025, arc 0.06. En 900: flow 3.5 + FlowParticles3D por nvlinkCurves (count 900, speed 3.5, trail 1, size 0.004, minPx 3, colors ['#ffffff', NVLINK]) + Counter '900' suffix ' GB/s' (y 1330) + Sfx 'riser'. En siete LinkTube3D 'tu internet' por INTERNET_LINE (radius 0.0012, color INTERNET, glow 0.6) con UN punto FlowParticles3D (count 1, speed 3.5/7200 m/s: casi quieto, es la proporción real) + router genérico + Counter '× 7 200' (y 1430, size 90) + MonoLabel 'tu internet · 1 Gb/s' anclado a la línea; en internet la línea lenta destella una vez.\nESCALA [62.48 - 66.01] motionBlur (todo 62.94, mil 63.18, felicidades 64.00, tienes 65.02, datacenter 65.34). Cámara {RACK_B + [0,1,0], 4.5, 30, 20} en todo (dur 0.45), {HALLV con dist 40, yaw 32, pitch 30} en 63.8 (dur 0.8), HALLV en tienes (dur 1.2). Mundo: 62.48-62.9 se apaga NVLink, bajan los disipadores, se cierra la tapa, el servidor vuelve al rack y se cierra la puerta. 63.0-63.3 desaparecen contención, CRAC, UPS, ATS, ductos y cables propios (escala 0 + fade); 63.05-63.4 HouseCutaway3D shell 1 -> 0 y ground 1 -> 0. En mil RackHall3D origin = RACK_B: reveal 0 -> 75 m (mil -> 64.5, ease-in: la onda acelera), lights 0.3, aisles 1; Counter 1 -> 1 000 (y 1320, label 'racks') + Sfx 'riser'. En felicidades lights 0.3 -> 1 (barrido 0.6 s) + MonoLabel '8 000 GPUs' (y 1430). En tienes building 0 -> 1 y campus 0 -> 1 (0.6 s). En datacenter bloom strength 0.85 -> 1.3 y exposure 1.1 un instante + Sfx 'boom' (0.3). Stage3D keyColor blanco, light 1.1, fog desde 63.5.\nLOOP [66.01 - 67.73] motionBlur (Y 66.01, todo 66.25, empezó 66.49, así 67.03). k = frame - (dur - 1) (el último frame es k = 0). 66.01-66.5: cámara de HALLV a {[0.35,-2.0,-0.43] (LED frontal de NUESTRO rack), 0.9, 30, 15} (dur 0.49, zoom log 185 -> 0.9) + Sfx 'whoosh'; PostFX whiteout 0 -> 1 entre 66.38 y 66.55, se mantiene hasta 66.62. Desde g >= 66.6 el mundo es HOOK_STATE(k) (datacenter desmontado; casa con shell 1, ground 1, roof 0, mismas luces del hook; SIN rack en el cuarto; sin módulos) + Sfx 'swoosh'; whiteout 1 -> 0 entre 66.62 y 66.9; cámara desde {target PC_POS + HW.PC.gpuBar, 0.5, 40, 18} hasta HOOK_CAM(k) armando las keys por frame: [{t 66.62, cerca}, {t 67.25, ...HOOK_CAM(k), dur 0.63}]; después de 67.25 exactamente HOOK_CAM(k). Sin overlays. Mismo PostFX (tilt interior, sin grano), mismas luces y mismas fases (fanAngle, rgb en función de k) que el hook: el último frame = frame 0 del hook. Comprobación: still global 2031 vs still 0: diff medio < 1.\n\n6) CONTINUIDAD EN LOS CORTES (todos 'cut'): World(g) es puro y global, así que cada corte muestra el mismo estado y la misma cámara (camAt sobre CAM_KEYS globales; cada escena agrega solo su orbit con t0 = inicio de escena y la mantiene en la primera key de la siguiente: la escena siguiente arranca con una key igual a la cámara final de la anterior). Hook -> rentar: rentar empieza con HOOK_CAM(106). Pasillos empieza en vista térmica (amount 1) porque calor terminó así. El POD (rack+contención+CRAC+ducto+aire) se mueve siempre con su offset de lift. Los overlays 2D son por escena (se van con el subtítulo). Cosas que NO deben saltar: fases de ventiladores, RGB, LEDs, partículas, ondas (todas con t = g); el estado de la casa (lights, roof, cortes); la temperatura (ambient) entre calor y pasillos.\n\n7) SFX: los indicados por escena (whoosh, swoosh, pop, click, tick, ding, riser, boom, glitch, tap, zap, success, error); ninguno en los cortes (transition 'cut' no agrega sonido).\n\n8) PRESUPUESTO (max, GPU, 3 pestañas, objetivo <= 15 min): pesadas por escena <= 2: calor = pasada térmica (1) + haze; pasillos = pasada térmica solo el primer segundo; escala y loop = motion blur (1); el resto medio (bloom, partículas, tilt). Montar SOLO lo que se ve en cada tramo (RackHall3D solo en escala/loop, MigSplit3D/NvLink solo en mig/nvlink, el PostFX.thermal solo en calor/pasillos, Utility3D desde sotano). Si un render de prueba de 60 frames de calor pasa de 1.6 s/frame/pestaña: tiltShift 9 taps y thermal resolution 0.4 en todo el reel antes de tocar la coreografía. Estimación: ~2 032 frames a ~1.0 s/frame/pestaña = ~11 min + ~3 min de motion blur (157 frames x 3 muestras).\n\n9) STILLS DE REVISIÓN (npx remotion still src/index.ts datacenter-gpu out/datacenter-gpu/f<N>.png --frame=<N> --scale=0.5 --gl=angle-egl --chrome-mode=chrome-for-testing --props='{\"okQuality\":{\"level\":\"max\",\"dpr\":2,\"shadowMap\":4096,\"envMap\":true,\"particles\":1.6,\"motionBlur\":0}}'): ver 'review_stills' en este JSON.\n",
+  "review_stills": [
+    {
+      "frame": 0,
+      "g": 0,
+      "what": "hook frame 0: PC gamer en el escritorio, RGB, tilt-shift; debe ser igual al último frame"
+    },
+    {
+      "frame": 45,
+      "g": 1.5,
+      "what": "etiqueta GPU anclada a la barra de la GPU; bloom"
+    },
+    {
+      "frame": 183,
+      "g": 6.11,
+      "what": "módulos cayendo / aterrizando con polvo"
+    },
+    {
+      "frame": 251,
+      "g": 8.36,
+      "what": "8 módulos en el escritorio + contador $240 000+"
+    },
+    {
+      "frame": 319,
+      "g": 10.65,
+      "what": "módulos volando en arco hacia la bandeja; rack subiendo"
+    },
+    {
+      "frame": 337,
+      "g": 11.23,
+      "what": "tapa cerrada + cota 8U"
+    },
+    {
+      "frame": 370,
+      "g": 12.35,
+      "what": "servidor en el rack, LEDs encendidos"
+    },
+    {
+      "frame": 431,
+      "g": 14.38,
+      "what": "cable con energía + 10 kW"
+    },
+    {
+      "frame": 485,
+      "g": 16.18,
+      "what": "barrido térmico a mitad"
+    },
+    {
+      "frame": 540,
+      "g": 18.0,
+      "what": "vista térmica completa con 7 secadoras calientes y HUD"
+    },
+    {
+      "frame": 596,
+      "g": 19.86,
+      "what": "aire en caos"
+    },
+    {
+      "frame": 655,
+      "g": 21.84,
+      "what": "corrientes ordenadas frío/caliente con etiquetas"
+    },
+    {
+      "frame": 703,
+      "g": 23.42,
+      "what": "contención armada con brillo interior"
+    },
+    {
+      "frame": 743,
+      "g": 24.78,
+      "what": "CRAC en corte con serpentín cian"
+    },
+    {
+      "frame": 777,
+      "g": 25.89,
+      "what": "lazo de aire completo"
+    },
+    {
+      "frame": 876,
+      "g": 29.21,
+      "what": "fórmula BTU/h legible sin tapar el CRAC"
+    },
+    {
+      "frame": 965,
+      "g": 32.17,
+      "what": "casa de muñecas + barra 2 kW vs 10 kW"
+    },
+    {
+      "frame": 1006,
+      "g": 33.52,
+      "what": "chispas + destello en el tablero"
+    },
+    {
+      "frame": 1018,
+      "g": 33.94,
+      "what": "casa apagada, solo luna y emisivos"
+    },
+    {
+      "frame": 1032,
+      "g": 34.41,
+      "what": "ondas de sonido + temblor"
+    },
+    {
+      "frame": 1085,
+      "g": 36.17,
+      "what": "corte del terreno, plataforma bajando"
+    },
+    {
+      "frame": 1135,
+      "g": 37.85,
+      "what": "línea propia con energía por la cara de corte"
+    },
+    {
+      "frame": 1193,
+      "g": 39.77,
+      "what": "ducto caliente + haze sobre la condensadora"
+    },
+    {
+      "frame": 1257,
+      "g": 41.92,
+      "what": "apagón, clientes en rojo"
+    },
+    {
+      "frame": 1308,
+      "g": 43.61,
+      "what": "UPS sosteniendo el rack (partículas verdes, batería bajando)"
+    },
+    {
+      "frame": 1363,
+      "g": 45.45,
+      "what": "diésel arrancando con humo negro y vibración"
+    },
+    {
+      "frame": 1420,
+      "g": 47.33,
+      "what": "99,9 % legible sobre el mundo atenuado"
+    },
+    {
+      "frame": 1506,
+      "g": 50.21,
+      "what": "tira del año con el día rojo y la lupa"
+    },
+    {
+      "frame": 1561,
+      "g": 52.04,
+      "what": "servidor saliendo del rack, tapa abriéndose"
+    },
+    {
+      "frame": 1601,
+      "g": 53.36,
+      "what": "dado partido en 7"
+    },
+    {
+      "frame": 1665,
+      "g": 55.5,
+      "what": "7 jaulas de luz + líneas a 7 clientes del mismo color"
+    },
+    {
+      "frame": 1746,
+      "g": 58.21,
+      "what": "malla NVLink dibujándose"
+    },
+    {
+      "frame": 1785,
+      "g": 59.49,
+      "what": "pulsos con estela + 900 GB/s"
+    },
+    {
+      "frame": 1863,
+      "g": 62.11,
+      "what": "línea 'tu internet' tenue con el punto casi quieto + ×7 200"
+    },
+    {
+      "frame": 1910,
+      "g": 63.68,
+      "what": "onda de racks brotando alrededor del rack, casa desapareciendo"
+    },
+    {
+      "frame": 1969,
+      "g": 65.64,
+      "what": "vista aérea del datacenter con luces"
+    },
+    {
+      "frame": 1994,
+      "g": 66.45,
+      "what": "inmersión con motion blur hacia el LED"
+    },
+    {
+      "frame": 2002,
+      "g": 66.75,
+      "what": "salida del blanco hacia la PC"
+    },
+    {
+      "frame": 2031,
+      "g": 67.7,
+      "what": "último frame: comparar con el frame 0 (diff medio < 1)"
+    }
+  ],
+  "decided_against": [
+    "Raymarching para el humo diésel o el calor: el humo ocupa < 10 % del cuadro durante ~1.5 s; puffs en billboards con textura procedural se leen igual a una fracción del costo y sin el riesgo de uniforms en headless. El calor se cuenta mejor con la vista térmica + heat haze.",
+    "SSAO: a dpr 2 son 8 Mpx por frame, choca con los paneles transparentes de la contención y con la pasada térmica (overrideMaterial); la sombra suave que sigue al encuadre + geometría de contacto ya dan el 'está apoyado'.",
+    "Reflexión planar en el piso del datacenter: duplicaría el render de 1 000 racks y desde 40-185 m serían pocos píxeles; piso claro brillante con envMap basta.",
+    "Procedural destruction: nada se rompe; el breaker que salta es un evento eléctrico (chispas = GPU particles), no un colapso.",
+    "HDRI sky: el diorama vive en un vacío oscuro de noche; el StudioEnv da los reflejos y un cielo HDRI rompería el look de maqueta.",
+    "Motion blur en la caída de los módulos y en la inmersión de mig: duraciones cortas y estelas cerradas de partículas alcanzan; el motion blur real (3x de costo) queda solo en escala y loop, donde la cámara viaja 50-200x en < 2 s, para mantener el render en ~15 min.",
+    "Profundidad de campo con BokehPass: se reemplaza por tilt-shift (más barato y ES el concepto de maqueta); en el macro del MIG un tilt-shift fuerte cumple el papel de DOF.",
+    "Simulación de fluidos para el aire: no es determinista frame a frame; caminos cerrados con mezcla caos -> orden cuentan 'ordenar el aire' con más claridad.",
+    "Velocidad literal de 900 GB/s vs 1 Gb/s en el mismo movimiento: se respeta la proporción real (pulsos a 3,5 m/s vs un punto a 3,5/7 200 m/s, que se ve quieto: exactamente 'casi quieto') en vez de inventar una velocidad lenta pero visible.",
+    "Malla completa GPU-GPU de 28 enlaces: la topología real del baseboard de 8 GPUs es cada GPU con 4 chips de conmutación; 32 enlaces por los 4 chips es exacto y se lee igual de 'todas juntas'.",
+    "El <Camera> 2D del kit: no se usa; todo el encuadre lo hace la cámara 3D (parallax y alejamientos reales) y los overlays van fuera de cualquier transform, anclados con projectToScreen y con clamp a la zona segura (lección del reel anterior: etiquetas empujadas fuera de cuadro).",
+    "Un solo Stage3D para todo el reel: impediría limitar el motion blur a dos escenas; en su lugar 14 escenas con el mismo World(g) global hacen invisibles los cortes."
+  ]
+}

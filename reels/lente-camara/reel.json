@@ -1,0 +1,96 @@
+{
+  "slug": "lente-camara",
+  "title": "Cómo funciona el lente de una cámara",
+  "lang": "es",
+  "format": "como-funciona",
+  "hook_type": "contradiccion",
+  "style": "experimental",
+  "voice": {
+    "engine": "kokoro-onnx",
+    "voice": "em_alex",
+    "speed": 0.98,
+    "pause": 0.1
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "text": "Tu cámara ve el mundo *al revés.* La culpa es del vidrio.",
+      "visual": "Lente 3D de vidrio real flotando en oscuridad; detrás, en un sensor, la imagen de una flecha aparece invertida; en 'revés' la flecha gira 180°.",
+      "pause": 0.15
+    },
+    {
+      "id": "lenta",
+      "text": "Dentro del vidrio, la luz viaja más lenta: unos *200 000* kilómetros por segundo, en vez de 300 000.",
+      "tts": "Dentro del vidrio, la luz viaja más lenta: unos doscientos mil kilómetros por segundo, en vez de trescientos mil.",
+      "visual": "Un haz de fotones viaja por aire y entra en un bloque de vidrio: los fotones se apiñan y van más despacio; contador 300 000 → 200 000 km/s."
+    },
+    {
+      "id": "snell",
+      "text": "Al frenar, la luz se *dobla.* Es la ley de Snell: el rayo se inclina al cambiar de material.",
+      "visual": "Rayo que entra en diagonal al vidrio y se quiebra en 'dobla'; aparece la fórmula n₁·sen θ₁ = n₂·sen θ₂ con los ángulos marcados."
+    },
+    {
+      "id": "convexa",
+      "text": "Un lente curvo dobla cada rayo un poco distinto, y todos se *juntan* en un punto: el foco.",
+      "visual": "Corte del lente convexo; rayos paralelos entran, cada uno se dobla distinto y en 'juntan' convergen en un punto brillante marcado F."
+    },
+    {
+      "id": "invertida",
+      "text": "Los rayos de arriba terminan abajo y los de abajo, arriba. Por eso la imagen llega *invertida.*",
+      "visual": "Una flecha (objeto) a la izquierda; rayos de su punta y su base cruzan el lente y se cruzan; en el sensor la flecha aparece de cabeza en 'invertida'."
+    },
+    {
+      "id": "enfoque",
+      "text": "Para enfocar, el lente se *mueve* hasta que la imagen cae justo sobre el sensor.",
+      "visual": "El lente se desliza sobre un riel; la imagen en el sensor pasa de borrosa a nítida en 'sensor'; fórmula 1/f = 1/o + 1/i en una etiqueta."
+    },
+    {
+      "id": "apertura",
+      "text": "El diafragma abre o cierra el paso. Con f/2 entra *cuatro* veces más luz que con f/4.",
+      "tts": "El diafragma abre o cierra el paso. Con efe dos entra cuatro veces más luz que con efe cuatro.",
+      "visual": "Diafragma de hojas que se abre y cierra; dos círculos f/2 y f/4 comparados; el área de f/2 se divide en cuatro círculos de f/4 en 'cuatro'."
+    },
+    {
+      "id": "bokeh",
+      "text": "Pero muy abierto, lo que está lejos se *desenfoca.* Ese es el famoso bokeh.",
+      "visual": "Escena con luces de fondo que se vuelven círculos suaves de bokeh mientras el sujeto se mantiene nítido."
+    },
+    {
+      "id": "colores",
+      "text": "Y el vidrio separa colores: el azul se dobla *más* que el rojo, como en un prisma.",
+      "visual": "Rayo blanco entra al lente y se abre en arcoíris; el azul enfoca más cerca que el rojo; dos puntos de foco distintos."
+    },
+    {
+      "id": "elementos",
+      "text": "Por eso un lente real tiene *varios* vidrios: unos corrigen los errores de los otros.",
+      "visual": "Despiece 3D de un objetivo: varios elementos de vidrio se separan; los colores vuelven a juntarse en un solo punto."
+    },
+    {
+      "id": "loop",
+      "text": "Y aun con todo eso, recuerda:",
+      "visual": "Vuelve al encuadre exacto del gancho: el lente 3D y el sensor sin imagen.",
+      "pause": 0
+    }
+  ],
+  "cover": {
+    "text": "Tu cámara ve todo *AL REVÉS*",
+    "at": 2.4
+  },
+  "caption": "El sensor recibe la imagen de cabeza y el software la voltea sin que lo notes 📷 ¿Sabías que tu ojo hace exactamente lo mismo?",
+  "hashtags": [
+    "#fotografia",
+    "#fisica",
+    "#comofunciona",
+    "#camara",
+    "#ciencia"
+  ],
+  "sources": [
+    "https://micro.magnet.fsu.edu/primer/java/speedoflight/index.html",
+    "https://pressbooks.online.ucf.edu/phy2054lt/chapter/the-law-of-refraction/",
+    "https://en.wikipedia.org/wiki/Snell%27s_law",
+    "https://en.wikipedia.org/wiki/Thin_lens",
+    "https://handwiki.org/wiki/F-number",
+    "https://hyperphysics.gsu.edu/hbase/geoopt/aber2.html",
+    "https://en.wikipedia.org/wiki/Bokeh"
+  ]
+}

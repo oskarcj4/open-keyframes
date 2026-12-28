@@ -22,3 +22,17 @@ export * from "./Face";
 export { defineReel } from "./Reel";
 export type { ReelDef, SceneDef, Transition } from "./Reel";
 export { AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+// Efectos de render (src/kit/fx): ver .claude/skills/reel-visuals/references/render-techniques.md
+export * from "./fx/GlassLens";
+export * from "./fx/LightBeams3D";
+export * from "./fx/ApertureIris";
+export * from "./fx/BokehField";
+export * from "./fx/OpticBench";
+export * from "./fx/PostFX";
+export * from "./fx/GpuParticles";
+export * from "./fx/Hardware3D";
+export * from "./fx/GpuFabric3D";
+export * from "./fx/Facility3D";
+export * from "./fx/House3D";
+export * from "./fx/RackHall3D";
+export * from "./fx/Utility3D";

@@ -1,0 +1,119 @@
+{
+  "slug": "datacenter-gpu",
+  "title": "Cómo montar un datacenter de GPUs (paso a paso, problema a problema)",
+  "lang": "es",
+  "format": "escalada",
+  "hook_type": "visual",
+  "style": "experimental",
+  "voice": {
+    "engine": "kokoro-onnx",
+    "voice": "em_alex",
+    "speed": 1.1,
+    "pause": 0.08
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "text": "Compras una PC con GPU. Perfecto: tienes una *PC gamer.*",
+      "tts": "Compras una PC con G P U. Perfecto: tienes una PC gamer.",
+      "visual": "Diorama 3D isométrico: un escritorio con una torre de PC con vidrio lateral y luces RGB; la GPU brilla dentro. Desde el frame 0 la cámara orbita y los ventiladores giran.",
+      "pause": 0.12
+    },
+    {
+      "id": "rentar",
+      "text": "Pero quieres rentarla por horas: compras ocho *H100*, de más de 30 000 dólares cada una.",
+      "tts": "Pero quieres rentarla por horas: compras ocho H cien, de más de treinta mil dólares cada una.",
+      "visual": "Caen 8 tarjetas GPU de centro de datos (genéricas, sin logos) sobre el escritorio una tras otra; contador de dólares sube a 240 000+."
+    },
+    {
+      "id": "rack",
+      "text": "No caben en tu torre: van en un servidor de *8U*, atornillado a un rack.",
+      "tts": "No caben en tu torre: van en un servidor de ocho u, atornillado a un rack.",
+      "visual": "Las 8 GPUs se acomodan en una bandeja; el chasis 8U se cierra y se desliza dentro de un rack de 42U con rieles; LEDs de estado se encienden."
+    },
+    {
+      "id": "calor",
+      "text": "Ese servidor consume hasta *10* kilovatios. Y cada vatio se vuelve calor: como siete secadoras de pelo.",
+      "tts": "Ese servidor consume hasta diez kilovatios. Y cada vatio se vuelve calor: como siete secadoras de pelo.",
+      "visual": "Vista térmica: el cuarto pasa de azul a rojo; ondas de calor (distorsión) suben del rack; termómetro de la habitación sube; siete secadoras genéricas aparecen en fila."
+    },
+    {
+      "id": "pasillos",
+      "text": "Así que ordenas el aire: frío por *delante*, caliente por detrás, encerrado en su propio pasillo.",
+      "visual": "Flujo de aire en partículas: azules entran por el frente del rack, rojas salen por detrás hacia un pasillo cerrado con puertas y techo (contención de pasillo caliente)."
+    },
+    {
+      "id": "crac",
+      "text": "Un aire de precisión lo saca: casi tres *toneladas* de refrigeración, 35 000 BTU por hora.",
+      "tts": "Un aire de precisión lo saca: casi tres toneladas de refrigeración, treinta y cinco mil B T U por hora.",
+      "visual": "Unidad de aire de precisión con serpentín: el aire rojo entra arriba, pasa por el serpentín y sale azul por abajo; fórmula 10,2 kW × 3412 = 34 800 BTU/h."
+    },
+    {
+      "id": "luz",
+      "text": "Perfecto, pero un circuito de casa da unos dos kilovatios: se va la *luz*, y el ruido no se aguanta.",
+      "visual": "Chispa en el tablero eléctrico, el breaker salta, toda la casa se apaga (solo queda el brillo del rack); ondas de sonido pulsan y la casa vibra."
+    },
+    {
+      "id": "sotano",
+      "text": "Lo bajas a un *sótano*, con su propia línea eléctrica y el calor saliendo por un ducto.",
+      "visual": "Corte de la casa: el rack baja por un elevador a un sótano; aparece un cable grueso desde la calle y un ducto que lleva el aire caliente a una condensadora afuera."
+    },
+    {
+      "id": "ups",
+      "text": "Un apagón de un segundo tumba a tus clientes: pones baterías *UPS* y una planta diésel que arranca sola.",
+      "tts": "Un apagón de un segundo tumba a tus clientes: pones baterías U P S y una planta diésel que arranca sola.",
+      "visual": "La red de la calle parpadea y se corta; las baterías UPS toman la carga al instante (barra de energía); en ~10 s arranca el generador diésel con humo y vibración."
+    },
+    {
+      "id": "slo",
+      "text": "Ahora sí prometes *99,9* %: menos de nueve horas caído al año.",
+      "tts": "Ahora sí prometes noventa y nueve coma nueve por ciento: menos de nueve horas caído al año.",
+      "visual": "Contador de uptime a 99,9 %; fórmula 8760 h × 0,1 % = 8,76 h; barra del año con una franja roja diminuta."
+    },
+    {
+      "id": "mig",
+      "text": "¿Varios clientes a la vez? *MIG* parte cada H100 en hasta siete GPUs aisladas, y Kubernetes cobra.",
+      "tts": "¿Varios clientes a la vez? MIG parte cada H cien en hasta siete G P Us aisladas, y Kubernetes cobra.",
+      "visual": "Una GPU se divide en 7 bloques de colores aislados por paredes de luz; usuarios (íconos) se conectan a cada bloque; medidor de cobro por hora."
+    },
+    {
+      "id": "nvlink",
+      "text": "Pero uno quiere las ocho juntas, hablando a *900* GB por segundo: siete mil veces tu internet.",
+      "tts": "Pero uno quiere las ocho juntas, hablando a novecientos gigabytes por segundo: siete mil veces tu internet.",
+      "visual": "Las 8 GPUs se conectan en malla con hilos de luz NVLink que pulsan muy rápido; al lado, un hilo tenue de 'tu internet' casi quieto."
+    },
+    {
+      "id": "escala",
+      "text": "Repites todo mil veces y, felicidades: tienes un *datacenter.*",
+      "visual": "La cámara se aleja: el rack se multiplica en miles de racks (instancing) en un galpón enorme con luces; vista aérea del datacenter."
+    },
+    {
+      "id": "loop",
+      "text": "Y todo empezó así:",
+      "visual": "Zoom de vuelta al escritorio con la PC gamer: mismo encuadre exacto que el gancho.",
+      "pause": 0
+    }
+  ],
+  "cover": {
+    "text": "Monta tu *DATACENTER* de GPUs",
+    "at": 2.2
+  },
+  "caption": "De una PC gamer a un datacenter: calor, luz, ruido, apagones y clientes 🔥 ¿En qué paso te habrías rendido tú?",
+  "hashtags": [
+    "#datacenter",
+    "#gpu",
+    "#ia",
+    "#tecnologia",
+    "#comofunciona"
+  ],
+  "sources": [
+    "https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html",
+    "https://www.nvidia.com/en-us/data-center/h100/",
+    "https://www.nvidia.com/en-us/technologies/multi-instance-gpu/",
+    "https://www.together.ai/blog/nvidia-h100-price",
+    "https://www.accu-tech.com/hs-fs/hub/54495/file-17645763-pdf/docs/cooling_enclosures_101_4-16-12.pdf",
+    "https://www.serverroomenvironments.co.uk/faqs/cooling-systems-faqs",
+    "https://www.cummins.com/sites/default/files/2019-04/FAQ_NFPA 110 Time to Readiness.pdf",
+    "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/gpus-multi"
+  ]
+}

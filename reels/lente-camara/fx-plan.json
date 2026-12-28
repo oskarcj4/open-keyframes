@@ -1,0 +1,329 @@
+{
+  "slug": "lente-camara",
+  "profile": "max",
+  "gpu": true,
+  "beats": [
+    {
+      "id": "hook",
+      "idea": "el vidrio voltea la imagen: lo que la camara recibe esta al reves",
+      "anchor": "revés",
+      "techniques": [
+        {
+          "name": "PBR materials",
+          "role": "dominante",
+          "why": "el gancho vende 'vidrio real': lente biconvexo con transmission, IOR, dispersion y canto ennegrecido, girando despacio en 3/4",
+          "tier": "standard",
+          "task": "t1"
+        },
+        {
+          "name": "image-based lighting",
+          "role": "apoyo",
+          "why": "los reflejos de estudio (StudioEnv ya incluido en Stage3D) son lo que hace leer el vidrio; BenchBackdrop opaco detras para que la transmision refracte una reticula",
+          "tier": "standard",
+          "task": "t5"
+        },
+        {
+          "name": "shader procedural (imagen en sensor)",
+          "role": "apoyo",
+          "why": "la flecha aparece en el sensor y en 'revés' gira 180 grados (prop flip)",
+          "tier": "standard",
+          "task": "t5"
+        }
+      ]
+    },
+    {
+      "id": "lenta",
+      "idea": "dentro del vidrio la luz va mas lenta",
+      "anchor": "200",
+      "techniques": [
+        {
+          "name": "GPU particles",
+          "role": "dominante",
+          "why": "fotones con posicion cerrada f(t) cuyo paso se reduce a 1/n dentro del bloque: se ve que se apinan y frenan",
+          "tier": "standard",
+          "task": "t2"
+        },
+        {
+          "name": "PBR materials",
+          "role": "apoyo",
+          "why": "GlassBlock cutaway: el medio que frena es vidrio reconocible",
+          "tier": "standard",
+          "task": "t1"
+        }
+      ]
+    },
+    {
+      "id": "snell",
+      "idea": "al frenar, el rayo se dobla al cambiar de material",
+      "anchor": "dobla",
+      "techniques": [
+        {
+          "name": "trazado de rayos analitico (Snell)",
+          "role": "dominante",
+          "why": "el quiebre debe ser el angulo correcto (n=1.5168) para que la formula en pantalla coincida con lo que se ve; worldToScreen da los puntos para marcar theta1/theta2",
+          "tier": "standard",
+          "task": "t2"
+        },
+        {
+          "name": "volumetric light",
+          "role": "apoyo",
+          "why": "version barata: halo aditivo del haz para que se lea como luz en el aire (sin raymarching)",
+          "tier": "standard",
+          "task": "t2"
+        },
+        {
+          "name": "PBR materials",
+          "role": "apoyo",
+          "why": "mismo GlassBlock del beat anterior, continuidad",
+          "tier": "standard",
+          "task": "t1"
+        }
+      ]
+    },
+    {
+      "id": "convexa",
+      "idea": "la curva dobla cada rayo distinto y todos se juntan en el foco",
+      "anchor": "juntan",
+      "techniques": [
+        {
+          "name": "trazado de rayos analitico (Snell)",
+          "role": "dominante",
+          "why": "rayos paralelos trazados exactos por LENS_SINGLET convergen en paraxialFocus; focusGlow enciende F en 'juntan'",
+          "tier": "standard",
+          "task": "t2"
+        },
+        {
+          "name": "PBR materials",
+          "role": "apoyo",
+          "why": "GlassLens cutaway: el 'corte del lente convexo' literal del guion",
+          "tier": "standard",
+          "task": "t1"
+        }
+      ]
+    },
+    {
+      "id": "invertida",
+      "idea": "los rayos de arriba terminan abajo: la imagen se invierte",
+      "anchor": "invertida",
+      "techniques": [
+        {
+          "name": "trazado de rayos analitico (Snell)",
+          "role": "dominante",
+          "why": "fanRays desde la punta (calido) y la base (frio) de la flecha objeto se cruzan tras el lente; el cruce es la explicacion",
+          "tier": "standard",
+          "task": "t2"
+        },
+        {
+          "name": "shader procedural (imagen en sensor)",
+          "role": "apoyo",
+          "why": "la flecha aparece de cabeza en el sensor (flip=1, imageOpacity sube en 'invertida')",
+          "tier": "standard",
+          "task": "t5"
+        }
+      ]
+    },
+    {
+      "id": "enfoque",
+      "idea": "enfocar es mover el lente hasta que la imagen cae justo en el sensor",
+      "anchor": "mueve",
+      "techniques": [
+        {
+          "name": "profundidad de campo analitica (circulo de confusion en sensor)",
+          "role": "dominante",
+          "why": "blur del sensor calculado con 1/f = 1/o + 1/i segun la posicion del lente: borrosa -> nitida en 'sensor', coherente con la formula en pantalla",
+          "tier": "standard",
+          "task": "t5"
+        },
+        {
+          "name": "trazado de rayos analitico (Snell)",
+          "role": "apoyo",
+          "why": "los rayos convergen antes/despues del sensor mientras el lente se desliza sobre OpticRail",
+          "tier": "standard",
+          "task": "t2"
+        }
+      ]
+    },
+    {
+      "id": "apertura",
+      "idea": "el diafragma regula la luz: f/2 deja pasar 4 veces mas que f/4",
+      "anchor": "cuatro",
+      "techniques": [
+        {
+          "name": "procedural modeling",
+          "role": "dominante",
+          "why": "iris de laminas que se abre/cierra por prop fNumber; el radio sale de irisRadius y el brillo del hueco crece con el area (N^-2)",
+          "tier": "standard",
+          "task": "t3"
+        },
+        {
+          "name": "PBR materials",
+          "role": "apoyo",
+          "why": "laminas metalicas satinadas y anillo anodizado que reflejan el estudio",
+          "tier": "standard",
+          "task": "t3"
+        }
+      ]
+    },
+    {
+      "id": "bokeh",
+      "idea": "muy abierto, lo lejano se desenfoca en circulos suaves y el sujeto queda nitido",
+      "anchor": "desenfoca",
+      "techniques": [
+        {
+          "name": "GPU instancing",
+          "role": "dominante",
+          "why": "BokehField: decenas de luces instanciadas cuyo tamano es el circulo de confusion exacto (A*|d-df|/d); aperture 0 -> 1 en 'desenfoca'; forma heptagonal = mismo iris de 7 laminas del beat anterior",
+          "tier": "standard",
+          "task": "t4"
+        },
+        {
+          "name": "PBR materials",
+          "role": "apoyo",
+          "why": "sujeto nitido en el plano de foco: el mismo GlassLens completo (o la flecha 3D) para que haya algo reconocible delante",
+          "tier": "standard",
+          "task": "t1"
+        }
+      ]
+    },
+    {
+      "id": "colores",
+      "idea": "el vidrio separa colores: el azul se dobla mas y enfoca mas cerca que el rojo",
+      "anchor": "más",
+      "techniques": [
+        {
+          "name": "dispersion cromatica (trazado por longitud de onda)",
+          "role": "dominante",
+          "why": "spectrum 0->1 con boost ~8: cada lambda con su indice de Cauchy; dos focos distintos (focusGlow por lambda), azul mas cerca, que es la frase exacta",
+          "tier": "standard",
+          "task": "t2"
+        },
+        {
+          "name": "PBR materials",
+          "role": "apoyo",
+          "why": "GlassLens cutaway con material dispersion alto para que el propio vidrio irise en los bordes",
+          "tier": "standard",
+          "task": "t1"
+        },
+        {
+          "name": "shader procedural (imagen en sensor)",
+          "role": "apoyo",
+          "why": "opcional: fringe en el sensor muestra el resultado (bordes de color)",
+          "tier": "standard",
+          "task": "t5"
+        }
+      ]
+    },
+    {
+      "id": "elementos",
+      "idea": "un objetivo real usa varios vidrios que se corrigen entre si",
+      "anchor": "varios",
+      "techniques": [
+        {
+          "name": "PBR materials",
+          "role": "dominante",
+          "why": "LensObjective: despiece 3D de elementos de vidrio crown/flint y tubo metalico que se separan en 'varios'",
+          "tier": "standard",
+          "task": "t1"
+        },
+        {
+          "name": "dispersion cromatica (trazado por longitud de onda)",
+          "role": "apoyo",
+          "why": "al reensamblar, el mismo haz con spectrum=1 por LENS_ACHROMAT vuelve a un solo foco (corrigen)",
+          "tier": "standard",
+          "task": "t2"
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "idea": "vuelta al encuadre del gancho: lente y sensor vacio",
+      "anchor": "recuerda",
+      "techniques": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "tier": "standard",
+      "technique": "PBR materials (vidrio con transmission/IOR/dispersion) + procedural modeling (lathe)",
+      "file": "src/kit/fx/GlassLens.tsx",
+      "spec": "REGLAS COMUNES (valen para todo el archivo): (a) Proyecto Remotion + @react-three/fiber 8 + three 0.170 + TypeScript. El componente se usa DENTRO de <Stage3D> (src/kit/Three3D.tsx), que ya crea el <ThreeCanvas>, la camara (perspectiva fov 30, posicion [0,0,camZ], mirando al origen), luces de estudio y el envMap PMREM (StudioEnv) si getQuality().envMap. NO crees otro canvas, ni luces globales, ni toques scene.environment. (b) Determinismo: Remotion renderiza frames sueltos, en paralelo y en desorden. Prohibido Math.random, Date, performance.now, useFrame con acumuladores, useState/useRef que guarde estado entre frames, integracion fisica paso a paso. Todo valor animado sale de las props (que la escena calcula con el frame) o de formulas cerradas f(semilla, t). Si necesitas aleatoriedad usa `hash` de src/kit/anim.ts (import { hash } from \"../anim\") con semilla fija. (c) Calidad: import { getQuality, qn } from \"../quality\". getQuality() = { level: 'eco'|'balanced'|'max', dpr, shadowMap, envMap: boolean, particles (0.6/1/1.6), motionBlur }. qn(n) = round(n*particles), >=1. Usa qn() para segmentos/instancias y clampea a un rango razonable. En eco (envMap === false) usa la version barata descrita. La coreografia (que se ve y cuando) es identica en todos los perfiles. (d) Geometrias y materiales en useMemo con dependencias correctas y dispose en el cleanup de useEffect; nunca crear geometrias nuevas en cada frame si solo cambia una prop animada (usa uniforms, matrices de instancia o transform del grupo). (e) Convenciones opticas compartidas por todo el kit fx (repetidas tal cual en GlassLens.tsx y LightBeams3D.tsx para que encajen sin importarse entre si): unidades de mundo; eje optico = +X (la luz viaja de -x a +x); y hacia arriba; el plano meridional de los rayos es z = 0. Un elemento optico se describe con { x: number /* x del vertice de la 1a superficie */, tc: number /* grosor en el centro */, R1: number, R2: number /* radios con signo: R>0 => centro de curvatura a +x del vertice; Infinity = plano; biconvexo: R1>0, R2<0 */, aperture: number /* semidiametro util */, glass?: 'crown'|'flint' /* default 'crown' */ }. Sagita de una superficie con vertice en xv y radio R a la altura y: x(y) = xv + R - sign(R)*sqrt(R*R - y*y) (si R es Infinity, x(y)=xv). Vidrios: crown (BK7) nd=1.5168, Vd=64.17; flint (F2) nd=1.6200, Vd=36.37. (f) Solo creas/editas TU archivo. No toques src/kit/index.ts, el catalogo, ni src/reels/lente-camara/*: el agente principal integra. Nombres exportados unicos (el kit hace `export *` de todos los modulos): no exportes nombres genericos como `Props`, `Lens`, `Ray`. (g) Verificacion visual opcional: puedes crear un reel temporal src/reels/fxtest-<tuarchivo-en-minusculas>/index.tsx (export default defineReel({ slug: 'fxtest-...', palette: 'studio', background: 'studio', captions: false, scenes: [{ beats: 'a', Scene: Test }] })) mas public/reels/fxtest-<...>/timeline.json ({\"slug\":\"fxtest-...\",\"fps\":30,\"duration\":3,\"audio\":null,\"beats\":[{\"id\":\"a\",\"text\":\"\",\"start\":0,\"end\":3,\"words\":[]}]}) y renderizar `npx remotion still src/index.ts fxtest-... out/fxtest.png --frame=N --scale=0.5 --gl=angle-egl`. BORRA ambos directorios al terminar. | QUE CONSTRUIR: vidrio optico fisicamente creible en 3D, reutilizable. Exporta exactamente: `export type LensElementShape = { x: number; tc: number; R1: number; R2: number; aperture: number; glass?: 'crown' | 'flint' }` (misma forma que OpticElement de LightBeams3D.tsx, ver (e)); `export const GlassLens: React.FC<GlassLensProps>`; `export const GlassBlock: React.FC<GlassBlockProps>`; `export const LensObjective: React.FC<LensObjectiveProps>`; `export const explodedElements = (els: LensElementShape[], explode: number, gap = 0.6): LensElementShape[]` (devuelve copias con x desplazada: x_i + (i - (n-1)/2) * gap * explode; LensObjective usa esta misma funcion para que la escena pueda trazar rayos por las mismas posiciones); tipos GlassLensProps, GlassBlockProps, LensObjectiveProps exportados. GlassLensProps = LensElementShape & { ior?: number /* override del indice; default nd del glass */; dispersion?: number /* MeshPhysicalMaterial.dispersion, default 0.25; three 0.170 lo soporta */; cutaway?: boolean /* default false */; position?: [number,number,number]; rotation?: [number,number,number] /* euler en radianes, aplicado alrededor del centro optico (x + tc/2, 0, 0) */; tint?: string /* attenuationColor, default '#e6f7ff' */; edgeColor?: string /* default '#2a2d33' */; glow?: number /* 0..1, ilumina el contorno del perfil con el color de acento, default 0 */; outline?: number /* 0..1 opacidad del contorno del perfil en el corte, default 0.7 */ }. GEOMETRIA: perfil cerrado en el plano (x, r): superficie 1 desde el eje (r=0) hasta r=aperture usando la sagita de (e) con vertice x y radio R1; canto cilindrico a r=aperture desde sag1(aperture) hasta sag2(aperture) (vertice de la 2a superficie = x + tc, radio R2); superficie 2 desde el canto de vuelta al eje. Puntos por superficie: clamp(qn(48), 24, 96). Revoluciona alrededor del eje X (LatheGeometry revoluciona alrededor de Y: construye el perfil como Vector2(r, x) y rota la malla para que el eje del torno quede en +X, verificando que x crezca hacia +x de mundo). Segmentos radiales: clamp(qn(160), 48, 256). Valida el grosor de canto te = (x+tc+sag2) - (x+sag1) en r=aperture; si te < 0.02 reduce aperture internamente al mayor valor valido y haz un console.warn una sola vez (no lances excepcion). Soporta R=Infinity (cara plana) y lentes divergentes (R1<0, R2>0, el canto es lo mas grueso). CANTO: el anillo cilindrico del canto lleva material aparte, esmerilado/pintado (meshPhysicalMaterial color edgeColor, roughness 0.6, metalness 0.1) como en un lente real ennegrecido; usa grupos de material en la geometria o una malla separada para el canto. MATERIAL DE VIDRIO (perfil max/balanced, envMap true): meshPhysicalMaterial { transmission: 1, thickness: tc, ior, dispersion, roughness: 0.02, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.02, specularIntensity: 1, attenuationColor: tint, attenuationDistance: 4, envMapIntensity: 1.3, side: DoubleSide, color '#ffffff' }. VERSION BARATA (eco, envMap false): transmission 0, transparent true, opacity 0.28, depthWrite false, clearcoat 1, roughness 0.05, color '#dff3ff', mas un borde fresnel simple (puedes omitirlo). Importante: la transmision de three solo 've' objetos opacos detras; no intentes refractar objetos transparentes. CUTAWAY (corte para diagramas): si cutaway, la revolucion cubre solo la mitad z<=0 (phiStart/phiLength = media vuelta, elegidos para que la mitad que falta sea la que mira a la camara +z con rotation [0,0,0]) y se cierra con una cara plana en z=0 = el poligono del perfil completo (arriba y abajo del eje), construida con ShapeGeometry, mirando a +z, con el mismo material de vidrio pero ligeramente tintado (color '#cfefff'). Dibuja el contorno del perfil sobre esa cara (z=+0.002) con una linea (Line/LineLoop, lineBasicMaterial, transparent, opacity = outline, color mezcla de '#bfe9ff' y el acento segun glow; usa useTheme().accent de ../theme). Esto es lo que se ve en los beats de corte: el perfil biconvexo nitido con los rayos dibujados delante en z=0.01. GlassBlockProps = { x: number /* el bloque ocupa x en [x, x+width] */; width: number; height: number /* en y, centrado en 0 */; depth?: number /* en z, default 1.2 */; cutaway?: boolean /* si true ocupa z en [-depth, 0], cara frontal en z=0 con contorno; si false centrado en z */; glass?: 'crown'|'flint'; ior?: number; glow?: number; outline?: number; rotation?: [number,number,number] }. Mismo material que GlassLens, bordes con RoundedBoxGeometry (three/examples/jsm/geometries/RoundedBoxGeometry.js) radio 0.02. Equivale al elemento optico { x, tc: width, R1: Infinity, R2: Infinity, aperture: height/2 }. LensObjectiveProps = { elements: LensElementShape[]; explode?: number /* 0..1, default 0 */; gap?: number /* default 0.6 */; barrel?: number /* 0..1 opacidad del tubo metalico; default 1; la escena lo baja al despiezar */; barrelColor?: string /* default '#16171b' */; cutaway?: boolean; focus?: number | null /* indice del elemento que brilla */; focusGlow?: number /* 0..1 */; position?: [number,number,number]; rotation?: [number,number,number] /* alrededor del centro del conjunto */ }. Renderiza un GlassLens por elemento (posiciones de explodedElements) con su glass (crown claro, flint con tint '#f3f0ff' y dispersion 0.6 para que se distinga) y un tubo: CylinderGeometry abierto alineado al eje X, radio = 1.12 * max(aperture), largo desde min(x)-0.12 hasta max(x+tc)+0.12 de la posicion SIN despiece, metalness 0.85, roughness 0.35; si cutaway usa media vuelta (thetaLength = PI, mitad trasera); si barrel < 1 transparent con opacity = barrel; si barrel == 0 no se dibuja. Anillos de retencion finos (torus) en cada extremo del tubo. NADA anima solo: no uses useCurrentFrame salvo que no haga falta; toda animacion viene de props (explode, glow, rotation). ",
+      "acceptance": [
+        "npx tsc --noEmit pasa",
+        "GlassLens con {x:-0.275, tc:0.55, R1:2, R2:-2, aperture:1} dentro de <Stage3D camZ={7}> con rotation [0, -0.6, 0.15] se ve como un lente biconvexo de vidrio claro con reflejos de estudio y canto oscuro, sin facetas visibles a dpr 1.5",
+        "con cutaway y rotation [0,0,0] se ve el perfil biconvexo (dos arcos simetricos) como cara plana con contorno nitido, y la mitad frontal no tapa nada en z>0",
+        "una lente con R1=Infinity, R2=-2 (plano-convexa) y una divergente (R1=-2, R2=2) se construyen sin NaN ni caras invertidas",
+        "aperture invalida (p.ej. R1=1, aperture=1.2) no rompe: se recorta y avisa una vez",
+        "GlassBlock cutaway se ve como un bloque de vidrio con cara frontal en z=0",
+        "LensObjective con 3 elementos y explode 0 -> 1 separa los elementos a lo largo de X sin que el tubo se mueva; barrel 0 lo oculta",
+        "en eco (okQuality {envMap:false, particles:0.6}) se ve vidrio semitransparente barato, misma forma",
+        "ni Math.random ni Date ni estado entre frames (grep)"
+      ]
+    },
+    {
+      "id": "t2",
+      "tier": "standard",
+      "technique": "trazado de rayos analitico (refraccion de Snell en superficies esfericas) + volumetric light (version barata: haces aditivos) + GPU particles (fotones)",
+      "file": "src/kit/fx/LightBeams3D.tsx",
+      "spec": "REGLAS COMUNES (valen para todo el archivo): (a) Proyecto Remotion + @react-three/fiber 8 + three 0.170 + TypeScript. El componente se usa DENTRO de <Stage3D> (src/kit/Three3D.tsx), que ya crea el <ThreeCanvas>, la camara (perspectiva fov 30, posicion [0,0,camZ], mirando al origen), luces de estudio y el envMap PMREM (StudioEnv) si getQuality().envMap. NO crees otro canvas, ni luces globales, ni toques scene.environment. (b) Determinismo: Remotion renderiza frames sueltos, en paralelo y en desorden. Prohibido Math.random, Date, performance.now, useFrame con acumuladores, useState/useRef que guarde estado entre frames, integracion fisica paso a paso. Todo valor animado sale de las props (que la escena calcula con el frame) o de formulas cerradas f(semilla, t). Si necesitas aleatoriedad usa `hash` de src/kit/anim.ts (import { hash } from \"../anim\") con semilla fija. (c) Calidad: import { getQuality, qn } from \"../quality\". getQuality() = { level: 'eco'|'balanced'|'max', dpr, shadowMap, envMap: boolean, particles (0.6/1/1.6), motionBlur }. qn(n) = round(n*particles), >=1. Usa qn() para segmentos/instancias y clampea a un rango razonable. En eco (envMap === false) usa la version barata descrita. La coreografia (que se ve y cuando) es identica en todos los perfiles. (d) Geometrias y materiales en useMemo con dependencias correctas y dispose en el cleanup de useEffect; nunca crear geometrias nuevas en cada frame si solo cambia una prop animada (usa uniforms, matrices de instancia o transform del grupo). (e) Convenciones opticas compartidas por todo el kit fx (repetidas tal cual en GlassLens.tsx y LightBeams3D.tsx para que encajen sin importarse entre si): unidades de mundo; eje optico = +X (la luz viaja de -x a +x); y hacia arriba; el plano meridional de los rayos es z = 0. Un elemento optico se describe con { x: number /* x del vertice de la 1a superficie */, tc: number /* grosor en el centro */, R1: number, R2: number /* radios con signo: R>0 => centro de curvatura a +x del vertice; Infinity = plano; biconvexo: R1>0, R2<0 */, aperture: number /* semidiametro util */, glass?: 'crown'|'flint' /* default 'crown' */ }. Sagita de una superficie con vertice en xv y radio R a la altura y: x(y) = xv + R - sign(R)*sqrt(R*R - y*y) (si R es Infinity, x(y)=xv). Vidrios: crown (BK7) nd=1.5168, Vd=64.17; flint (F2) nd=1.6200, Vd=36.37. (f) Solo creas/editas TU archivo. No toques src/kit/index.ts, el catalogo, ni src/reels/lente-camara/*: el agente principal integra. Nombres exportados unicos (el kit hace `export *` de todos los modulos): no exportes nombres genericos como `Props`, `Lens`, `Ray`. (g) Verificacion visual opcional: puedes crear un reel temporal src/reels/fxtest-<tuarchivo-en-minusculas>/index.tsx (export default defineReel({ slug: 'fxtest-...', palette: 'studio', background: 'studio', captions: false, scenes: [{ beats: 'a', Scene: Test }] })) mas public/reels/fxtest-<...>/timeline.json ({\"slug\":\"fxtest-...\",\"fps\":30,\"duration\":3,\"audio\":null,\"beats\":[{\"id\":\"a\",\"text\":\"\",\"start\":0,\"end\":3,\"words\":[]}]}) y renderizar `npx remotion still src/index.ts fxtest-... out/fxtest.png --frame=N --scale=0.5 --gl=angle-egl`. BORRA ambos directorios al terminar. | QUE CONSTRUIR: rayos de luz 3D que se doblan de verdad al cruzar elementos de vidrio, calculados con la ley de Snell exacta (no con aproximacion de lente delgada), con dispersion cromatica, revelado progresivo, brillo en el foco y fotones que frenan dentro del vidrio. El archivo es autonomo (no importa GlassLens.tsx). EXPORTS PUROS (sin React, testeables): `export type OpticElement = { x: number; tc: number; R1: number; R2: number; aperture: number; glass?: 'crown' | 'flint' }` (convencion (e)); `export const OPTIC_GLASS = { crown: { nd: 1.5168, Vd: 64.17 }, flint: { nd: 1.62, Vd: 36.37 } }`; `export const iorAt = (glass: 'crown'|'flint'|'air', lambdaNm: number, boost = 1): number` -> modelo de Cauchy n = A + B/lambda^2 con nF - nC = (nd-1)/Vd, lambdaF=486.1, lambdaC=656.3, lambdaD=587.6 nm, B = (nF-nC)/(1/lF^2 - 1/lC^2), A = nd - B/lD^2; boost multiplica la parte dispersiva: n = nd + boost*(n(lambda) - nd); aire = 1. `export type TracedRay = { points: [number, number][]; n: number[] /* indice del medio en cada segmento points[k]->points[k+1] */; lambda: number; blocked: boolean }`. `export const traceRay = (origin: [number,number], dir: [number,number], elements: OpticElement[], lambdaNm = 587.6, opts?: { boost?: number; xEnd?: number /* default 10 */ }) => TracedRay`: en el plano z=0, ordena las superficies por x, interseca exactamente cada esfera (o plano), elige la raiz correcta (la mas cercana con t>1e-6 que cae en el casquete util |y|<=aperture), aplica Snell en forma vectorial con la normal orientada contra el rayo; si |y| > aperture en el impacto el rayo se detiene ahi (blocked=true, vineta); si hay reflexion total interna se detiene (blocked=true). Al salir del ultimo elemento continua en linea recta hasta x = xEnd. Superficies de elementos consecutivos que coinciden (doblete cementado) deben funcionar (atravesar un hueco de aire de grosor 0 equivale a refractar vidrio->vidrio). `export const paraxialFocus = (elements, lambdaNm = 587.6, boost = 1): number` (x donde un rayo paralelo a altura 0.05*min(aperture) cruza y=0 tras el ultimo elemento). `export const wavelengthToRgb = (lambdaNm: number): string` (hex; 380-750 nm, aproximacion clasica de Bruton, colores saturados agradables: 450 azul, 530 verde, 580 amarillo, 650 rojo). `export const worldToScreen = (p: [number,number,number], cam: { fov?: number /* 30 */; camZ: number; width?: number /* 1080 */; height?: number /* 1920 */ }, group?: { position?: [number,number,number]; rotation?: [number,number,number]; scale?: number }) => { x: number; y: number }` (pixeles, misma camara que Stage3D: posicion [0,0,camZ] mirando al origen; aplica scale, luego rotation euler XYZ, luego position del grupo) para que la escena ponga etiquetas HTML/SVG (F, angulos, formulas) sobre puntos 3D. PRESETS exportados: `export const LENS_SINGLET: OpticElement[]` = [{ x: -0.275, tc: 0.55, R1: 2, R2: -2, aperture: 1, glass: 'crown' }]. `export const LENS_ACHROMAT: OpticElement[]` = doblete cementado crown (biconvexo) + flint (menisco divergente pegado) con focal paraxial ~ igual a la de LENS_SINGLET (+-10%), aperture 0.9 aprox., grosores de canto >= 0.05. Disenalo asi: potencias de lente delgada phi1 = phi*V1/(V1-V2), phi2 = -phi*V2/(V1-V2); crown equi-biconvexo; flint con R1 = R2 del crown (superficie comun) y su R2 ajustado; luego, con un script temporal (bisection sobre R2 del flint), haz que paraxialFocus a 486.1 nm y a 656.3 nm coincidan (|diferencia| < 0.01) y HARDCODEA los numeros resultantes con 4 decimales (sin calcular nada al cargar el modulo). `export const SLAB = (x: number, width: number, height: number): OpticElement[]` => [{ x, tc: width, R1: Infinity, R2: Infinity, aperture: height/2, glass: 'crown' }]. GENERADORES de rayos exportados: `export type BeamRay = { from: [number, number]; dir?: [number, number] /* default [1,0] */; to?: [number, number] /* alternativa a dir: apunta a este punto */; color?: string; lambda?: number }`. `export const parallelRays = (count: number, height: number, x0: number, angleDeg = 0): BeamRay[]` (count rayos equiespaciados en y en [-height, height], todos con la misma direccion). `export const fanRays = (from: [number,number], count: number, aimX: number, aimHalfHeight: number): BeamRay[]` (abanico desde un punto, p.ej. la punta de una flecha, apuntando a puntos equiespaciados en x=aimX, y en [-h, h]). COMPONENTE: `export const LightBeams3D: React.FC<LightBeamsProps>` con `export type LightBeamsProps = { elements: OpticElement[]; rays: BeamRay[]; xEnd?: number /* default 4 */; progress?: number /* 0..1, fraccion de la longitud total de cada rayo ya dibujada (frente de luz que avanza), default 1 */; stagger?: number /* 0..1: el rayo i empieza con retraso i/(n-1)*stagger dentro del progress, default 0 */; spectrum?: number /* 0..1: 0 = cada rayo es blanco (lambda 587.6), 1 = cada rayo se reemplaza por 6 rayos de lambdas [450, 490, 530, 570, 610, 650] trazados con su propio indice y pintados con wavelengthToRgb; valores intermedios mezclan por opacidad */; boost?: number /* exageracion de la dispersion para que se vea, default 1; la escena usara ~6-10 */; color?: string /* color de rayos blancos, default '#fff6e0' */; width?: number /* radio del nucleo en mundo, default 0.012 */; glow?: number /* intensidad del halo 0..2, default 1 */; opacity?: number /* default 1 */; focusGlow?: number /* 0..1: sprite brillante aditivo en el punto donde convergen los rayos (paraxialFocus, y=0); con spectrum>0 un sprite por lambda en su propio foco y de su color */; focusSize?: number /* default 0.18 */; photons?: { count: number; t: number /* segundos = frame/fps, lo pasa la escena */; speed?: number /* unidades/seg en aire, default 2.2 */; size?: number /* default 0.05 */ } | null; z?: number /* z del plano de rayos, default 0.01 */; position?: [number,number,number]; rotation?: [number,number,number]; scale?: number }`. RENDER: traza en useMemo (deps: elements, rays, spectrum>0, boost, xEnd). Cada segmento visible = instancia de un cilindro unidad orientado entre sus extremos (un solo instancedMesh para nucleos y otro para halos; capacidad = total de segmentos). Nucleo: meshBasicMaterial toneMapped false, color del rayo, opaco si opacity==1 (para que se vea correctamente detras/dentro de vidrio con transmission), si no transparent. Halo: radio width*4*glow, ShaderMaterial o meshBasicMaterial aditivo (blending AdditiveBlending, transparent, depthWrite false, opacity 0.18*glow) - es el 'haz en el aire', version barata de luz volumetrica. Esquinas: pon una esfera pequena (instanciada) en cada vertice interior para que el quiebre del rayo se vea limpio. Revelado: calcula longitud acumulada; el ultimo segmento visible se recorta en la fraccion exacta; segmentos aun no alcanzados tienen escala 0. Color por instancia con setColorAt. Calidad: segmentos radiales del cilindro clamp(qn(10), 6, 16); en eco sin halo. Actualiza las matrices de instancia en useLayoutEffect o durante el render (sin useFrame), marcando instanceMatrix.needsUpdate. FOTONES (beat 'la luz viaja mas lenta'): si photons, dibuja count*particles (qn(count)) puntos por rayo como sprites aditivos redondos (points + ShaderMaterial con gl_PointSize ajustado por dpr, o quads instanciados) a lo largo de la trayectoria trazada. Formula cerrada: la velocidad en cada segmento es speed / n_segmento; tiempo acumulado T(s) a lo largo de la longitud s es lineal por tramos; el foton k sale del origen en t_k = k * period (period = tiempo total de vuelo / count, y la cadena se repite ciclicamente: tau = (t - t_k) mod Ttotal); su posicion es s = T^{-1}(tau) por tramos. Resultado visible: dentro del vidrio los fotones van mas despacio y se apinan (menor distancia entre ellos), al salir se separan otra vez. Cada foton con un leve rastro (2-3 sprites detras con alpha decreciente, separados en tiempo, no en estado). Respeta progress: un foton solo es visible si su s <= longitud revelada. Nada de useFrame ni estado: el resultado depende solo de props. ",
+      "acceptance": [
+        "npx tsc --noEmit pasa",
+        "test numerico (script temporal con npx tsx o node, borralo despues): traceRay([-3, 0.5], [1,0], LENS_SINGLET) se dobla hacia el eje y cruza y=0 cerca de paraxialFocus(LENS_SINGLET) (aberracion esferica pequena: mas cerca de la lente que el paraxial); un rayo por el eje no se desvia; con SLAB a 30 grados de incidencia el angulo de refraccion cumple 1*sin(30) = 1.5168*sin(theta2) con error < 1e-6 y sale paralelo al de entrada",
+        "paraxialFocus(LENS_SINGLET, 450, 8) < paraxialFocus(LENS_SINGLET, 650, 8) (el azul enfoca mas cerca) y para LENS_ACHROMAT la diferencia 486/656 es < 0.01",
+        "still: <Stage3D camZ={9}> con LightBeams3D elements=LENS_SINGLET rays=parallelRays(7, 0.8, -3) progress=1 focusGlow=1: siete rayos paralelos que se quiebran en ambas caras del lente y convergen en un punto brillante",
+        "con spectrum=1 boost=8 el haz se abre en colores y hay dos/seis puntos de foco separados (azul mas cerca)",
+        "con progress 0.5 los rayos llegan solo hasta la mitad de su recorrido, borde limpio",
+        "photons con SLAB: los fotones dentro del bloque estan visiblemente mas juntos que fuera; dos renders del mismo frame dan pixeles identicos",
+        "ni Math.random ni Date ni useFrame (grep)"
+      ]
+    },
+    {
+      "id": "t3",
+      "tier": "standard",
+      "technique": "procedural modeling + PBR materials (diafragma de laminas)",
+      "file": "src/kit/fx/ApertureIris.tsx",
+      "spec": "REGLAS COMUNES (valen para todo el archivo): (a) Proyecto Remotion + @react-three/fiber 8 + three 0.170 + TypeScript. El componente se usa DENTRO de <Stage3D> (src/kit/Three3D.tsx), que ya crea el <ThreeCanvas>, la camara (perspectiva fov 30, posicion [0,0,camZ], mirando al origen), luces de estudio y el envMap PMREM (StudioEnv) si getQuality().envMap. NO crees otro canvas, ni luces globales, ni toques scene.environment. (b) Determinismo: Remotion renderiza frames sueltos, en paralelo y en desorden. Prohibido Math.random, Date, performance.now, useFrame con acumuladores, useState/useRef que guarde estado entre frames, integracion fisica paso a paso. Todo valor animado sale de las props (que la escena calcula con el frame) o de formulas cerradas f(semilla, t). Si necesitas aleatoriedad usa `hash` de src/kit/anim.ts (import { hash } from \"../anim\") con semilla fija. (c) Calidad: import { getQuality, qn } from \"../quality\". getQuality() = { level: 'eco'|'balanced'|'max', dpr, shadowMap, envMap: boolean, particles (0.6/1/1.6), motionBlur }. qn(n) = round(n*particles), >=1. Usa qn() para segmentos/instancias y clampea a un rango razonable. En eco (envMap === false) usa la version barata descrita. La coreografia (que se ve y cuando) es identica en todos los perfiles. (d) Geometrias y materiales en useMemo con dependencias correctas y dispose en el cleanup de useEffect; nunca crear geometrias nuevas en cada frame si solo cambia una prop animada (usa uniforms, matrices de instancia o transform del grupo). (e) Convenciones opticas compartidas por todo el kit fx (repetidas tal cual en GlassLens.tsx y LightBeams3D.tsx para que encajen sin importarse entre si): unidades de mundo; eje optico = +X (la luz viaja de -x a +x); y hacia arriba; el plano meridional de los rayos es z = 0. Un elemento optico se describe con { x: number /* x del vertice de la 1a superficie */, tc: number /* grosor en el centro */, R1: number, R2: number /* radios con signo: R>0 => centro de curvatura a +x del vertice; Infinity = plano; biconvexo: R1>0, R2<0 */, aperture: number /* semidiametro util */, glass?: 'crown'|'flint' /* default 'crown' */ }. Sagita de una superficie con vertice en xv y radio R a la altura y: x(y) = xv + R - sign(R)*sqrt(R*R - y*y) (si R es Infinity, x(y)=xv). Vidrios: crown (BK7) nd=1.5168, Vd=64.17; flint (F2) nd=1.6200, Vd=36.37. (f) Solo creas/editas TU archivo. No toques src/kit/index.ts, el catalogo, ni src/reels/lente-camara/*: el agente principal integra. Nombres exportados unicos (el kit hace `export *` de todos los modulos): no exportes nombres genericos como `Props`, `Lens`, `Ray`. (g) Verificacion visual opcional: puedes crear un reel temporal src/reels/fxtest-<tuarchivo-en-minusculas>/index.tsx (export default defineReel({ slug: 'fxtest-...', palette: 'studio', background: 'studio', captions: false, scenes: [{ beats: 'a', Scene: Test }] })) mas public/reels/fxtest-<...>/timeline.json ({\"slug\":\"fxtest-...\",\"fps\":30,\"duration\":3,\"audio\":null,\"beats\":[{\"id\":\"a\",\"text\":\"\",\"start\":0,\"end\":3,\"words\":[]}]}) y renderizar `npx remotion still src/index.ts fxtest-... out/fxtest.png --frame=N --scale=0.5 --gl=angle-egl`. BORRA ambos directorios al terminar. | QUE CONSTRUIR: un diafragma de iris 3D procedural con laminas metalicas que se abren y cierran segun una prop, como el de un objetivo real. EXPORTS: `export const ApertureIris: React.FC<ApertureIrisProps>`; `export type ApertureIrisProps = { open?: number /* 0..1: radio del hueco = lerp(rMin, rMax, open) * radius; default 1 */; fNumber?: number /* alternativa a open: radio = rMax*radius * (fMin / fNumber), clamp a [rMin, rMax]*radius; fMin default 1.4 */; fMin?: number; blades?: number /* default 7, rango 5..12 */; radius?: number /* radio exterior de la carcasa, default 1 */; rMin?: number /* fraccion, default 0.06 */; rMax?: number /* fraccion, default 0.82 */; twist?: number /* grados extra que giran las laminas al cerrar, default 40 */; bladeColor?: string /* default '#17181c' */; ringColor?: string /* default '#3a3d44' */; light?: number /* 0..1: disco emisivo calido detras del iris que solo se ve por el hueco, intensidad multiplicada por (radio/radioMax)^2 para que el brillo crezca con el area */; lightColor?: string /* default '#fff2d6' */; markings?: boolean /* escala de numeros f grabada en el anillo: 1.4 2 2.8 4 5.6 8 16, default false */; position?: [number,number,number]; rotation?: [number,number,number] }` (el iris mira a +z: la camara de Stage3D lo ve de frente con rotation [0,0,0]). `export const irisRadius = (p: { open?: number; fNumber?: number; fMin?: number; radius?: number; rMin?: number; rMax?: number }): number` (mismo calculo que usa el componente, para que la escena dibuje overlays con el mismo radio). `export const irisPolygon = (blades: number, r: number, rotationRad: number): [number, number][]` (vertices del poligono del hueco en el plano del iris, util para bokeh y overlays). GEOMETRIA: hueco = poligono regular de `blades` lados con apotema r (el radio actual). Lamina i: placa curva fina (ExtrudeGeometry de un THREE.Shape, depth 0.012, bevel minimo) con forma de hoja de iris (borde exterior en arco cercano al radio de la carcasa, borde interior recto que sera el lado del poligono). Coloca la lamina i rotada en angulo a_i = 2*PI*i/blades + twistRad*(1 - r/(rMax*radius)) de modo que su borde interior recto sea la recta tangente al circulo de radio r en ese angulo; la placa se extiende hacia afuera y hacia un lado, solapando a la vecina. Para evitar z-fighting y que el solape sea ciclico creible: cada lamina va levemente inclinada (2-3 grados alrededor de su eje radial) y con z = i * 0.003, de modo que un extremo queda sobre la vecina y el otro debajo. Forma de la placa fija (useMemo por blades/radius); al animar solo cambian las transformaciones (position/rotation de cada mesh), nunca la geometria. La carcasa: anillo (RingGeometry extruido o cilindro hueco) de radio interior ~0.9*radius a radius*1.08, metal anodizado ringColor metalness 0.8 roughness 0.35, tapa las puntas exteriores de las laminas. Laminas: meshPhysicalMaterial bladeColor, metalness 0.6, roughness 0.42, clearcoat 0.3 (negro mate satinado como laminas reales). Si markings: numeros f como texto pequeno en el anillo frontal (puedes usar CanvasTexture determinista o geometria de lineas; si es complicado, solo marcas de ticks). Luz: disco circular radio rMax*radius en z=-0.05, meshBasicMaterial toneMapped false color lightColor, opacity = light, mas un halo aditivo suave. Calidad: curveSegments de las Shape clamp(qn(24), 12, 48); en eco sin clearcoat. Sin estado ni useFrame: todo depende de open/fNumber. ",
+      "acceptance": [
+        "npx tsc --noEmit pasa",
+        "still en <Stage3D camZ={6}> con open 1, 0.5 y 0.1: se ven 7 laminas metalicas solapadas formando un hueco heptagonal cuyo tamano cambia; no hay huecos entre laminas ni z-fighting visible",
+        "fNumber=2 vs fNumber=4 (fMin 1.4): el radio del hueco del primero es el doble del segundo (irisRadius lo confirma) y con light=1 el primero brilla ~4 veces mas (area)",
+        "las laminas giran ligeramente (twist) al cerrar, como un iris real",
+        "blades=5 y blades=9 funcionan",
+        "ni Math.random ni Date ni useFrame (grep)"
+      ]
+    },
+    {
+      "id": "t4",
+      "tier": "standard",
+      "technique": "GPU instancing + profundidad de campo analitica (circulo de confusion) con forma de diafragma",
+      "file": "src/kit/fx/BokehField.tsx",
+      "spec": "REGLAS COMUNES (valen para todo el archivo): (a) Proyecto Remotion + @react-three/fiber 8 + three 0.170 + TypeScript. El componente se usa DENTRO de <Stage3D> (src/kit/Three3D.tsx), que ya crea el <ThreeCanvas>, la camara (perspectiva fov 30, posicion [0,0,camZ], mirando al origen), luces de estudio y el envMap PMREM (StudioEnv) si getQuality().envMap. NO crees otro canvas, ni luces globales, ni toques scene.environment. (b) Determinismo: Remotion renderiza frames sueltos, en paralelo y en desorden. Prohibido Math.random, Date, performance.now, useFrame con acumuladores, useState/useRef que guarde estado entre frames, integracion fisica paso a paso. Todo valor animado sale de las props (que la escena calcula con el frame) o de formulas cerradas f(semilla, t). Si necesitas aleatoriedad usa `hash` de src/kit/anim.ts (import { hash } from \"../anim\") con semilla fija. (c) Calidad: import { getQuality, qn } from \"../quality\". getQuality() = { level: 'eco'|'balanced'|'max', dpr, shadowMap, envMap: boolean, particles (0.6/1/1.6), motionBlur }. qn(n) = round(n*particles), >=1. Usa qn() para segmentos/instancias y clampea a un rango razonable. En eco (envMap === false) usa la version barata descrita. La coreografia (que se ve y cuando) es identica en todos los perfiles. (d) Geometrias y materiales en useMemo con dependencias correctas y dispose en el cleanup de useEffect; nunca crear geometrias nuevas en cada frame si solo cambia una prop animada (usa uniforms, matrices de instancia o transform del grupo). (e) Convenciones opticas compartidas por todo el kit fx (repetidas tal cual en GlassLens.tsx y LightBeams3D.tsx para que encajen sin importarse entre si): unidades de mundo; eje optico = +X (la luz viaja de -x a +x); y hacia arriba; el plano meridional de los rayos es z = 0. Un elemento optico se describe con { x: number /* x del vertice de la 1a superficie */, tc: number /* grosor en el centro */, R1: number, R2: number /* radios con signo: R>0 => centro de curvatura a +x del vertice; Infinity = plano; biconvexo: R1>0, R2<0 */, aperture: number /* semidiametro util */, glass?: 'crown'|'flint' /* default 'crown' */ }. Sagita de una superficie con vertice en xv y radio R a la altura y: x(y) = xv + R - sign(R)*sqrt(R*R - y*y) (si R es Infinity, x(y)=xv). Vidrios: crown (BK7) nd=1.5168, Vd=64.17; flint (F2) nd=1.6200, Vd=36.37. (f) Solo creas/editas TU archivo. No toques src/kit/index.ts, el catalogo, ni src/reels/lente-camara/*: el agente principal integra. Nombres exportados unicos (el kit hace `export *` de todos los modulos): no exportes nombres genericos como `Props`, `Lens`, `Ray`. (g) Verificacion visual opcional: puedes crear un reel temporal src/reels/fxtest-<tuarchivo-en-minusculas>/index.tsx (export default defineReel({ slug: 'fxtest-...', palette: 'studio', background: 'studio', captions: false, scenes: [{ beats: 'a', Scene: Test }] })) mas public/reels/fxtest-<...>/timeline.json ({\"slug\":\"fxtest-...\",\"fps\":30,\"duration\":3,\"audio\":null,\"beats\":[{\"id\":\"a\",\"text\":\"\",\"start\":0,\"end\":3,\"words\":[]}]}) y renderizar `npx remotion still src/index.ts fxtest-... out/fxtest.png --frame=N --scale=0.5 --gl=angle-egl`. BORRA ambos directorios al terminar. | QUE CONSTRUIR: un campo de luces de fondo (ciudad, guirnaldas) que se convierten en discos de bokeh cuanto mas abierta esta la apertura y mas lejos del plano de foco estan; el sujeto en el plano de foco queda nitido. NO usar post-procesado (EffectComposer/BokehPass): cada luz es un sprite cuyo tamano sale de la formula del circulo de confusion, asi es exacto, barato y determinista. EXPORTS: `export const BokehField: React.FC<BokehFieldProps>`; `export type BokehFieldProps = { count?: number /* base, se escala con qn; default 70 */; seed?: number /* default 7 */; area?: [number, number] /* ancho y alto del campo en mundo a la profundidad media, default [6, 9] */; center?: [number, number] /* default [0, 0] */; zRange?: [number, number] /* profundidades de las luces (z de mundo, negativas = detras), default [-9, -3] */; camZ: number /* la misma camZ del Stage3D (para distancia d = camZ - z) */; focusZ?: number /* z del plano de foco, default 0 */; aperture: number /* 0 = pinhole todo nitido, 1 = muy abierto; escala el circulo de confusion */; cocScale?: number /* default 0.22 */; pointSize?: number /* radio en mundo de una luz nitida, default 0.025 */; blades?: number /* 0 = disco redondo; >=5 = poligono del diafragma */; bladeRotation?: number /* radianes */; rim?: number /* 0..1 borde mas brillante (bokeh 'burbuja'), default 0.35 */; catEye?: number /* 0..1 vineteo optico: discos cerca del borde del encuadre recortados en forma de ojo de gato, default 0.3 */; palette?: string[] /* default ['#ffd28a','#ff9f6b','#fff3d6','#8fd3ff','#ff7aa8'] */; intensity?: number /* default 1 */; t?: number /* segundos (frame/fps) para parpadeo/deriva suave, default 0 */; opacity?: number }`. MODELO: para cada luz i (posiciones con hash(seed*1000+i) de ../anim: x,y dentro de area escalada por perspectiva para que llenen el encuadre a su profundidad; z en zRange; color de la paleta; brillo base 0.6..1). d = camZ - z, df = camZ - focusZ. Radio en mundo r = pointSize + aperture * cocScale * |d - df| (equivale a CoC en pantalla = A*|d-df|/d). Conservacion de energia: alpha = clamp((pointSize*3 / r)^2, 0.12, 1) * intensity, para que discos grandes se vean mas tenues como en una foto. Deriva cerrada: x += 0.04*sin(t*0.6 + 6.283*hash(i+11)), parpadeo brillo *= 0.9 + 0.1*sin(t*1.3 + 6.283*hash(i+23)). RENDER: un instancedMesh de quads (PlaneGeometry 1x1) mirando a +z (la camara de Stage3D esta fija en +z, no hace falta billboard), escala por instancia = 2r, color por instancia (setColorAt) y atributo InstancedBufferAttribute para alpha y semilla. ShaderMaterial (transparent, depthWrite false, blending AdditiveBlending, toneMapped no aplica en ShaderMaterial: no incluyas tonemapping): fragment con SDF de circulo o de poligono regular de `blades` lados rotado bladeRotation; borde suave de ancho ~1.5 px equivalente (usa fwidth; requiere extension derivatives por defecto en WebGL2); rim: brillo extra en el borde = rim*smoothstep; textura interior leve tipo 'piel de cebolla' (anillos concentricos sutiles por la semilla, determinista); catEye: interseca el disco con un segundo disco desplazado hacia el centro del encuadre en proporcion a la distancia al centro. Cuando aperture = 0 deben verse puntos pequenos y nitidos (luces de ciudad). Calidad: count = clamp(qn(count), 20, 200). Sin useFrame ni estado. ",
+      "acceptance": [
+        "npx tsc --noEmit pasa",
+        "still en <Stage3D camZ={8}> con aperture 0: puntos de luz pequenos y nitidos repartidos por el encuadre a varias profundidades",
+        "con aperture 1: discos grandes, suaves, translucidos y superpuestos; los mas lejanos (z=-9) son los mas grandes; un objeto opaco en z=0 (focusZ) sigue nitido delante",
+        "blades=7 produce bokeh heptagonal; blades=0 circular",
+        "mismo frame renderizado dos veces = identico; t cambia el parpadeo sin saltos",
+        "ni Math.random ni Date ni useFrame (grep)"
+      ]
+    },
+    {
+      "id": "t5",
+      "tier": "standard",
+      "technique": "shader procedural (imagen en el sensor con desenfoque por circulo de confusion) + PBR materials (banco optico)",
+      "file": "src/kit/fx/OpticBench.tsx",
+      "spec": "REGLAS COMUNES (valen para todo el archivo): (a) Proyecto Remotion + @react-three/fiber 8 + three 0.170 + TypeScript. El componente se usa DENTRO de <Stage3D> (src/kit/Three3D.tsx), que ya crea el <ThreeCanvas>, la camara (perspectiva fov 30, posicion [0,0,camZ], mirando al origen), luces de estudio y el envMap PMREM (StudioEnv) si getQuality().envMap. NO crees otro canvas, ni luces globales, ni toques scene.environment. (b) Determinismo: Remotion renderiza frames sueltos, en paralelo y en desorden. Prohibido Math.random, Date, performance.now, useFrame con acumuladores, useState/useRef que guarde estado entre frames, integracion fisica paso a paso. Todo valor animado sale de las props (que la escena calcula con el frame) o de formulas cerradas f(semilla, t). Si necesitas aleatoriedad usa `hash` de src/kit/anim.ts (import { hash } from \"../anim\") con semilla fija. (c) Calidad: import { getQuality, qn } from \"../quality\". getQuality() = { level: 'eco'|'balanced'|'max', dpr, shadowMap, envMap: boolean, particles (0.6/1/1.6), motionBlur }. qn(n) = round(n*particles), >=1. Usa qn() para segmentos/instancias y clampea a un rango razonable. En eco (envMap === false) usa la version barata descrita. La coreografia (que se ve y cuando) es identica en todos los perfiles. (d) Geometrias y materiales en useMemo con dependencias correctas y dispose en el cleanup de useEffect; nunca crear geometrias nuevas en cada frame si solo cambia una prop animada (usa uniforms, matrices de instancia o transform del grupo). (e) Convenciones opticas compartidas por todo el kit fx (repetidas tal cual en GlassLens.tsx y LightBeams3D.tsx para que encajen sin importarse entre si): unidades de mundo; eje optico = +X (la luz viaja de -x a +x); y hacia arriba; el plano meridional de los rayos es z = 0. Un elemento optico se describe con { x: number /* x del vertice de la 1a superficie */, tc: number /* grosor en el centro */, R1: number, R2: number /* radios con signo: R>0 => centro de curvatura a +x del vertice; Infinity = plano; biconvexo: R1>0, R2<0 */, aperture: number /* semidiametro util */, glass?: 'crown'|'flint' /* default 'crown' */ }. Sagita de una superficie con vertice en xv y radio R a la altura y: x(y) = xv + R - sign(R)*sqrt(R*R - y*y) (si R es Infinity, x(y)=xv). Vidrios: crown (BK7) nd=1.5168, Vd=64.17; flint (F2) nd=1.6200, Vd=36.37. (f) Solo creas/editas TU archivo. No toques src/kit/index.ts, el catalogo, ni src/reels/lente-camara/*: el agente principal integra. Nombres exportados unicos (el kit hace `export *` de todos los modulos): no exportes nombres genericos como `Props`, `Lens`, `Ray`. (g) Verificacion visual opcional: puedes crear un reel temporal src/reels/fxtest-<tuarchivo-en-minusculas>/index.tsx (export default defineReel({ slug: 'fxtest-...', palette: 'studio', background: 'studio', captions: false, scenes: [{ beats: 'a', Scene: Test }] })) mas public/reels/fxtest-<...>/timeline.json ({\"slug\":\"fxtest-...\",\"fps\":30,\"duration\":3,\"audio\":null,\"beats\":[{\"id\":\"a\",\"text\":\"\",\"start\":0,\"end\":3,\"words\":[]}]}) y renderizar `npx remotion still src/index.ts fxtest-... out/fxtest.png --frame=N --scale=0.5 --gl=angle-egl`. BORRA ambos directorios al terminar. | QUE CONSTRUIR: las piezas del 'banco optico' donde viven el lente y los rayos: el sensor de la camara que muestra la imagen proyectada (una flecha) con desenfoque e inversion animables, un riel de enfoque y un fondo con reticula que el vidrio pueda refractar. EXPORTS: `export const SensorPlane: React.FC<SensorPlaneProps>`, `export const OpticRail: React.FC<OpticRailProps>`, `export const BenchBackdrop: React.FC<BenchBackdropProps>` y sus tipos. SensorPlaneProps = { x: number /* posicion en el eje optico */; height?: number /* default 1.6 (en y) */; width?: number /* default 1.2 (en z) */; turn?: number /* 0..1: 0 = sensor perpendicular al eje optico (su cara mira a -x, hacia el lente); 1 = girado 90 grados alrededor de y para mirar a la camara +z; la escena lo usa para mostrar la imagen; default 0.35 */; image?: 'arrow' | 'none' /* default 'arrow' */; imageOpacity?: number /* 0..1 */; imageColor?: string /* default '#ffe9b0' */; imageScale?: number /* altura de la flecha como fraccion de height, default 0.55 */; flip?: number /* 0..1: la flecha gira de 0 a 180 grados alrededor de la normal del sensor (0 = punta arriba, 1 = de cabeza) */; blur?: number /* 0..1: 0 nitida, 1 muy borrosa */; exposure?: number /* brillo de la imagen, default 1; la escena lo usa para comparar f/2 vs f/4 */; fringe?: number /* 0..1: bordes de color (rojo afuera, azul adentro) por aberracion cromatica, default 0 */; pixelGrid?: number /* 0..1 visibilidad de la matriz de pixeles, default 0.5 */; glow?: number /* 0..1 resalta el marco con el acento */; position?: [number, number, number] /* offset extra */ }. Construccion: placa PCB oscura (box fino, '#0e1a14', roughness 0.7) un poco mayor que el chip, marco dorado de pines (box finos, metalness 1 roughness 0.3 color '#c9a24a'), y el area activa: plano con ShaderMaterial (toneMapped no aplica) que dibuja (1) fondo verde-gris muy oscuro con matriz de pixeles RGB tipo Bayer sutil (fract de uv*N, N = clamp(qn(120),60,200)), (2) la flecha (eje + punta triangular) como SDF en coordenadas uv rotadas por flip*PI, con alpha = smoothstep(w, -w, sdf), w = 0.004 + blur*0.09; cuando blur sube la flecha ademas pierde contraste (brillo *= 1/(1+6*blur)) como una imagen desenfocada real; (3) fringe: dibuja la SDF desplazada hacia afuera en rojo y hacia adentro en azul (offset = fringe*0.02) sumadas aditivamente; (4) un cristal protector encima (plano con meshPhysicalMaterial transmission 0.0, transparent opacity 0.12, clearcoat 1, roughness 0.05) para que capte reflejos del envMap. Uniforms: uFlip, uBlur, uOpacity, uColor, uExposure, uFringe, uGrid; actualiza los uniforms desde props cada render (sin recrear el material). La cara activa del sensor mira hacia -x cuando turn=0 (hacia el lente); asegurate de que con turn=1 se lea de frente desde +z con la flecha derecha cuando flip=0 (punta hacia +y). OpticRailProps = { from: number; to: number /* x de los extremos */; y?: number /* default -1.25 */; z?: number /* default -0.3 */; ticks?: number /* cantidad de marcas, default 20 */; carriageX?: number | null /* x del carro que sostiene el lente; dibuja un poste vertical desde el riel hasta y=-0.95 y una pinza */; carriageColor?: string; glow?: number }. Riel: perfil de aluminio (box largo con chaflan, metalness 0.9 roughness 0.3 color '#8d9198'), marcas grabadas (lineas finas oscuras equiespaciadas, una cada 5 mas larga), pies en los extremos. Recibe/proyecta sombra (castShadow/receiveShadow). BenchBackdropProps = { z?: number /* default -4 */; size?: number /* default 40 */; color?: string /* default '#07080b' */; lineColor?: string /* default '#1d2430' */; spacing?: number /* default 0.5 */; vignette?: number /* 0..1, default 0.7 */ }. Plano OPACO (importante: la transmision del vidrio solo refracta objetos opacos) con ShaderMaterial de reticula: lineas finas antialiasadas (fwidth) cada spacing, lineas mas marcadas cada 5, vineta radial hacia color. Sirve para que el vidrio 'doble' la reticula de detras y se lea como vidrio real. Calidad: segmentos y N de pixeles con qn; en eco sin cristal protector. Sin useFrame ni estado; todo por props. ",
+      "acceptance": [
+        "npx tsc --noEmit pasa",
+        "still en <Stage3D camZ={6}> con SensorPlane x=0 turn=1 flip=0 blur=0: chip de sensor creible (PCB, pines dorados, matriz de pixeles sutil) con una flecha nitida apuntando hacia arriba",
+        "flip=1: la flecha de cabeza; flip=0.5: de lado (giro continuo, no salto)",
+        "blur=1: la flecha es una mancha suave y mas tenue; blur 0->1 es continuo",
+        "fringe=1: bordes rojo/azul visibles",
+        "OpticRail from=-3 to=3 carriageX=0: riel metalico con marcas y poste",
+        "BenchBackdrop detras de un GlassLens (si ya existe) o de cualquier esfera con transmission: la reticula se ve distorsionada a traves del vidrio",
+        "ni Math.random ni Date ni useFrame (grep)"
+      ]
+    }
+  ],
+  "integration": "Todas las escenas 3D usan <Stage3D> del kit (fov 30, camara en +z). Palette 'studio', background 'studio' u oscuro. Sin motionBlur en ninguna escena (movimientos lentos). Constantes compartidas en scenes.tsx: HOOK = { camZ: 8, groupRot: [0.12, -0.55, 0], lensX: -0.275, sensorX: 2.2 } para que hook y loop sean el mismo encuadre exacto; DIAGRAM = { camZ: 13, groupRot: [0, 0, 0], scale: 1 } para los beats de corte (con fov 30 y camZ 13 el ancho visible es ~3.9 unidades: rayos de x=-2.2 a x=2.4; si no entran, girar el grupo -90 grados en z para poner el eje optico vertical en pantalla vertical, las etiquetas siguen con worldToScreen pasando la misma rotation). Escena Hook [hook]: Stage3D camZ HOOK; BenchBackdrop z=-5; grupo con HOOK.groupRot: GlassLens (LENS_SINGLET[0], full, rotation leve + giro y = frame*0.004 cerrado), SensorPlane x=sensorX turn=0.55, flip = ease(w('revés'), w('revés')+12) de 0 a 1, imageOpacity entra en w('mundo'); LightBeams3D tenue (opacity 0.5, parallelRays(5,0.6,-3), progress ease desde frame 0) para insinuar el recorrido. En w('vidrio') glow 0->1 del GlassLens. Escena Lenta [lenta]: GlassBlock cutaway x=-0.6 width=1.6 height=2.6 (equivale a SLAB(-0.6,1.6,2.6)); LightBeams3D elements=SLAB(...) rays=[{from:[-3,0]}] con photons {count:14, t: frame/fps} (incidencia normal: sin quiebre, solo frenado); Counter/Data HTML 300 000 -> 200 000 km/s anclado: '300 000' visible al inicio, rueda a 200 000 en w('200'); etiqueta 'n = 1,5' sobre el bloque. Escena Snell [snell]: mismo GlassBlock; LightBeams3D rays=[{from:[-2.6, 1.2], to:[-0.6, 0]}] (30-35 grados), progress 0->1 empezando en w('Al') y llegando a la interfaz justo en w('dobla') (calcula la fraccion de longitud con traceRay); normal punteada (SVG) en el punto de impacto via worldToScreen; arcos theta1/theta2 en SVG; formula n1 · sen θ1 = n2 · sen θ2 (Text del kit, n1/n2 coloreados) entra en w('Snell'); en w('inclina') resaltar theta2. Escena Convexa [convexa]: GlassLens cutaway LENS_SINGLET[0] (outline 0.8); LightBeams3D rays=parallelRays(7,0.85,-2.4) progress 0->1 de w('lente') a w('juntan') con stagger 0.25, focusGlow 0->1 en w('juntan'); etiqueta 'F' en worldToScreen([paraxialFocus(LENS_SINGLET),0,0]) en w('foco'); Ripple 2D sobre el foco en w('juntan'). Escena Invertida [invertida]: flecha objeto (mesh simple: cilindro + cono, emisiva calida) en x=-2.3 de y=0 a y=0.7; LightBeams3D con fanRays desde la punta [-2.3,0.7] (color calido) y desde la base (color frio) hacia la apertura de LENS_SINGLET; xEnd = sensorX donde sensorX = imagen de la flecha (para LENS_SINGLET y o=2.3-0 calcula i con 1/f=1/o+1/i usando paraxialFocus como f, y verifica con traceRay); rayos de la punta aparecen en w('arriba') y de la base en w('abajo',1); SensorPlane x=sensorX turn=0.6 flip=1 imageOpacity 0->1 en w('invertida') con Flash suave. Escena Enfoque [enfoque]: OpticRail from=-1.5 to=1.5 carriageX = lensX animado; lensX va de -0.9 a la posicion de foco exacto entre w('mueve') y w('sensor') (ease); GlassLens full con rotation [0,-0.35,0] en lensX; LightBeams3D (elements con x desplazado = lensX - 0.275) rays desde un punto objeto a distancia o; SensorPlane fijo turn=0.6, blur = clamp(|i_actual - (sensorX - lensCenter)| * k, 0, 1) calculado con 1/f = 1/o + 1/i, llega a 0 en w('sensor'); etiqueta formula '1/f = 1/o + 1/i' (Text) entra en w('enfocar') con o e i marcados por cotas SVG via worldToScreen. Escena Apertura [apertura]: ApertureIris de frente (rotation 0, blades 7, light 1, markings true) arriba (y en pantalla ~620); fNumber anima 2.8 -> 8 en w('cierra') y vuelve a 2 en w('f/2'); en w('f/2') y w('f/4') aparecen abajo dos circulos SVG con radios irisRadius({fNumber:2}) y ({fNumber:4}) proyectados; en w('cuatro') el circulo de f/2 se parte en 4 circulos del tamano de f/4 (pop escalonado) y aparece 'luz ∝ 1/N²' (Text); Sfx en 'cuatro'. Escena Bokeh [bokeh]: Stage3D camZ 8; BokehField camZ=8 focusZ=0 blades=7 bladeRotation igual que el iris, aperture 0 hasta w('abierto') y ease 0->1 hasta w('desenfoca')+15, t=frame/fps; sujeto nitido en z=0: GlassLens full girando lento (reutiliza HOOK) o la flecha 3D; ApertureIris pequeno en esquina (scale 0.35, fNumber 1.4) recordando la causa; en w('bokeh') etiqueta 'bokeh' (MonoLabel). Escena Colores [colores]: GlassLens cutaway LENS_SINGLET[0] dispersion 1; LightBeams3D parallelRays(5,0.8,-2.4) boost 8, spectrum 0 -> 1 entre w('separa') y w('colores'), focusGlow 1 desde w('azul'); etiquetas 'azul' y 'rojo' con worldToScreen en paraxialFocus(.,450,8) y (.,650,8): la de azul resalta en w('más'), la de rojo en w('rojo'); en w('prisma') icono/triangulo de prisma 2D pequeno. Opcional SensorPlane fringe 1 (si cabe). Escena Elementos [elementos]: LensObjective elements=LENS_ACHROMAT mas un tercer elemento decorativo (menisco crown delante) solo para el despiece, rotation 3/4, explode 0->1 en w('varios') y barrel 1->0.15; etiquetas MonoLabel 'crown' / 'flint' por elemento en w('vidrios'); entre w('corrigen') y w('otros') explode vuelve a 0, vista pasa a corte (cutaway) y LightBeams3D elements=LENS_ACHROMAT spectrum=1 boost 8 progress 0->1: los colores convergen en un solo focusGlow blanco; Verdict/ check en w('otros'). Escena Loop [loop]: copia exacta del primer frame de Hook (mismas constantes HOOK, SensorPlane imageOpacity 0, LightBeams3D opacity 0.5 progress 1): debe empalmar con el frame 0. Kit: exportar desde src/kit/index.ts los cinco modulos nuevos (export * from './fx/GlassLens' etc.) y actualizar el catalogo: filas nuevas 'refraction ray tracing', 'chromatic dispersion', 'depth of field (CoC)', y en 'PBR materials' mencionar fx/GlassLens; 'GPU particles' -> fotones de fx/LightBeams3D."
+}
