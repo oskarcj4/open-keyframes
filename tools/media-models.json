@@ -38,8 +38,8 @@
           "fixed": { "generate_audio": false },
           "vres": ["480p", "720p", "1080p", "4k"],
           "out": "video.url",
-          "price_per_s": { "720p": 0.3034, "1080p": 0.682 },
-          "price": "0,30 $/s 720p · 0,68 $/s 1080p"
+          "price_per_s": { "480p": 0.135, "720p": 0.3034, "1080p": 0.682 },
+          "price": "~0,13 $/s 480p (calculado por tokens) · 0,30 $/s 720p · 0,68 $/s 1080p"
         },
         "veo-3.1": {
           "kind": "video", "verified": true, "checked": "2026-12-29",

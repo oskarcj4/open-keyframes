@@ -41,26 +41,28 @@ documentación del proveedor, corrige el `map`/`endpoint` y pon `"verified": tru
 1. **Plan y coste, antes de gastar.** Lista las tomas (beat → foto/clip → modelo) y suma con
    `--estimate`. Enséñale al usuario el total en una línea y espera su OK. Nunca generes sin él:
    es su dinero.
-2. **Foto primero, siempre.** Genera la foto con `image` y mírala con la herramienta de lectura
+2. **Barato por defecto.** Fotos a 1K y clips a 480p mientras se experimenta. Sube a 2K/4K o
+   1080p solo la toma final aprobada por el usuario, y avísale del coste.
+3. **Foto primero, siempre.** Genera la foto con `image` y mírala con la herramienta de lectura
    de imágenes. Solo cuando la foto está bien, anímala: un clip malo cuesta 10-40x una foto.
    ```
-   python3 tools/media.py image <slug> hero-01 "<prompt>" --aspect 9:16 --res 2K
+   python3 tools/media.py image <slug> hero-01 "<prompt>" --aspect 9:16
    ```
-3. **Prompt de foto:** sujeto concreto + composición + luz + materiales + óptica. Ej.:
+4. **Prompt de foto:** sujeto concreto + composición + luz + materiales + óptica. Ej.:
    "Studio product photograph, vertical. Generic glossy white stem earbuds floating above an
    open pill-shaped charging case, soft key light upper left, rim light, black seamless
    background, 100mm macro, f/8". El script añade "no logos, no text" (regla 8: nada de marcas).
    Deja aire arriba (subtítulos) y abajo (etiquetas): pide "subject in the middle third".
-4. **Clip:** borrador barato primero si el modelo lo tiene (Kling `--vres 480p`); el prompt
+5. **Clip:** borrador barato primero si el modelo lo tiene (Kling `--vres 480p`); el prompt
    describe **solo el movimiento** ("slow orbit to the right, parts drift apart slightly").
    ```
    python3 tools/media.py video <slug> hero-01 "slow push-in, soft light sweep" \
-     --start public/reels/<slug>/media/hero-01.png --seconds 5 --vres 480p
+     --start public/reels/<slug>/media/hero-01.png --seconds 5
    ```
-5. **En la escena** (kit): `<Photo src="reels/<slug>/media/hero-01.png" zoom={0.08} />` o
+6. **En la escena** (kit): `<Photo src="reels/<slug>/media/hero-01.png" zoom={0.08} />` o
    `<Footage src="reels/<slug>/media/hero-01.mp4" />`, y encima `MonoLabel`, `Callout`,
    subtítulos. La viñeta (`shade`) ya oscurece arriba y abajo para que se lea el texto.
-6. Todo queda registrado en `public/reels/<slug>/media/media.json` (prompt, modelo, coste):
+7. Todo queda registrado en `public/reels/<slug>/media/media.json` (prompt, modelo, coste):
    sirve para repetir una toma y para `sources.txt` ("imágenes generadas con IA").
 
 ## Reglas

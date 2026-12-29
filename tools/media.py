@@ -218,12 +218,12 @@ def main():
     ap.add_argument("--provider")
     ap.add_argument("--model")
     ap.add_argument("--aspect", default="9:16")
-    ap.add_argument("--res", default="2K", help="imagen: 1K/2K/4K")
+    ap.add_argument("--res", default="1K", help="imagen: 1K/2K/4K (1K por defecto: lo barato para experimentar; sube solo la toma final)")
     ap.add_argument("--ref", action="append", default=[], help="imagen de referencia (repetible)")
     ap.add_argument("--start", help="video: primer fotograma")
     ap.add_argument("--end", help="video: último fotograma")
     ap.add_argument("--seconds", type=int, default=5)
-    ap.add_argument("--vres", default="1080p")
+    ap.add_argument("--vres", help="video: por defecto la resolución más barata del modelo (borrador); 1080p solo para la toma aprobada")
     ap.add_argument("--raw-prompt", action="store_true", help="no añadir el sufijo sin-marcas")
     ap.add_argument("--estimate", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
@@ -242,6 +242,8 @@ def main():
         sys.exit(f"'{mname}' es un modelo de {model['kind']}, no de {a.kind}")
     if a.kind == "video" and not a.start:
         sys.exit("video necesita --start (la foto que se anima)")
+    if a.kind == "video" and not a.vres:
+        a.vres = (model.get("vres") or ["480p"])[0]  # la más barata: se experimenta en borrador
     if a.kind == "video" and model.get("vres") and a.vres not in model["vres"]:
         sys.exit(f"{mname} acepta --vres {model['vres']}")
 
