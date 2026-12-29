@@ -1,0 +1,12 @@
+{
+  "slug": "demo-frames",
+  "title": "Demo: tres fotogramas 3D",
+  "fps": 30,
+  "duration": 6,
+  "audio": null,
+  "beats": [
+    { "id": "auriculares", "text": "auriculares", "start": 0, "end": 2, "words": [{ "w": "auriculares", "s": 0, "e": 2 }] },
+    { "id": "camara", "text": "camara", "start": 2, "end": 4, "words": [{ "w": "camara", "s": 2, "e": 4 }] },
+    { "id": "motor", "text": "motor", "start": 4, "end": 6, "words": [{ "w": "motor", "s": 4, "e": 6 }] }
+  ]
+}

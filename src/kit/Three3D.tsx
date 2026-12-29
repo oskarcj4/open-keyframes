@@ -186,7 +186,7 @@ const Rings: React.FC<{ r: number; y: number; color: string; glow: number }> = (
 );
 
 /** Proyecta un punto 3D (ya transformado por el grupo) a píxeles del canvas. */
-const projector = (fov: number, camZ: number, width: number, height: number) => {
+export const projector =(fov: number, camZ: number, width: number, height: number) => {
   const cam = new THREE.PerspectiveCamera(fov, width / height, 0.1, 100);
   cam.position.set(0, 0, camZ);
   cam.updateMatrixWorld();
