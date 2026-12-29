@@ -30,7 +30,14 @@ Un reel 100 % IA cuesta 5-10x más y retiene peor (no hay etiquetas que guíen l
    `video_estimate`/`video_create` con `imageInputMode: first_frame`, `generation_wait`) y
    descarga el resultado a `public/reels/<slug>/media/`. Dare cobra en créditos: muestra el
    presupuesto de `*_estimate` y pide permiso antes de crear.
-4. Compara precios con `python3 tools/media.py models`. El mismo modelo puede costar distinto
+4. **Manual (suscripción de consumo, 0 $ de API)**: si el usuario tiene un plan tipo Google AI
+   Plus/Pro (Nano Banana en la app de Gemini, vídeo en Flow), escríbele los prompts listos para
+   copiar (uno por toma, pidiendo "vertical 9:16" en el texto: un 1:1 recortado pierde casi la
+   mitad de la resolución) y cuando te pase los archivos impórtalos con
+   `python3 tools/media.py import <slug> <nombre> <archivo> --used-prompt "..."`.
+   Estos planes no incluyen saldo de API: no sirven para `image`/`video` automáticos.
+   Revisa cada imagen: algunas apps añaden una marca de agua visible.
+5. Compara precios con `python3 tools/media.py models`. El mismo modelo puede costar distinto
    según el proveedor (p. ej. Kling 4.5 es más barato en Dare con plan anual que en fal).
 
 Modelos marcados "sin verificar" en `tools/media-models.json`: antes del primer uso lee la

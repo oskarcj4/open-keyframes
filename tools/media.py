@@ -5,6 +5,8 @@
   python3 tools/media.py image <slug> <nombre> "<prompt>" [--aspect 9:16] [--res 2K] [--ref img.png ...]
   python3 tools/media.py video <slug> <nombre> "<prompt>" --start public/reels/<slug>/media/x.png
                                [--end y.png] [--seconds 5] [--vres 480p|1080p]
+  python3 tools/media.py import <slug> <nombre> <archivo> [--source "app de Gemini"] [--used-prompt "..."]
+                               # trae una foto/clip hecho a mano en una app (p. ej. tu suscripción): 0 $ de API
   Comunes: --provider fal|replicate|wavespeed|gemini  --model nano-banana-3|kling-4.5|...
            --estimate (solo calcula el coste, no gasta)  --dry-run (muestra la petición)
 
@@ -199,6 +201,49 @@ def auth_header(prov) -> dict:
     return {a["header"]: a["prefix"] + key}
 
 
+# ---------- importar lo generado a mano ----------
+
+def cmd_import(a):
+    """Trae al reel una foto o un clip hecho a mano (app de Gemini, Flow, Midjourney…): 0 $ de API.
+
+    Recorta al centro a 9:16 si hace falta (las apps suelen devolver 1:1 o 3:4) y lo registra
+    en media.json con el prompt usado, igual que una generación por API.
+    """
+    if not (a.slug and a.name and a.prompt):
+        sys.exit('uso: media.py import <slug> <nombre> <archivo> [--source "app de Gemini"] [--used-prompt "..."]')
+    src = Path(a.prompt)
+    if not src.exists():
+        sys.exit(f"no existe {src}")
+    out_dir = ROOT / "public" / "reels" / a.slug / "media"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    is_video = src.suffix.lower() in (".mp4", ".mov", ".webm")
+    if is_video:
+        out = out_dir / f"{a.name}.mp4"
+        out.write_bytes(src.read_bytes())  # si no es 9:16, <Footage> lo recorta con object-fit: cover
+    else:
+        from PIL import Image
+
+        im = Image.open(src).convert("RGB")
+        w, h = im.size
+        if abs(w / h - 9 / 16) > 0.01:  # recorte central a 9:16
+            if w / h > 9 / 16:
+                nw = round(h * 9 / 16)
+                im = im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
+            else:
+                nh = round(w * 16 / 9)
+                im = im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
+            print(f"  recortado de {w}x{h} a {im.size[0]}x{im.size[1]} (9:16, centro)")
+        out = out_dir / f"{a.name}.png"
+        im.save(out)
+    log = out_dir / "media.json"
+    entries = json.loads(log.read_text(encoding="utf-8")) if log.exists() else []
+    entries.append({"name": a.name, "kind": "video" if is_video else "image", "provider": "manual",
+                    "source": a.source, "prompt": a.used_prompt, "cost_usd": 0})
+    log.write_text(json.dumps(entries, ensure_ascii=False, indent=1), encoding="utf-8")
+    rel = out.relative_to(ROOT / "public").as_posix()
+    print(f"✓ public/{rel}  →  {'<Footage' if is_video else '<Photo'} src=\"{rel}\" />")
+
+
 # ---------- CLI ----------
 
 def cmd_models():
@@ -211,7 +256,7 @@ def cmd_models():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("kind", choices=["image", "video", "models"])
+    ap.add_argument("kind", choices=["image", "video", "models", "import"])
     ap.add_argument("slug", nargs="?")
     ap.add_argument("name", nargs="?")
     ap.add_argument("prompt", nargs="?", default="")
@@ -224,6 +269,8 @@ def main():
     ap.add_argument("--end", help="video: último fotograma")
     ap.add_argument("--seconds", type=int, default=5)
     ap.add_argument("--vres", help="video: por defecto la resolución más barata del modelo (borrador); 1080p solo para la toma aprobada")
+    ap.add_argument("--source", default="app de Gemini", help="import: de dónde sale el archivo")
+    ap.add_argument("--used-prompt", default="", help="import: el prompt que se usó")
     ap.add_argument("--raw-prompt", action="store_true", help="no añadir el sufijo sin-marcas")
     ap.add_argument("--estimate", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
@@ -231,6 +278,8 @@ def main():
 
     if a.kind == "models":
         return cmd_models()
+    if a.kind == "import":
+        return cmd_import(a)
     if not (a.slug and a.name and a.prompt):
         sys.exit("uso: media.py image|video <slug> <nombre> \"<prompt>\" [opciones]  (ver --help)")
 
