@@ -1,0 +1,105 @@
+{
+  "_doc": "Catálogo de modelos de tools/media.py. Cada proveedor traduce los argumentos comunes (prompt, aspect, res, refs, start, end, seconds, vres) a sus parámetros. verified=true: comprobado contra la documentación oficial del proveedor (fecha en 'checked'). verified=false: plantilla razonable sin comprobar; revisa la doc del proveedor antes del primer uso y marca verified=true. Precios orientativos: confírmalos en la web del proveedor.",
+  "providers": {
+    "fal": {
+      "auth": { "env": "FAL_KEY", "header": "Authorization", "prefix": "Key " },
+      "style": "fal",
+      "base": "https://fal.run/",
+      "models": {
+        "nano-banana-3": {
+          "kind": "image", "verified": true, "checked": "2026-12-29",
+          "endpoint": "google/nano-banana-3", "ref_endpoint": "google/nano-banana-3/edit",
+          "map": { "prompt": "prompt", "aspect": "aspect_ratio", "res": "resolution", "refs": "image_urls" },
+          "fixed": { "output_format": "png", "num_images": 1 },
+          "out": "images.0.url",
+          "price": "por tokens: ~0,04 $ a 1K; sube con 2K/4K (fal devuelve usage.cost)"
+        },
+        "flux-2-pro": {
+          "kind": "image", "verified": true, "checked": "2026-12-29",
+          "endpoint": "fal-ai/flux-2-pro",
+          "map": { "prompt": "prompt", "aspect": { "to": "image_size", "fmt": "fal_size" } },
+          "fixed": { "output_format": "png" },
+          "out": "images.0.url",
+          "price": "0,03 $ el primer megapíxel + 0,015 $ por megapíxel extra"
+        },
+        "kling-4.5": {
+          "kind": "video", "verified": true, "checked": "2026-12-29",
+          "endpoint": "kling/v4.5-preview/image-to-video",
+          "map": { "prompt": "prompt", "start": "start_image_url", "end": "end_image_url", "seconds": { "to": "duration", "fmt": "int" }, "vres": "resolution" },
+          "vres": ["480p", "1080p"],
+          "out": "video.url",
+          "price_per_s": { "480p": 0.066, "1080p": 0.246 },
+          "price": "0,066 $/s borrador 480p · 0,246 $/s 1080p"
+        },
+        "seedance-2": {
+          "kind": "video", "verified": true, "checked": "2026-12-29",
+          "endpoint": "bytedance/seedance-2.0/image-to-video",
+          "map": { "prompt": "prompt", "start": "image_url", "end": "end_image_url", "seconds": { "to": "duration", "fmt": "str" }, "vres": "resolution", "aspect": "aspect_ratio" },
+          "fixed": { "generate_audio": false },
+          "vres": ["480p", "720p", "1080p", "4k"],
+          "out": "video.url",
+          "price_per_s": { "720p": 0.3034, "1080p": 0.682 },
+          "price": "0,30 $/s 720p · 0,68 $/s 1080p"
+        },
+        "veo-3.1": {
+          "kind": "video", "verified": true, "checked": "2026-12-29",
+          "endpoint": "fal-ai/veo3.1/image-to-video",
+          "map": { "prompt": "prompt", "start": "image_url", "seconds": { "to": "duration", "fmt": "veo_s" }, "vres": "resolution", "aspect": "aspect_ratio" },
+          "fixed": { "generate_audio": false },
+          "vres": ["720p", "1080p", "4k"],
+          "out": "video.url",
+          "price_per_s": { "720p": 0.2, "1080p": 0.2, "4k": 0.4 },
+          "price": "0,20 $/s sin audio (720p/1080p) · 0,40 $/s 4K"
+        }
+      }
+    },
+    "replicate": {
+      "auth": { "env": "REPLICATE_API_TOKEN", "header": "Authorization", "prefix": "Bearer " },
+      "style": "replicate",
+      "base": "https://api.replicate.com/v1/models/",
+      "models": {
+        "nano-banana-3": {
+          "kind": "image", "verified": false,
+          "endpoint": "google/nano-banana-pro",
+          "map": { "prompt": "prompt", "aspect": "aspect_ratio", "res": "resolution", "refs": "image_input" },
+          "fixed": { "output_format": "png" },
+          "out": "output.0",
+          "price": "sin comprobar"
+        },
+        "kling-4.5": {
+          "kind": "video", "verified": false,
+          "endpoint": "kwaivgi/kling-v2.5-turbo-pro",
+          "map": { "prompt": "prompt", "start": "start_image", "seconds": { "to": "duration", "fmt": "int" } },
+          "out": "output.0",
+          "price": "sin comprobar"
+        }
+      }
+    },
+    "wavespeed": {
+      "auth": { "env": "WAVESPEED_API_KEY", "header": "Authorization", "prefix": "Bearer " },
+      "style": "wavespeed",
+      "base": "https://api.wavespeed.ai/api/v3/",
+      "models": {
+        "nano-banana-3": {
+          "kind": "image", "verified": false,
+          "endpoint": "google/nano-banana-pro/text-to-image", "ref_endpoint": "google/nano-banana-pro/edit",
+          "map": { "prompt": "prompt", "aspect": "aspect_ratio", "res": { "to": "resolution", "fmt": "lower" }, "refs": "images" },
+          "out": "data.outputs.0",
+          "price": "sin comprobar"
+        }
+      }
+    },
+    "gemini": {
+      "auth": { "env": "GEMINI_API_KEY", "header": "x-goog-api-key", "prefix": "" },
+      "style": "gemini",
+      "base": "https://generativelanguage.googleapis.com/v1beta/models/",
+      "models": {
+        "nano-banana-3": {
+          "kind": "image", "verified": false,
+          "endpoint": "gemini-nano-banana-3",
+          "price": "Google: ~0,034 $ 1K · 0,050 $ 2K · 0,113 $ 4K (batch: mitad)"
+        }
+      }
+    }
+  }
+}

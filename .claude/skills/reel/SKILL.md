@@ -28,6 +28,9 @@ asegurar una de esas decisiones, y el QA mide el resultado sobre el video real.
 3. **Visuales** → `.claude/skills/reel-visuals/SKILL.md`.
    Estilo `studio` por defecto (minimalista, 3D, subtítulos arriba) salvo que el usuario o el
    nicho pidan otro. Si un beat necesita un objeto realista, créalo con `tools/image.py`.
+   Si necesita realismo de foto o un clip (producto, ambiente, gancho), sigue
+   `.claude/skills/reel-media/SKILL.md` (fal, Replicate, Gemini, Dare…): presupuesto y OK del
+   usuario antes de gastar.
    Escribe `src/reels/<slug>/index.tsx` + `scenes.tsx`. El registro es automático.
 4. **Render + QA** → `.claude/skills/reel-qa/SKILL.md`. Si no hay `ok.config.json`, antes
    pregunta la potencia (ver "Potencia" abajo).

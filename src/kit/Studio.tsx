@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { ease, hash, lin, pop } from "./anim";
 import { Sfx } from "./Sfx";
 import { alpha, fonts, shade, useTheme } from "./theme";
@@ -487,6 +487,81 @@ export const StudioBackdrop: React.FC = () => {
         </filter>
         <rect width={1080} height={1920} filter={`url(#studio-grain-${seed})`} />
       </svg>
+    </AbsoluteFill>
+  );
+};
+
+/** Viñeta inferior/superior para que subtítulos y etiquetas se lean sobre una foto o un clip. */
+const MediaShade: React.FC<{ strength: number }> = ({ strength }) => (
+  <AbsoluteFill
+    style={{
+      background: `linear-gradient(180deg, rgba(0,0,0,${0.55 * strength}) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,0) 62%, rgba(0,0,0,${0.75 * strength}) 100%)`,
+    }}
+  />
+);
+
+/**
+ * Foto a pantalla completa (p. ej. generada con tools/media.py) con movimiento de cámara lento.
+ * zoom: cuánto acerca a lo largo de la escena; pan: desplazamiento en px [x, y] de principio a fin.
+ * Todo depende del frame, así el render es determinista.
+ */
+export const Photo: React.FC<{
+  src: string;
+  zoom?: number;
+  pan?: [number, number];
+  focus?: [number, number]; // punto de anclaje del zoom, 0-1
+  shade?: number; // 0 = sin viñeta
+  at?: number;
+  fadeIn?: number;
+}> = ({ src, zoom = 0.08, pan = [0, -30], focus = [0.5, 0.45], shade: sh = 1, at = 0, fadeIn = 8 }) => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const t = lin(frame, [at, durationInFrames], [0, 1]);
+  const s = 1 + zoom * t;
+  const o = fadeIn > 0 ? ease(frame, [at, at + fadeIn]) : 1;
+  return (
+    <AbsoluteFill style={{ opacity: o, overflow: "hidden" }}>
+      <Img
+        src={src.startsWith("http") ? src : staticFile(src)}
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          transformOrigin: `${focus[0] * 100}% ${focus[1] * 100}%`,
+          transform: `translate(${pan[0] * t}px, ${pan[1] * t}px) scale(${s})`,
+        }}
+      />
+      {sh > 0 && <MediaShade strength={sh} />}
+    </AbsoluteFill>
+  );
+};
+
+/**
+ * Clip de vídeo a pantalla completa (p. ej. imagen→vídeo de tools/media.py).
+ * Remotion extrae cada fotograma por número (OffthreadVideo), así que sigue siendo determinista.
+ * Silenciado por defecto: la voz y la música del reel mandan.
+ */
+export const Footage: React.FC<{
+  src: string;
+  from?: number; // segundo del clip donde empezar
+  rate?: number;
+  muted?: boolean;
+  zoom?: number;
+  shade?: number;
+}> = ({ src, from = 0, rate = 1, muted = true, zoom = 0, shade: sh = 1 }) => {
+  const frame = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
+  const s = 1 + zoom * lin(frame, [0, durationInFrames], [0, 1]);
+  return (
+    <AbsoluteFill style={{ overflow: "hidden" }}>
+      <OffthreadVideo
+        src={src.startsWith("http") ? src : staticFile(src)}
+        startFrom={Math.round(from * fps)}
+        playbackRate={rate}
+        muted={muted}
+        style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${s})` }}
+      />
+      {sh > 0 && <MediaShade strength={sh} />}
     </AbsoluteFill>
   );
 };

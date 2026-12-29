@@ -178,6 +178,9 @@ coincida con el texto del beat.
 - `LightRays x y at color` — rayos de luz radiales detrás del protagonista.
 - `Asset src x y w at float glow kenBurns enter` — imagen de `public/` (objeto recortado, foto, render).
   Genera objetos con `python3 tools/image.py <slug> <nombre> "<objeto>"` (OpenAI, Replicate, fal o ComfyUI local + recorte con rembg).
+- `Photo src zoom pan focus shade` / `Footage src from rate zoom shade` — foto o clip a pantalla completa
+  con movimiento de cámara y viñeta para que se lea el texto encima. Para tomas realistas generadas
+  con IA (`tools/media.py`, skill `reel-media`).
 - `Globe x y r spin pins arcs` — globo estilizado con meridianos, pines con etiqueta mono y arcos de conexión.
 - `Card x y w h at tilt`, `SelectBox at` (el recuadro de selección, para usar en tus propios textos), `StudioBackdrop`.
 
